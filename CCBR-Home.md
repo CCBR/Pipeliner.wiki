@@ -2,4 +2,4 @@
 
 You find all news and updates for the CCBR pipeline.
 
-- Please see bar side menus for updated documentation 
+- Please see bar side menu for updated documentation. 
