@@ -3,16 +3,120 @@ Pipeliner provides access to some of the NGS data analysis pipelines used by CCB
 ## Pre-requisites
 1. An account on the NIH Biowulf Linux Cluster
 Pipeliner runs on the NIH Biowulf cluster and uses a graphical interface. To use the program one must log into Biowulf using ssh with X11 packet forwarding. For instance: 
-[user@biowulf~]$ ssh -Y username@biowulf.nih.gov 
+[user@biowulf~]$ 
+ssh -Y username@biowulf.nih.gov 
 2. A data directory containing fastq files
 For RNA-Seq pipeline, the expected naming convention for all files is as follows: 
 samplename.R1.fastq.gz and/or samplename.R2.fastq.gz 
 
 # Running Pipeliner
 Once logged in into NIH Biowulf cluster, launch the Pipeliner program: 
-    module load ccbrpipeliner 
-    ccbrpipe.sh 
+`module load ccbrpipeliner` 
+`ccbrpipe.sh` 
 After a delay of a few seconds, the GUI opens:
 •	
 ## Running the RNASeq pipeline 
 Please refer above for specific instructions to launch the CCBRpipeliner. Here, we assume you succeed to launch the Graphical User Interface (GUI) as shown below: 
+
+Phase1: Initial QC 
+In the project information section the text-box needs to be filled up e.g. the Project ID (please see examples in right-hand side), NIH email address in Email address (a mandatory field) and Flow Cell ID text box (please see examples in right-hand side).
+Now, in the Global Settings section, select a family of pipeline that you are intended to run. Click on scroll down menu Select a pipeline and make the selection. Also, select a Genome by clicking on the scroll down menu e.g. hg38 etc. 
+A project description or notes can be added in a text box that appears after clicking the Project Description tab.
+
+ In the pipeline tab RNASeq, to enter the Data Directory a full path can be typed to the directory containing all the fastq files or one can browse to the directory using Open Directory e.g. /data/rawdata/.
+
+Once you select the correct raw data directory with fastq files and click “OK” the GUI will show up a message box confirming whether the data is paired-end or single-end and the name of the files recognized. 
+It is important to remember while filling up Working Directory: the working directory should not be pre-existing as the pipeline will create it automatically. 
+
+Clicking ‘Initialize Directory’ will confirm if working directory is created successfully. Successful creation of the directory will pop-up following message:
+
+Since, initialQC is the first phase of the pipeline, “Quality Control Analysis” is selected as default in the “Options” box. 
+ 
+Click on the button ‘Dry run’ to check if the initial QC phase tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and it will look something like this: 
+If there is no error message in the “Dry run”, then click on the button “Run” to run this pipeline QC phase on Biowulf cluster. 
+
+The pipeline will generate an email when it begins running, and will also generate an email when it stops and you can close the GUI. 
+
+To ensure it has run to completion, simply navigate to the Reports directory within your working directory, open the snakemake.log file in any text editor, and examine the last few lines. This file tracks progress of all jobs in your pipeline, and if the pipeline runs to completion it will look like this: 
+
+
+On the command prompt, you can check the status of your jobs by using this command: 
+>sjobs (or squeue –u <username>) 
+After the Initial QC part of the pipeline is complete all the resulting output files and directories can be found in workingDir/ and can be summarized as follows:
+
+Results from Initial QC Once the pipeline completes successfully, the working directory workingDir will contain the following folders/files:
+
+•	Bam: Contains aligned read files (.bam) and its index files (.bai)
+•	FQscreen: results after screening FastQ file against a sequence databases so you can quickly see if your libraries contain the types of sequence you think they do, and if not then what sources of contamination might be in there. 
+•	kraken: Contains output files generated from kraken-report and *.krona.html files for visualization of reports.
+•	logfiles: Contains all the log files for the submitted jobs.
+•	preseq: Contains files for Preseq complexity curve for each library.
+•	QC: contains fastQC results on the adapter-clipped fastq files.
+•	rawQC: Contains the output report html files generated from fastQC module
+•	Reports: contains reports related to the job submitted and initialQC, including a very useful file summary of QC. The file multiqc_report.html is a comprehensive and interactive HTML page aggregating QC metrics across several tools.
+•	RSeQC: contains files (*.Rdist.info) generated after calculating the distribution of mapped reads over genome features and their strandedness (*.strand.info).
+•	Scriptsfiles: contains all the script files (perl, python and R) to execute the commands in 
+•	Slurmfiles: output log files for individual slurm job submitted into the cluster.
+•	STAR_files : STAR aligner out files.
+•	Trim: contains temporary adapter-clipped fastq files (both paired and unpaired)
+
+
+Phase2: Differential expression workflow 
+It is important to know that the second phase of the CCBRPipeliner can only be run after successful completion of initialQC phase. This workflow is to be executed in the same working directory (e.g. workingDir/) as that specified in the InitialQC phase, so that the pipeline can identify the output files from the InitialQC run, that are being used as input files to the differential expression workflow.
+In the GUI, enter all the information again in the Project information and Global Settings box and Project Description tab as it was done before for initialQC phase of the pipeline. 
+Now, select the “Differential Expression Analysis” sub-pipeline by clicking the “pipeline” list in the “Options” box. 
+One can choose option “yes, Report Differentially Expressed genes” if a set of contrasts needs to be used or just choose the default “no, Do not Report Differentially Expressed genes” if only interested in genes or transcripts counts.
+
+
+In the next step, it is required to set your criteria for gene filtering: minimum reads counts shared by at least a number of samples. The minimum read count is used to compute a minimum count per millon (CPM) threshold based on the maximum library size. This filtering removes genes that are not expressed in any sample (all counts are zeros), as well as filters out genes with very low CPM below the computed CPM threshold. In “Low Abundance Gene Thresholds” box the default value for “Include genes with” is ≥ 0.5 CPM and in at least 2 “samples”.
+
+
+In order to define the list of samples into the group (condition) and label (for plots) information, please click on the button “Set Groups”. You can type all information needed separated by tab. After filling in the information, make sure to click on ‘Save’ to save this information (a file groups.tab will be created in the working directory). Alternatively, groups can also be loaded from a predefined file “groups.tab”. No field name is required. Here is one example with a screen shot of GUI: 
+<sample> <Group_name> <label>
+test_1	test	test1
+test_2	test	test2
+control_1	control	control1
+control_2	control	control2
+
+
+
+Now, to report differentially expressed genes, it is required to provide contrasts, click on the button “Set Contrasts”.
+
+You need to enter the name of the groups to compare (contrasts). You can type a contrast per line where the first group (group1) will be compared to the second group (group2 as control). Make sure to save this information (a file contrasts.tab will be created). You can also load (read) the data from a predefined file “contrasts.tab”. No field name is required. Here is one example with a screen shot of GUI:
+<Group_name>	<Group_name>
+test	control
+
+
+
+
+
+Click on button “Dry run” to check this phase tasks and settings, if there is no error message in the “Dry run”, then click on the button “Run” to run this pipeline differential expression analysis phase on Biowulf cluster.
+
+
+The pipeline will generate an email when it begins running, and will also generate an email when it stops/fails.
+
+
+Once the pipeline completes successfully, the working directory should contain the following directories:
+•	DEG_RSEM_isoforms:
+o	*.rsem.isoforms.results: isoform-level counts from RSEM
+•	DEG_RSEM_genes: 
+o	Contains results of differential expression at the gene-level based on RSEM raw counts from three DE algorithms: Limma, DESeq2 and Edge.
+o	*.rsem.genes.results: gene-level counts from RSEM
+•	Reports: Contains reports related to the job submitted and initialQC, including a very useful file summary of QC. The file multiqc_report.html is a comprehensive and interactive HTML page aggregating QC metrics across several tools.
+•	DEG_Subread_Junctions: contains results of differential expression at the gene level, counting only exon-exon junction-spanning reads (useful if the library is total RNA, where we see a large proportion of intronic reads, originating from unspliced RNA). All 3 DE methods are applied to find differentially expressed genes.
+•	DEG_Subread_genes:
+•	DEG_Subread_genejunctions:
+•	STAR_files: STAR aligner out files e.g. RawCountFileStar.txt, sampletable.txt etc.
+•	logfiles: Contains all the log files for the submitted jobs.
+•	Slurmfiles : output log files for individual slurm job submitted into the cluster.
+•	Folder DEG_junctions: contains results of differential expression at the junction- level. Here we are simply quantifying reads across each known splice-junction in the chosen genome. So, the output contains read counts for each exon-exon junction in the genome (not collapsing by gene). Then all 3 methods are applied to find differentially expressed junctions.
+
+Files:
+•	HPC_usage_table.txt
+•	cluster.json
+•	run.json
+•	Snakefile
+•	pipeline_ctrl.sh
+•	submit_slurm.sh
+
+
