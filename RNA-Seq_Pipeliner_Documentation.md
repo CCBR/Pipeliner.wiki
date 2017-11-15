@@ -7,3 +7,12 @@ Pipeliner runs on the NIH Biowulf cluster and uses a graphical interface. To use
 2. A data directory containing fastq files
 For RNA-Seq pipeline, the expected naming convention for all files is as follows: 
 samplename.R1.fastq.gz and/or samplename.R2.fastq.gz 
+
+# Running Pipeliner
+Once logged in into NIH Biowulf cluster, launch the Pipeliner program: 
+    module load ccbrpipeliner 
+    ccbrpipe.sh 
+After a delay of a few seconds, the GUI opens:
+•	
+## Running the RNASeq pipeline 
+Please refer above for specific instructions to launch the CCBRpipeliner. Here, we assume you succeed to launch the Graphical User Interface (GUI) as shown below: 
