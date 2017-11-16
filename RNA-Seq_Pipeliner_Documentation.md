@@ -46,12 +46,12 @@ It is important to remember while filling up _Working Directory_: the working di
 
 Clicking _Initialize Directory_ will confirm if working directory is created successfully. Successful creation of the directory will pop-up following message:
 
-Since, initialQC is the first phase of the pipeline, “Quality Control Analysis” is selected as default in the _Options_ box. 
+Since, initialQC is the first phase of the pipeline, _Quality Control Analysis_ is selected as default in the _Options_ box. 
  
-Click on the button ‘Dry run’ to check if the initial QC phase tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and it will look something like this: 
+Click on the button _Dry run_ to check if the initial QC phase tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and it will look something like this: 
 ### image
 
-If there is no error message in the “Dry run”, then click on the button “Run” to run this pipeline QC phase on Biowulf cluster. 
+If there is no error message in the _Dry run_, then click on the button _Run_ to run this pipeline QC phase on Biowulf cluster. 
 
 The pipeline will generate an email when it begins running, and will also generate an email when it stops and you can close the GUI. 
 
@@ -60,11 +60,12 @@ To ensure it has run to completion, simply navigate to the Reports directory wit
 
 On the command prompt, you can check the status of your jobs by using this command: 
 `sjobs` (or `squeue –u` <username>) 
+
 After the Initial QC part of the pipeline is complete all the resulting output files and directories can be found in workingDir/ and can be summarized as follows:
 
 ### Output form Initial QC
 
-Results from Initial QC will be generated after the pipeline phase 1 completes successfully, the working directory workingDir will contain the following folders/files:
+Results from Initial QC will be generated after the pipeline phase 1 completes successfully, the working directory _workingDir_ will contain the following folders/files:
 * Bam: Contains aligned read files (.bam) and its index files (.bai)
 * FQscreen: results after screening FastQ file against a sequence databases so you can quickly see if your libraries contain the types of sequence you think they do, and if not then what sources of contamination might be in there. 
 * kraken: Contains output files generated from kraken-report and *.krona.html files for visualization of reports.
@@ -84,14 +85,14 @@ Results from Initial QC will be generated after the pipeline phase 1 completes s
 ## Phase 2: Differential expression workflow 
 It is important to know that the second phase of the CCBRPipeliner can only be run after successful completion of initialQC phase. This workflow is to be executed in the same working directory (e.g. workingDir/) as that specified in the InitialQC phase, so that the pipeline can identify the output files from the InitialQC run, that are being used as input files to the differential expression workflow.
 In the GUI, enter all the information again in the Project information and Global Settings box and Project Description tab as it was done before for initialQC phase of the pipeline. 
-Now, select the “Differential Expression Analysis” sub-pipeline by clicking the “pipeline” list in the “Options” box. 
-One can choose option “yes, Report Differentially Expressed genes” if a set of contrasts needs to be used or just choose the default “no, Do not Report Differentially Expressed genes” if only interested in genes or transcripts counts.
+Now, select the _Differential Expression Analysis_ sub-pipeline by clicking the _pipeline_ list in the _Options_ box. 
+One can choose option _yes, Report Differentially Expressed genes_ if a set of contrasts needs to be used or just choose the default _no, Do not Report Differentially Expressed genes_ if only interested in genes or transcripts counts.
 
 
-In the next step, it is required to set your criteria for gene filtering: minimum reads counts shared by at least a number of samples. The minimum read count is used to compute a minimum count per millon (CPM) threshold based on the maximum library size. This filtering removes genes that are not expressed in any sample (all counts are zeros), as well as filters out genes with very low CPM below the computed CPM threshold. In “Low Abundance Gene Thresholds” box the default value for “Include genes with” is ≥ 0.5 CPM and in at least 2 “samples”.
+In the next step, it is required to set your criteria for gene filtering: minimum reads counts shared by at least a number of samples. The minimum read count is used to compute a minimum count per millon (CPM) threshold based on the maximum library size. This filtering removes genes that are not expressed in any sample (all counts are zeros), as well as filters out genes with very low CPM below the computed CPM threshold. In _Low Abundance Gene Thresholds_ box the default value for _Include genes with_ is ≥ 0.5 CPM and in at least 2 _samples_.
 
 
-In order to define the list of samples into the group (condition) and label (for plots) information, please click on the button “Set Groups”. You can type all information needed separated by tab. After filling in the information, make sure to click on ‘Save’ to save this information (a file groups.tab will be created in the working directory). Alternatively, groups can also be loaded from a predefined file “groups.tab”. No field name is required. Here is one example with a screen shot of GUI: 
+In order to define the list of samples into the group (condition) and label (for plots) information, please click on the button _Set Groups_. You can type all information needed separated by tab. After filling in the information, make sure to click on ‘Save’ to save this information (a file groups.tab will be created in the working directory). Alternatively, groups can also be loaded from a predefined file _groups.tab_. No field name is required. Here is one example with a screen shot of GUI: 
 <sample> <Group_name> <label>
 test_1	test	test1
 test_2	test	test2
@@ -102,7 +103,7 @@ control_2	control	control2
 
 Now, to report differentially expressed genes, it is required to provide contrasts, click on the button “Set Contrasts”.
 
-You need to enter the name of the groups to compare (contrasts). You can type a contrast per line where the first group (group1) will be compared to the second group (group2 as control). Make sure to save this information (a file contrasts.tab will be created). You can also load (read) the data from a predefined file “contrasts.tab”. No field name is required. Here is one example with a screen shot of GUI:
+You need to enter the name of the groups to compare (contrasts). You can type a contrast per line where the first group (group1) will be compared to the second group (group2 as control). Make sure to save this information (a file contrasts.tab will be created). You can also load (read) the data from a predefined file _contrasts.tab_. No field name is required. Here is one example with a screen shot of GUI:
 <Group_name>	<Group_name>
 test	control
 
@@ -110,7 +111,7 @@ test	control
 
 
 
-Click on button “Dry run” to check this phase tasks and settings, if there is no error message in the “Dry run”, then click on the button “Run” to run this pipeline differential expression analysis phase on Biowulf cluster.
+Click on button _Dry run_ to check this phase tasks and settings, if there is no error message in the _Dry run_, then click on the button _Run_ to run this pipeline differential expression analysis phase on Biowulf cluster.
 
 
 The pipeline will generate an email when it begins running, and will also generate an email when it stops/fails.
