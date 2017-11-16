@@ -1,4 +1,6 @@
-# Introduction to Pipeliner 
+# Documentation for RNASeq-Pipeliner
+
+## Introduction to Pipeliner 
 Pipeliner provides access to some of the NGS data analysis pipelines used by CCBR on the [NIH Biowulf Cluster](https://hpc.nih.gov/) Pipeliner allows the user to select a set of data files, such as fastq sequence reads, and process them via a sequence of programs that constitute an analysis 'pipeline' to reach an endpoint, such as a QC report or a list of differentially expressed genes/isoforms. The program provides a graphical user interface (GUI) in which pipeline options are configured using pulldowns and text entry fields. Once configured, the pipeline is executed on the [NIH Biowulf Cluster](https://hpc.nih.gov/).
 ## Pre-requisites
 1. An account on the NIH Biowulf Linux Cluster
@@ -14,7 +16,7 @@ and/or
 
 > samplename.R2.fastq.gz 
 ***
-# Running Pipeliner
+## How to launch the Pipeliner GUI
 
 Once logged-in into NIH Biowulf cluster, type the following command to load the module:
 
@@ -28,11 +30,11 @@ The GUI takes a while (a few seconds) to open.
 
 ### image
 	
-## Running the RNASeq pipeline 
+# Running the RNASeq-pipeline 
 
 Please refer above for specific instructions to launch the CCBRpipeliner GUI. Here, we assume you succeed to launch the GUI as shown below: 
 
-### Phase 1: Initial QC 
+## Phase 1: Initial QC 
 In the project information section the text-box needs to be filled up e.g. the Project ID (please see examples in right-hand side), NIH email address in _Email address_ (a mandatory field) and _Flow Cell ID_ text box (please see examples in right-hand side).
 Now, in the _Global Settings_ section, select a family of pipeline that you are intended to run. Click on scroll down menu Select a pipeline and make the selection. Also, select a _Genome_ by clicking on the scroll down menu e.g. hg38 etc. 
 A project description or notes can be added in a text box that appears after clicking the _Project Description_ tab.
@@ -60,7 +62,9 @@ On the command prompt, you can check the status of your jobs by using this comma
 `sjobs` (or `squeue –u` <username>) 
 After the Initial QC part of the pipeline is complete all the resulting output files and directories can be found in workingDir/ and can be summarized as follows:
 
-Results from Initial QC Once the pipeline completes successfully, the working directory workingDir will contain the following folders/files:
+### Output form Initial QC
+
+Results from Initial QC will be generated after the pipeline phase 1 completes successfully, the working directory workingDir will contain the following folders/files:
 * Bam: Contains aligned read files (.bam) and its index files (.bai)
 * FQscreen: results after screening FastQ file against a sequence databases so you can quickly see if your libraries contain the types of sequence you think they do, and if not then what sources of contamination might be in there. 
 * kraken: Contains output files generated from kraken-report and *.krona.html files for visualization of reports.
@@ -111,6 +115,7 @@ Click on button “Dry run” to check this phase tasks and settings, if there i
 
 The pipeline will generate an email when it begins running, and will also generate an email when it stops/fails.
 
+### Output from DEG analysis
 
 Once the pipeline completes successfully, the working directory should contain the following directories:
 * DEG_RSEM_isoforms:
