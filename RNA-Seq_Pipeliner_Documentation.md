@@ -27,7 +27,7 @@ and launch the Pipeliner program:
 The GUI takes a while (a few seconds) to open.
 
 ### image
-***	
+	
 ## Running the RNASeq pipeline 
 
 Please refer above for specific instructions to launch the CCBRpipeliner GUI. Here, we assume you succeed to launch the GUI as shown below: 
@@ -75,8 +75,9 @@ Results from Initial QC Once the pipeline completes successfully, the working di
 * STAR_files : STAR aligner out files.
 * Trim: contains temporary adapter-clipped fastq files (both paired and unpaired)
 ***
-
-Phase2: Differential expression workflow 
+
+
+## Phase 2: Differential expression workflow 
 It is important to know that the second phase of the CCBRPipeliner can only be run after successful completion of initialQC phase. This workflow is to be executed in the same working directory (e.g. workingDir/) as that specified in the InitialQC phase, so that the pipeline can identify the output files from the InitialQC run, that are being used as input files to the differential expression workflow.
 In the GUI, enter all the information again in the Project information and Global Settings box and Project Description tab as it was done before for initialQC phase of the pipeline. 
 Now, select the “Differential Expression Analysis” sub-pipeline by clicking the “pipeline” list in the “Options” box. 
