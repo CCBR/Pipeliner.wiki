@@ -1,7 +1,12 @@
 # Documentation for RNASeq-Pipeliner
 
+###image1
 ![test image](/images/test.png)
+
+###image2
 ![test image](/test.png)
+
+#image3
 ![test image](test.png)
 
 ## Introduction to Pipeliner 
