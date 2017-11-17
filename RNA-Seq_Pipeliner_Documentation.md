@@ -1,11 +1,7 @@
 # Documentation for RNASeq-Pipeliner
-
-###image1
-![test image](/images/test2.png)
-[[images/test.png|alt=octocat]]
-
 ## Introduction to Pipeliner 
 Pipeliner provides access to some of the NGS data analysis pipelines used by CCBR on the [NIH Biowulf Cluster](https://hpc.nih.gov/) Pipeliner allows the user to select a set of data files, such as fastq sequence reads, and process them via a sequence of programs that constitute an analysis 'pipeline' to reach an endpoint, such as a QC report or a list of differentially expressed genes/isoforms. The program provides a graphical user interface (GUI) in which pipeline options are configured using pulldowns and text entry fields. Once configured, the pipeline is executed on the [NIH Biowulf Cluster](https://hpc.nih.gov/).
+
 ## Pre-requisites
 1. An account on the NIH Biowulf Linux Cluster
 Pipeliner runs on the NIH Biowulf cluster and uses a graphical interface. To use the program one must log into Biowulf using ssh with X11 packet forwarding. For instance:
@@ -32,8 +28,9 @@ and launch the Pipeliner program:
 
 The GUI takes a while (a few seconds) to open.
 
-### image
-	
+
+[[images/Screen Shot 2017-11-13 at 4.03.27 PM.png|alt=Pipeliner GUI]]
+### image	
 # Running the RNASeq-pipeline 
 
 Please refer above for specific instructions to launch the CCBRpipeliner GUI. Here, we assume you succeed to launch the GUI as shown below: 
