@@ -29,35 +29,62 @@ and launch the Pipeliner program:
 The GUI takes a while (a few seconds) to open.
 
 
-[[images/Screen Shot 2017-11-13 at 4.03.27 PM.png|alt=Pipeliner GUI]]
-### image	
+[[Images/RNA-Seq_Doc/Fig. 1. Pipeliner_GUI.png|alt=Fig. 1. Pipeliner_GUI]] _Fig. 1. Pipeliner_GUI_
+	
 # Running the RNASeq-pipeline 
 
 Please refer above for specific instructions to launch the CCBRpipeliner GUI. Here, we assume you succeed to launch the GUI as shown below: 
 
 ## Phase 1: Initial QC 
 In the project information section the text-box needs to be filled up e.g. the Project ID (please see examples in right-hand side), NIH email address in _Email address_ (a mandatory field) and _Flow Cell ID_ text box (please see examples in right-hand side).
+
+[[Images/RNA-Seq_Doc/Fig. 2. Project_Information.png|alt=Fig. 2. Project_Information]] _Fig. 2. Project_Information_
+
 Now, in the _Global Settings_ section, select a family of pipeline that you are intended to run. Click on scroll down menu Select a pipeline and make the selection. Also, select a _Genome_ by clicking on the scroll down menu e.g. hg38 etc. 
 A project description or notes can be added in a text box that appears after clicking the _Project Description_ tab.
 
  In the pipeline tab RNASeq, to enter the _Data Directory_ a full path can be typed to the directory containing all the fastq files or one can browse to the directory using _Open Directory_ e.g. /data/rawdata/.
 
+[[Images/RNA-Seq_Doc/Fig. 3. Select_Data_Directory.png|alt=Fig. 3. Select_Data_Directory]] _Fig. 3. Select_Data_Directory_
+
 Once you select the correct raw data directory with fastq files and click _OK_ the GUI will show up a message box confirming whether the data is paired-end or single-end and the name of the files recognized. 
+
+[[Images/RNA-Seq_Doc/Fig. 4. Uploaded_read-files.png|alt=Fig. 4. Uploaded_read-files]] _Fig. 4. Uploaded_read-files_
+
 It is important to remember while filling up _Working Directory_: the working directory should not be pre-existing as the pipeline will create it automatically. 
+
+[[Images/RNA-Seq_Doc/Fig. 5. Select_Work_Directory.png|alt=Fig. 5. Select_Work_Directory]] _Fig. 5. Select_Work_Directory_
 
 Clicking _Initialize Directory_ will confirm if working directory is created successfully. Successful creation of the directory will pop-up following message:
 
+[[Images/RNA-Seq_Doc/Fig. 7. Initialized_work_directory.png|alt=Fig. 7. Initialized_work_directory]] _Fig. 6. Initialized_work_directory_
+
 Since, initialQC is the first phase of the pipeline, _Quality Control Analysis_ is selected as default in the _Options_ box. 
- 
+
+[[Images/RNA-Seq_Doc/Fig. 6. Select_Pipeline_Options.png|alt=Fig. 6. Select_Pipeline_Options]] _Fig. 7. Select_Pipeline_Options_
+
+
 Click on the button _Dry run_ to check if the initial QC phase tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and it will look something like this: 
-### image
+
+
+
 
 If there is no error message in the _Dry run_, then click on the button _Run_ to run this pipeline QC phase on Biowulf cluster. 
 
-The pipeline will generate an email when it begins running, and will also generate an email when it stops and you can close the GUI. 
+[[Images/RNA-Seq_Doc/Fig. 8. InitailQC_DryRun.png|alt=Fig. 8. InitailQC_DryRun]] _Fig. 8. InitailQC_DryRun_
+
+
+Once the job is submitted into the NIH Biowulf cluster it'll show the following message:
+ 
+
+[[Images/RNA-Seq_Doc/Fig. 9. Run_InitialQC.png|alt=Fig. 9. Run_InitialQC]] _Fig. 9. Run_InitialQC_
+
+The pipeline will generate an email when it begins running, and will also generate an email when it stops and you can close the GUI.  
+[[Images/RNA-Seq_Doc/Fig. 10. InitialQC_Started_SlurmEmail.png|alt=Fig. 10. InitialQC_Started_SlurmEmail]] _Fig. 10. InitialQC_Started_SlurmEmail_
 
 To ensure it has run to completion, simply navigate to the Reports directory within your working directory, open the snakemake.log file in any text editor, and examine the last few lines. This file tracks progress of all jobs in your pipeline, and if the pipeline runs to completion it will look like this: 
 
+[[Images/RNA-Seq_Doc/Fig. 11. SnakemakeLog.png|alt=Fig. 11. SnakemakeLog]] _Fig. 11. SnakemakeLog_
 
 On the command prompt, you can check the status of your jobs by using this command: 
 `sjobs` (or `squeue –u` <username>) 
@@ -87,13 +114,24 @@ Results from Initial QC will be generated after the pipeline phase 1 completes s
 It is important to know that the second phase of the CCBRPipeliner can only be run after successful completion of initialQC phase. This workflow is to be executed in the same working directory (e.g. workingDir/) as that specified in the InitialQC phase, so that the pipeline can identify the output files from the InitialQC run, that are being used as input files to the differential expression workflow.
 In the GUI, enter all the information again in the Project information and Global Settings box and Project Description tab as it was done before for initialQC phase of the pipeline. 
 Now, select the _Differential Expression Analysis_ sub-pipeline by clicking the _pipeline_ list in the _Options_ box. 
+
+[[Images/RNA-Seq_Doc/Fig. 12. Select_Pipeline_Option_DEG.png|alt=Fig. 12. Select_Pipeline_Option_DEG]] _Fig. 12. Select_Pipeline_Option_DEG_
+
+
 One can choose option _yes, Report Differentially Expressed genes_ if a set of contrasts needs to be used or just choose the default _no, Do not Report Differentially Expressed genes_ if only interested in genes or transcripts counts.
+
+[[Images/RNA-Seq_Doc/Fig. 13. Report_DEG_or_Not.png|alt=Fig. 13. Report_DEG_or_Not]] _Fig. 13. Report_DEG_or_Not_
 
 
 In the next step, it is required to set your criteria for gene filtering: minimum reads counts shared by at least a number of samples. The minimum read count is used to compute a minimum count per millon (CPM) threshold based on the maximum library size. This filtering removes genes that are not expressed in any sample (all counts are zeros), as well as filters out genes with very low CPM below the computed CPM threshold. In _Low Abundance Gene Thresholds_ box the default value for _Include genes with_ is ≥ 0.5 CPM and in at least 2 _samples_.
 
 
-In order to define the list of samples into the group (condition) and label (for plots) information, please click on the button _Set Groups_. You can type all information needed separated by tab. After filling in the information, make sure to click on ‘Save’ to save this information (a file groups.tab will be created in the working directory). Alternatively, groups can also be loaded from a predefined file _groups.tab_. No field name is required. Here is one example with a screen shot of GUI: 
+In order to define the list of samples into the group (condition) and label (for plots) information, please click on the button _Set Groups_. You can load or type in all the information needed separated by tab. After filling in the information, make sure to click on ‘Save’ to save this information (a file groups.tab will be created in the working directory). 
+
+[[Images/RNA-Seq_Doc/Fig. 14. Load_Sample_Groups.png|alt=Fig. 14. Load_Sample_Groups]] _Fig. 14. Load_Sample_Groups_
+
+
+Alternatively, groups can also be loaded from a predefined file _groups.tab_. No field name is required. Here is one example with a screen shot of GUI: 
 <sample> <Group_name> <label>
 test_1	test	test1
 test_2	test	test2
@@ -101,21 +139,30 @@ control_1	control	control1
 control_2	control	control2
 
 
+[[Images/RNA-Seq_Doc/Fig. 15. Save_Sample_Groups.png|alt=Fig. 15. Save_Sample_Groups]] _Fig. 15. Save_Sample_Groups_
 
 Now, to report differentially expressed genes, it is required to provide contrasts, click on the button “Set Contrasts”.
 
-You need to enter the name of the groups to compare (contrasts). You can type a contrast per line where the first group (group1) will be compared to the second group (group2 as control). Make sure to save this information (a file contrasts.tab will be created). You can also load (read) the data from a predefined file _contrasts.tab_. No field name is required. Here is one example with a screen shot of GUI:
+You need to enter the name of the groups to compare (contrasts). Like sample groups, you can always type a contrast per line where the first group (group1) will be compared to the second group (group2 as control). Make sure to save this information (a file contrasts.tab will be created). 
+
+[[Images/RNA-Seq_Doc/Fig. 16. Load_Contrasts.png|alt=Fig. 16. Load_Contrasts]] _Fig. 16. Load_Contrasts_
+
+
+Also, You can load (read) the data from a predefined file _contrasts.tab_. No field name is required. Here is one example with a screen shot of GUI:
 <Group_name>	<Group_name>
 test	control
 
-
-
-
+[[Images/RNA-Seq_Doc/Fig. 17. Save_Contrasts.png|alt=Fig. 17. Save_Contrasts]] _Fig. 17. Save_Contrasts_
 
 Click on button _Dry run_ to check this phase tasks and settings, if there is no error message in the _Dry run_, then click on the button _Run_ to run this pipeline differential expression analysis phase on Biowulf cluster.
 
+[[Images/RNA-Seq_Doc/Fig. 19. DEG_DryRun.png|alt=Fig. 19. DEG_DryRun]] _Fig. 18. DEG_DryRun_
+
 
 The pipeline will generate an email when it begins running, and will also generate an email when it stops/fails.
+
+[[Images/RNA-Seq_Doc/Fig. 18. DEG_Started_SlurmEmail.png|alt=Fig. 18. DEG_Started_SlurmEmail]] _Fig. 19. DEG_Started_SlurmEmail_
+
 
 ### Output from DEG analysis
 
