@@ -6,3 +6,4 @@
     * [Output form Initial QC](https://github.com/CCBR/Pipeliner/wiki/RNA-Seq_Documentation#output-form-initial-qc)
  - [Phase 2: Differential Expression of Genes (DEG)](https://github.com/CCBR/Pipeliner/wiki/RNA-Seq_Documentation#phase-2-differential-expression-workflow)
     * [Output from DEG analysis](https://github.com/CCBR/Pipeliner/wiki/RNA-Seq_Documentation#output-from-deg-analysis)
+## [FAQ](https://github.com/CCBR/Pipeliner/wiki/FAQ#faq)
