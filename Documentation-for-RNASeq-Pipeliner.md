@@ -1,6 +1,7 @@
 ## Introduction to Pipeliner 
 Pipeliner provides access to some of the NGS data analysis pipelines used by CCBR on the [NIH Biowulf Cluster](https://hpc.nih.gov/). Pipeliner allows the user to select a set of data files, such as fastq sequence reads, and process them via a sequence of programs that constitute an analysis 'pipeline' to reach an endpoint, such as a QC report or a list of differentially expressed genes/isoforms. The program provides a graphical user interface (GUI) in which pipeline options are configured using pulldowns and text entry fields. Once configured, the pipeline is executed on the [NIH Biowulf Cluster](https://hpc.nih.gov/).
 
+
 ## Pre-requisites
 1. An account on the NIH Biowulf Linux Cluster
 Pipeliner runs on the NIH Biowulf cluster and uses a graphical interface. To use the program one must log into Biowulf using ssh with X11 packet forwarding. For instance:
@@ -25,17 +26,19 @@ and launch the Pipeliner program:
 
 `ccbrpipe.sh` 
 
-The GUI takes a few seconds to open.
-
-
+The GUI might take a few seconds to open.
 [[Images/RNA-Seq_Doc/Fig. 1. Pipeliner_GUI.png|alt=Fig. 1. Pipeliner_GUI]] _Fig. 1. Pipeliner_GUI_
 	
 # Running the RNASeq-pipeline 
+This section offers introduction to RNASeq-pipeline and a brief overview of the processing workflow, followed by step-by-step instruction for using two sections for initial quality control assessment and analysis of differential gene expression. Finally, the generated output files and directories  are briefly discussed.
+Please, refer [previous section](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-Pipeliner#how-to-launch-the-pipeliner-gui) for specific instructions to launch the CCBRpipeliner GUI. Here, we assume you succeed to launch the GUI and ready to run the RNASeq-pipeline.
 
-Please refer above for specific instructions to launch the CCBRpipeliner GUI. Here, we assume you succeed to launch the GUI as shown below: 
+## Example dataset and experimental design:
+
+The example we here used consists of paired-end (PE) mRNA-Seq dataset, a poly-A selected library from human cells. There are four samples in total i.e Test and Control. Each group of samples contains two technical replicates. Since, it is PE data there are two read files for each sample e.g. test_1.R1.fastq.gz and test_1.R2.fastq.gz. The current objective is to determine the differentially expressed genes from the dataset that pass the initialQC phase.
 
 ## Phase 1: Initial QC 
-In the project information section the text-box needs to be filled up e.g. the Project ID (please see examples in right-hand side), NIH email address in _Email address_ (a mandatory field) and _Flow Cell ID_ text box (please see examples in right-hand side).
+After launching the GUI, in the project information section the text-box needs to be filled up e.g. the Project ID (please see examples on right-hand side of the text box), NIH email address in _Email address_ (a mandatory field) and _Flow Cell ID_ text box (please see examples in right-hand side).
 
 [[Images/RNA-Seq_Doc/Fig. 2. Project_Information.png|alt=Fig. 2. Project_Information]] _Fig. 2. Project_Information_
 
