@@ -1,6 +1,6 @@
-## [Introduction to Pipeliner](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-Pipeliner#introduction-to-pipeliner)
- - [Pre-requisites](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-Pipeliner#pre-requisites)
- - [How to launch the Pipeliner GUI](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-Pipeliner#how-to-launch-the-pipeliner-gui)
+## [Introduction to Pipeliner](https://github.com/CCBR/Pipeliner/wiki/Introduction-to-Pipeliner#introduction-to-pipeliner)
+ - [Pre-requisites](https://github.com/CCBR/Pipeliner/wiki/Introduction-to-Pipeliner#pre-requisites)
+ - [How to launch the Pipeliner GUI](https://github.com/CCBR/Pipeliner/wiki/Introduction-to-Pipeliner#how-to-launch-the-pipeliner-gui)
 
 ## [Running the RNASeq pipeline](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-Pipeliner#running-the-rnaseq-pipeline)
  - [Example dataset](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-Pipeliner#example-dataset)
