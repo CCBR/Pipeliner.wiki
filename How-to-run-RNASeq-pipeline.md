@@ -1,10 +1,10 @@
 # Running the RNASeq-pipeline 
 This section offers introduction to RNASeq-pipeline and a brief overview of the processing workflow, followed by step-by-step instruction for using two sections for initial quality control assessment and analysis of differential gene expression. Finally, the generated output files and directories  are briefly discussed.
-Please, refer [previous section](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-Pipeliner#how-to-launch-the-pipeliner-gui) for specific instructions to launch the CCBRpipeliner GUI. Here, we assume you succeed to launch the GUI and ready to run the RNASeq-pipeline.
+Please, refer different page for specific instructions on [how to launch the CCBRpipeliner GUI](https://github.com/CCBR/Pipeliner/wiki/Introduction-to-Pipeliner#how-to-launch-the-pipeliner-gui). Here, we assume you succeed to launch the GUI and ready to run the RNASeq-pipeline.
 
 ## Example dataset:
 
-The example we here used consists of paired-end (PE) mRNA-Seq dataset, a poly-A selected library from human cells. There are four samples in total i.e Test and Control. Each group of samples contains two technical replicates. Since, it is PE data there are two read files for each sample e.g. test_1.R1.fastq.gz and test_1.R2.fastq.gz. The current objective is to determine the differentially expressed genes from the dataset that pass the initialQC phase.
+The example used consists of paired-end (PE) mRNA-Seq dataset, a poly-A selected library from human cells. There are four samples in total. Each group of samples (i.e Test and Control) contains two technical replicates. Since, it is PE data there are two read files for each sample e.g. test_1.R1.fastq.gz and test_1.R2.fastq.gz. The current objective is to determine the differentially expressed genes from the dataset that pass the initialQC phase.
 
 ## Phase 1: Initial QC 
 ### Project information 
