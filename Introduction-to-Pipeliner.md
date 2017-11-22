@@ -31,5 +31,5 @@ and launch the Pipeliner program:
 `$ ccbrpipe.sh` 
 
 The GUI might take a few seconds to open.
-[[Images/RNA-Seq_Doc/Fig. 1. Pipeliner_GUI.png|alt=Fig. 1. Pipeliner_GUI]] _Fig. 1. Pipeliner_GUI_
+[[Images/Pipeliner_introduction/Fig. Pipeliner_GUI.png|alt=Fig. Pipeliner_GUI]] _Fig. Pipeliner_GUI_
 	
