@@ -8,17 +8,17 @@ The example used consists of paired-end (PE) mRNA-Seq dataset, a poly-A selected
 
 ## Phase 1: Initial QC 
 ### Project information 
-After launching the GUI, in the project information section the text-box needs to be filled up e.g. the Project ID (please see examples on right-hand side of the text box), NIH email address in _Email address_ (a mandatory field) and _Flow Cell ID_ text box (please see examples in right-hand side).
+After launching the GUI, in the project information section the text-box (please see dashed yellow color box in the following figure) needs to be filled up e.g. the Project ID (please see examples on right-hand side of the text box), NIH email address in _Email address_ (a mandatory field) and _Flow Cell ID_ text box (please see examples in right-hand side).
 
 [[Images/RNA-Seq_Doc/Fig. 2. Project_Information.png|alt=Fig. 2. Project_Information]] _Fig. 2. Project_Information_
 
 ### Global Settings
-Now, in the _Global Settings_ section, select a family of pipeline that you are intended to run. Click on scroll down menu Select a pipeline and make the selection. Also, select a _Genome_ by clicking on the scroll down menu e.g. hg38 etc. 
+Now, in the _Global Settings_ section, select a family of pipeline that you are intended to run (please see dashed blue color box in the following figure). Click on scroll down menu Select a pipeline and make the selection. Also, select a _Genome_ by clicking on the scroll down menu e.g. hg38 etc. 
 
 [[Images/RNA-Seq_Doc/Fig. 3. Global Settings.png|alt=Fig. 3. Global_Settings]] _Fig. 3. Global_Settings_
 
 ### Project Description and RNASeq
-A project description or notes can be added in a text box that appears after clicking the _Project Description_ tab.
+A project description or notes can be added in a text box that appears after clicking the _Project Description_ tab (please see dashed red color box in the following figure).
 In the pipeline tab RNASeq, to enter the _Data Directory_ a full path can be typed to the directory containing all the fastq files or one can browse to the directory using _Open Directory_ e.g. /data/rawdata/.
 
 [[Images/RNA-Seq_Doc/Fig. 3. Select_Data_Directory.png|alt=Fig. 3. Select_Data_Directory]] _Fig. 3. Select_Data_Directory_
