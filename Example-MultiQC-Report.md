@@ -1,6 +1,6 @@
 # MultiQC Report
 A modular tool to aggregate results from bioinformatics analyses across many samples into a single report.
-Not sure where to start? Watch a tutorial video [here](https://www.youtube.com/watch?v=qPbIlO_KWN0).
+Not sure where to start? Watch a tutorial video [here](https://www.youtube.com/watch?v=qPbIlO_KWN0). The example MultiQC file can be [downloaded here](Images/RNA-Seq_Doc/MultiQC_Report/multiqc_report.html.zip) (use right click and "save links as").
 ## General Statistics 
 A tabular form of general statistics can be found at the begining of the MultiQC report file. Which look like this:
 [[Images/RNA-Seq_Doc/MultiQC_Report/General Statistics.png|alt=Fig. General Statistics]] 
