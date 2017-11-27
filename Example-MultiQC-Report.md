@@ -50,16 +50,34 @@ The cumulative percentage count of the proportion of your library which has seen
 * Alignment Scores 
 * Gene Counts
 Statistics from results generated using `--quantMode GeneCounts`. The three tabs show counts for unstranded RNA-seq, counts for the 1st read strand aligned with RNA and counts for the 2nd read strand aligned with RNA.
-* featureCounts
+# featureCounts
 [Subread featureCounts](http://bioinf.wehi.edu.au/featureCounts/) is a highly efficient general-purpose read summarization program that counts mapped reads for genomic features such as genes, exons, promoter, gene bodies, genomic bins and chromosomal locations.
 
+# RSeQC
+[RSeQC](http://rseqc.sourceforge.net/) package provides a number of useful modules that can comprehensively evaluate high throughput RNA-seq data.
+* Read Distribution
+[Read Distribution](http://rseqc.sourceforge.net/#read-distribution-py) calculates how mapped reads are distributed over genome features.
+* Infer experiment
+[Infer experiment](http://rseqc.sourceforge.net/#infer-experiment-py) counts the percentage of reads and read pairs that match the strandedness of overlapping transcripts. It can be used to infer whether RNA-seq library preps are stranded (sense or antisense).
 
+# Picard
+[Picard](http://broadinstitute.github.io/picard/) is a set of Java command line tools for manipulating high-throughput sequencing data.
+* Mark Duplicates
+* RnaSeqMetrics Assignment
+Number of bases in primary alignments that align to regions in the reference genome.
+* Gene Coverage
 
+# Preseq
+[Preseq](http://smithlabresearch.org/software/preseq/) estimates the complexity of a library, showing how many additional unique reads are sequenced for increasing total read count. A shallow curve indicates complexity saturation. The dashed line shows a perfectly complex library where total reads = unique reads.
 
+* Complexity curve
+Note that the x axis is trimmed at the point where all the datasets show 80% of their maximum y-value, to avoid ridiculous scales.
 
+# Samtools
+[Samtools](http://www.htslib.org/) is a suite of programs for interacting with high-throughput sequencing data.
 
-
-
+Samtools Flagstat
+This module parses the output from `samtools flagstat`. All numbers in millions.
 
 
 
