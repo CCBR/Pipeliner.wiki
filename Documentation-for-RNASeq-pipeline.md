@@ -70,7 +70,10 @@ After the Initial QC part of the pipeline is complete all the resulting output f
 ### Output form Initial QC
 
 Results from Initial QC will be generated after the pipeline phase 1 completes successfully, the working directory _workingDir_ will contain the following folders/files:
-* Reports: contains reports related to the job submitted and initialQC, including a very useful file summary of QC. The file [multiqc_report.html](https://github.com/CCBR/Pipeliner/wiki/Example-MultiQC-Report#multiqc-report) is a comprehensive and interactive HTML page aggregating QC metrics across several tools. 
+* Reports: contains reports related to the job submitted and initialQC, including a very useful file summary of QC. The file [multiqc_report.html](https://github.com/CCBR/Pipeliner/wiki/Example-MultiQC-Report#multiqc-report) is a comprehensive and interactive HTML page aggregating QC metrics across several tools.
+
+[[https://github.com/CCBR/Pipeliner/blob/master/multiqc_report.html]]
+[Interactive multiqc report](https://github.com/CCBR/Pipeliner/blob/master/multiqc_report.html)
 * Bam: Contains aligned read files (.bam) and its index files (.bai)
 * FQscreen: results after screening FastQ file against a sequence databases so you can quickly see if your libraries contain the types of sequence you think they do, and if not then what sources of contamination might be in there. 
 * kraken: Contains output files generated from kraken-report and *.krona.html files for visualization of reports.
