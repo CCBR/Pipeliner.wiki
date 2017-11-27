@@ -2,7 +2,7 @@
  - [Pre-requisites](https://github.com/CCBR/Pipeliner/wiki/Introduction-to-Pipeliner#pre-requisites)
  - [How to launch the Pipeliner GUI](https://github.com/CCBR/Pipeliner/wiki/Introduction-to-Pipeliner#how-to-launch-the-pipeliner-gui)
 
-## [Running the RNASeq pipeline](https://github.com/CCBR/Pipeliner/wiki/How-to-run-RNASeq-pipeline#running-the-rnaseq-pipeline)
+## [Running the RNASeq pipeline](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-pipeline#running-the-rnaseq-pipeline)
  - [Example dataset](https://github.com/CCBR/Pipeliner/wiki/How-to-run-RNASeq-pipeline#example-dataset)
  - [Phase 1: Initial QC](https://github.com/CCBR/Pipeliner/wiki/How-to-run-RNASeq-pipeline#phase-1-initial-qc)
     * [Output form Initial QC](https://github.com/CCBR/Pipeliner/wiki/How-to-run-RNASeq-pipeline#output-form-initial-qc)
