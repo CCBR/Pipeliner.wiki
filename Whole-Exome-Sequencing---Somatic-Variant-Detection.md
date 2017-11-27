@@ -6,4 +6,5 @@ For all exome and genome pipelines, workflows consist of 2 stages: initial QC, a
 
 Next, in the 'Pipeline Family' dropdown menu, select 'exomeseq'. In the 'Genome' dropdown menu, select the human or mouse reference genome version you prefer for your analysis. Currently, mm9 is not fully supported. In addition, some tools are not available for hg38 (e.g., MutSigCV), and will not run if hg38 is selected. We recommend hg19 for all human analyses, unless the user has good reason to prefer hg38.
 
-## Input Data
+### Input Specification
+
