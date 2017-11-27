@@ -21,6 +21,47 @@ This plot shows the number of reads with certain lengths of adapter trimmed. Obs
 # FastQC
 [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a quality control tool for high throughput sequence data, written by Simon Andrews at the Babraham Institute in Cambridge.
 
+# Per Sequence Quality Scores
+The number of reads with average quality scores. Shows if a subset of reads has poor quality. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/3%20Per%20Sequence%20Quality%20Scores.html).
+
+# Per Base Sequence Content
+The proportion of each base position for which each of the four normal DNA bases has been called. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/4%20Per%20Base%20Sequence%20Content.html).
+
+# Per Sequence GC Content
+The average GC content of reads. Normal random library typically have a roughly normal distribution of GC content. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/5%20Per%20Sequence%20GC%20Content.html).
+
+# Per Base N Content
+The percentage of base calls at each position for which an N was called. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/6%20Per%20Base%20N%20Content.html).
+
+# Sequence Length Distribution
+The distribution of fragment sizes (read lengths) found. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/7%20Sequence%20Length%20Distribution.html).
+
+# Sequence Duplication Levels
+The relative level of duplication found for every sequence. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/8%20Duplicate%20Sequences.html).
+
+# Overrepresented sequences
+The total amount of overrepresented sequences found in each library. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/9%20Overrepresented%20Sequences.html) for further information.
+
+# Adapter Content
+The cumulative percentage count of the proportion of your library which has seen each of the adapter sequences at each position. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/10%20Adapter%20Content.html). Only samples with ≥ 0.1% adapter contamination are shown.
+
+# STAR
+[STAR](https://github.com/alexdobin/STAR) is an ultrafast universal RNA-seq aligner.
+* Alignment Scores 
+* Gene Counts
+Statistics from results generated using `--quantMode GeneCounts`. The three tabs show counts for unstranded RNA-seq, counts for the 1st read strand aligned with RNA and counts for the 2nd read strand aligned with RNA.
+* featureCounts
+[Subread featureCounts](http://bioinf.wehi.edu.au/featureCounts/) is a highly efficient general-purpose read summarization program that counts mapped reads for genomic features such as genes, exons, promoter, gene bodies, genomic bins and chromosomal locations.
+
+
+
+
+
+
+
+
+
+
 
 
 [ddd](https://github.com/CCBR/Pipeliner/blob/102bbbc2e24ae286f6ddb9c5ce58996ccb854dde/multiqc_report.html)
