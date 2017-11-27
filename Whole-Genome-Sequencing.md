@@ -2,7 +2,7 @@ This section offers an introduction to the Whole Genome Sequencing (WGS) pipelin
 
 # Initial QC
 
-For all exome and genome pipelines, workflows consist of 2 stages: initial QC, and variant calling. The initialQC portion of the workflow MUST ALWAYS BE EXECUTED TO COMPLETION BEFORE VARIANT CALLING. Following initialization of the GUI, the user is required to supply a project ID (this can be left as the default 'project', or can be changed to something more meaningful), and email address (must be an NIH email address 'user.name@nih.gov' to use several proprietary NIH-licensed tools), and a flow cell ID (can be any additional descriptor you prefer).
+For all exome and genome pipelines, workflows consist of 2 stages: initial QC and variant calling. The initialQC portion of the workflow MUST ALWAYS BE EXECUTED TO COMPLETION BEFORE VARIANT CALLING. Following initialization of the GUI, the user is required to supply a project ID (this can be left as the default 'project', or can be changed to something more meaningful), and email address (must be an NIH email address 'user.name@nih.gov' to use several proprietary NIH-licensed tools), and a flow cell ID (can be any additional descriptor you prefer).
 
 Next, in the 'Pipeline Family' dropdown menu, select 'genomeseq'. In the 'Genome' dropdown menu, select the human or mouse reference genome version you prefer for your analysis. Currently, mm9 is not fully supported. In addition, some tools are not available for hg38 (e.g., MutSigCV), and will not run if hg38 is selected. We recommend hg19 for all human analyses, unless the user has good reason to prefer hg38.
 
@@ -29,35 +29,35 @@ Next, in the 'Options' box at the bottom of the GUI, you can specify the branch 
 
 Progress and success/failure of your pipeline can be tracked several ways:
 1. Within the GUI, set up the fields exactly as you did above when you started the pipeline, but instead of initializing, select 'Progress' from the 'View' menu at the top of the GUI. This will generate a workflow, with the the completed steps in colored circles, and the incomplete steps in gray.
-2 Alternatively, you can simply read the last line of the 'snakemake.log' file in the 'Reports' directory within the the working directory. This file is written to every time a job is submitted or completed, giving you information concerning the % jobs completed, as well as any error messages describing failed jobs.
+2 Alternatively, you can simply read the last line of the 'snakemake.log' file in the 'Reports' directory within the working directory. This file is written to every time a job is submitted or completed, giving you information concerning the % jobs completed, as well as any error messages describing failed jobs.
 
 ## InitialQC Workflow and Outputs
 
-The main outputs of the initialQC portion of the WES pipeline are the 'multiqc_report.html' and the final BAM files that serve as input for all variant calling tools (all named as SAMPLENAME.recal.bam). The multiqc_report.html file resides in the working directory, can be opened in any html viewer (e.g., Firefox, Safari, Chrome, etc.), and contains details of all QC metrics generated in our pipeline. Specifically, users should focus on the coverage statistics, read quality statistics, and duplication rates in the 'General Statistics' table at the top of the report, as well as utilizing the summarizing plots to examine contamination rates, trimming performance, and mapping/coverage performance.
+The main outputs of the initialQC portion of the WGS pipeline are the 'multiqc_report.html' and the final BAM files that serve as input for all variant calling tools (all named as SAMPLENAME.recal.bam). The multiqc_report.html file resides in the working directory, can be opened in any html viewer (e.g., Firefox, Safari, Chrome, etc.), and contains details of all QC metrics generated in our pipeline. Specifically, users should focus on the coverage statistics, read quality statistics, and duplication rates in the 'General Statistics' table at the top of the report, as well as utilizing the summarizing plots to examine contamination rates, trimming performance, and mapping/coverage performance.
 
-# WES Variant Detection Workflows
+# WGS Variant Detection Workflows
 
-Once you have thoroughly examined the QC outputs for your samples, and you are content with the overall quality of your data, you are ready to move on to variant detection. The CCBR Pipeliner module provides 3 options for variant detection that can be run following successful completion of the initialQC portion of the WES pipeline.
+Once you have thoroughly examined the QC outputs for your samples, and you are content with the overall quality of your data, you are ready to move on to variant detection. The CCBR Pipeliner module provides 3 options for variant detection that can be run following successful completion of the initialQC portion of the WGS pipeline.
 
-1. Germline Variant Calling - This workflow essentially executes GATK Best Practices with a few modifications to call germline SNPs and INDELs. In addition, we provide structural variants called using Manta v1.2.0, and basic analyses of sample relatedness and ancestry (e.g., % European, African, etc.)
+1. Germline Variant Calling - This workflow essentially executes GATK Best Practices with a few modifications to call germline SNPs and INDELs. In addition, we provide structural variants called using Manta v1.2.0, Delly, and Svaba. We also provide copy number calling using Canvas, and basic analyses of sample relatedness and ancestry (e.g., % European, African, etc.).
 
-2. Tumor-Normal Somatic Variant Calling - This workflow calls somatic SNPs and INDELs using three variant detection algorithms, generates copy number calls with CNVkit, structural variants with Manta v1.2.0 and Delly, estimates of contamination and tumor purity/clonality, and basic analyses of sample relatedness and ancestry (e.g., % European, African, etc.)
+2. Tumor-Normal Somatic Variant Calling - This workflow calls somatic SNPs and INDELs using three variant detection algorithms, generates copy number calls with CNVkit and Canvas, structural variants with Manta v1.2.0, Delly and Svaba, estimates of contamination and tumor purity/clonality, and basic analyses of sample relatedness and ancestry (e.g., % European, African, etc.).
 
-3. Tumor-only Somatic Variant Calling - This workflow calls somatic SNPs and INDELs using only MuTect2, generates copy number calls with CNVkit, structural variants with Manta v1.2.0 and Delly, and basic analyses of sample relatedness and ancestry (e.g., % European, African, etc.)
+3. Tumor-only Somatic Variant Calling - This workflow calls somatic SNPs and INDELs using only MuTect2, generates copy number calls with Canvas, structural variants with Manta v1.2.0, and basic analyses of sample relatedness and ancestry (e.g., % European, African, etc.).
 
 ## Germline Variant Detection Pipeline
 
-This pipeline can be started in exactly the same manner as the initialQC workflow described above, with the exception that you do NOT need to initialize another working directory. Simply point the 'Data Directory' and 'Working Directory' fields to the same location as you did for the initialQC workflow, select 'Germline' in the Options box, ensure you have selected the appropriate exome capture kit's BED target file, and proceed to the Dry Run and Run buttons, in that order again.
+This pipeline can be started in exactly the same manner as the initialQC workflow described above, with the exception that you do NOT need to initialize another working directory. Simply point the 'Data Directory' and 'Working Directory' fields to the same location as you did for the initialQC workflow, select 'Germline' in the Options box, and proceed to the Dry Run and Run buttons, in that order again.
 
 ### SNPs and INDELs
-This pipeline is essentially the GATK Best Practices with a few alterations detailed below. Briefly, joint SNP and INDEL variant detection is conducted across all samples included in a pipeline run using the GATK Haplotypcaller under default settings. This produces the 'combined.vcf' call file, which is then masked for off-target calls (those not found within the exome capture target regions) to produce the file 'exome.recode.vcf'. This file is subsequently filtered at two levels of stringency based on several GATK annotations:
+This pipeline is essentially the GATK Best Practices with a few alterations detailed below. Briefly, joint SNP and INDEL variant detection is conducted across all samples included in a pipeline run using the GATK Haplotypcaller under default settings. This produces the 'combined.vcf' call file. This file is subsequently filtered at two levels of stringency based on several GATK annotations:
 
-1. A strict set of criteria (QD < 2.0, FS > 60.0, MQ < 40.0, MQRankSum < -12.5, ReadPosRankSum < -8.0 for SNPs; QD < 2.0, FS > 200.0, ReadPosRankSum < -20.0 for INDELs) generates the 'exome.strictFilter.vcf'. This call set is highly stringent, maximizing the true positive rate at the expense of an elevated false negative rate. This call set is really only intended for more general population genetic scale analyses (e.g., burden tests, admixture, linkage/pedigree based analysis, etc.) where the elevated false positive rate of WES can be significantly confounding.
+1. A strict set of criteria (QD < 2.0, FS > 60.0, MQ < 40.0, MQRankSum < -12.5, ReadPosRankSum < -8.0 for SNPs; QD < 2.0, FS > 200.0, ReadPosRankSum < -20.0 for INDELs) generates the 'combined.strictFilter.vcf'. This call set is highly stringent, maximizing the true positive rate at the expense of an elevated false negative rate. This call set is really only intended for more general population genetic scale analyses (e.g., burden tests, admixture, linkage/pedigree based analysis, etc.) where false positives can be significantly confounding.
 
-2. A relaxed set of criteria (QD < 2.0, FS > 60.0 for SNPs; QD < 2.0, FS > 200.0 for INDELs) generates the 'exome.relaxedFilter.vcf' file. This call set is an attempt to optimize the balance between false positive and false negative, and is generally suitable for all discovery applications. Unless you have strong justification otherwise, the 'exome.relaxedFilter.vcf' file should be used for all downstream analyses.
+2. A relaxed set of criteria (QD < 2.0, FS > 60.0 for SNPs; QD < 2.0, FS > 200.0 for INDELs) generates the 'combined.relaxedFilter.vcf' file. This call set is an attempt to optimize the balance between false positive and false negative, and is generally suitable for all discovery applications. Unless you have strong justification otherwise, the 'combined.relaxedFilter.vcf' file should be used for all downstream analyses.
 
 ### Structural Variants
-Structural variants are called using Manta, and the resulting joint VCF is manta_out/results/variants/diploidSV.vcf.gz.
+Structural variants called using Manta result in a joint VCF residing at manta_out/results/variants/diploidSV.vcf.gz.
 
 ### Additional Outputs
 1. sample_network.bmp - this file is found in the main working directory, and is a phylogenetic network depicting the relationships amongst all samples including in the pipeline run, based on raw genetic distance. This figure essentially acts a QC to ensure that any related samples actually appear related, multiple samples from the same person, pedigree, or ethnic group actually cluster as expected, etc.
@@ -67,6 +67,13 @@ Structural variants are called using Manta, and the resulting joint VCF is manta
 3. full_annot.txt.zip - this is the full annotation table generated by the AVIA annotation tool (https://avia-abcc.ncifcrf.gov/apps/site/sub_analysis/?id=3). After decompressing, this tab-delimited table can be opened in excel or any text editing tool, and corresponds to all variants called in the 'exome.relaxedFilter.vcf' call set. It contains extensive annotations concerning predicted impacts of individual mutations (e.g., SIFT, Polyphen, etc.), known SNP/INDEL identifiers (e.g., dbSNP, COSMIC, ClinVar, etc.), population allele frequencies (ExAC, 1k Genomes), and much more.
 
 ## Tumor-Normal Somatic Variant Detection Pipeline
+
+In addition to the target BED file, the tumor-normal pipelines require specifying the tumor-normal pairs, and there are two ways to do this:
+
+1. The paired normal and tumor samples can be specified directly in the GUI. When you specify 'Somatic Tumor-Normal' in the Pipeline dropdown menu of the Options box, a 'Pairs' window will open. Within that window you can write in the pairs, with each pair on a separate line, the normal sample in the first column, the tumor sample in the second column, and with a tab separating the columns.
+2. Another way to provide the sample pairings is to have them written in a text file named 'pairs', in the same format as required in the pairs box (Normal\tTumor\n; a unique pair on each line). You can place this file in the working directory (you'll have to replace the 'pairs' files that already resides there) and then simply click the 'Load' button below the 'Pairs' box. This will load the pairs directly into the JSON.
+
+Individual germline samples samples can be used multiple times (e.g., for multiple tumors from the same patient), as long as one of the two samples in the pair is unique. You cannot run the exact pair in duplicate in the same run.
 
 ### SNPs and INDELs
 SNPs and/or short INDELs (shorter than the length of the NGS read) are independently called using 3 tools:
