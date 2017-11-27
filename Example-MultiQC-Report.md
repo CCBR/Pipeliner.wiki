@@ -26,33 +26,33 @@ This plot shows the number of reads with certain lengths of adapter trimmed. Obs
 # Per Sequence Quality Scores
 The number of reads with average quality scores. Shows if a subset of reads has poor quality. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/3%20Per%20Sequence%20Quality%20Scores.html).
 
-[[Images/RNA-Seq_Doc/MultiQC_Report/Per Sequence Quality Scores.png|alt=Fig. Per Sequence Quality Scores]] _Fig. Per Sequence Quality Scores_
+[[Images/RNA-Seq_Doc/MultiQC_Report/Per Sequence Quality Score.png|alt=Fig. Per Sequence Quality Score]] _Fig. Per Sequence Quality Score_
 
 
 # Per Base Sequence Content
 The proportion of each base position for which each of the four normal DNA bases has been called. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/4%20Per%20Base%20Sequence%20Content.html).
 
-[[Images/RNA-Seq_Doc/MultiQC_Report/Per Base Sequence Content.png|alt=Fig. Per Base Sequence Content]] _Fig. Per Base Sequence Content_
+[[Images/RNA-Seq_Doc/MultiQC_Report/Per base sequence content.png|alt=Fig. Per base sequence content]] _Fig. Per base sequence content_
 
 # Per Sequence GC Content
 The average GC content of reads. Normal random library typically have a roughly normal distribution of GC content. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/5%20Per%20Sequence%20GC%20Content.html).
 
-[[Images/RNA-Seq_Doc/MultiQC_Report/Per Sequence GC Content.png|alt=Fig. Per Sequence GC Content]] _Fig. Per Sequence GC Content_
+[[Images/RNA-Seq_Doc/MultiQC_Report/Per sequence GC content.png|alt=Fig. Per sequence GC content]] _Fig. Per sequence GC content_
 
 # Per Base N Content
 The percentage of base calls at each position for which an N was called. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/6%20Per%20Base%20N%20Content.html).
 
-[[Images/RNA-Seq_Doc/MultiQC_Report/Per Base N Content.png|alt=Fig. Per Base N Content]] _Fig. Per Base N Content_
+[[Images/RNA-Seq_Doc/MultiQC_Report/Per base N content.png|alt=Fig. Per base N content]] _Fig. PPer base N content_
 
 # Sequence Length Distribution
 The distribution of fragment sizes (read lengths) found. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/7%20Sequence%20Length%20Distribution.html).
 
-[[Images/RNA-Seq_Doc/MultiQC_Report/Sequence Length Distribution.png|alt=Fig. Sequence Length Distribution]] _Fig. Sequence Length Distribution_
+[[Images/RNA-Seq_Doc/MultiQC_Report/Sequence length distribution.png|alt=Fig. Sequence length distribution]] _Fig. Sequence length distribution_
 
 # Sequence Duplication Levels
 The relative level of duplication found for every sequence. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/8%20Duplicate%20Sequences.html).
 
-[[Images/RNA-Seq_Doc/MultiQC_Report/Sequence Duplication Levels.png|alt=Fig. Sequence Duplication Levels]] _Fig. Sequence Duplication Levels_
+[[Images/RNA-Seq_Doc/MultiQC_Report/Sequence duplication level.png|alt=Fig. Sequence duplication level]] _Fig. Sequence Duplication level_
 
 # Overrepresented sequences
 The total amount of overrepresented sequences found in each library. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/9%20Overrepresented%20Sequences.html) for further information.
@@ -62,7 +62,7 @@ The total amount of overrepresented sequences found in each library. See the [Fa
 # Adapter Content
 The cumulative percentage count of the proportion of your library which has seen each of the adapter sequences at each position. See the [FastQC help](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/10%20Adapter%20Content.html). Only samples with ≥ 0.1% adapter contamination are shown.
 
-[[Images/RNA-Seq_Doc/MultiQC_Report/Adapter Content.png|alt=Fig. Adapter Content]] _Fig. Adapter Content_
+[[Images/RNA-Seq_Doc/MultiQC_Report/Adapter content.png|alt=Fig. Adapter content]] _Fig. Adapter content_
 
 # STAR
 [STAR](https://github.com/alexdobin/STAR) is an ultrafast universal RNA-seq aligner.
