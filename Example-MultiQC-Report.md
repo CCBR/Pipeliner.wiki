@@ -14,9 +14,12 @@ This plot shows the number of reads with certain lengths of adapter trimmed. Obs
 [[Images/RNA-Seq_Doc/MultiQC_Report/Cutadapt.png|alt=Fig. Cutadapt]] _Fig. Cutadapt_
 
 # FastQ Screen
-FastQ Screen allows you to screen a library of sequences in FastQ format against a set of sequence databases so you can see if the composition of the library matches with what you expect.
+[FastQ Screen](http://www.bioinformatics.babraham.ac.uk/projects/fastq_screen/) allows you to screen a library of sequences in FastQ format against a set of sequence databases so you can see if the composition of the library matches with what you expect.
 
-[[Images/RNA-Seq_Doc/MultiQC_Report/General Statistics.png|alt=Fig. General Statistics]] _Fig. General Statistics_
+[[Images/RNA-Seq_Doc/MultiQC_Report/General Statistics.png|alt=Fig. General Statistics]] _Fig. FastQ Screen_
+
+# FastQC
+[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is a quality control tool for high throughput sequence data, written by Simon Andrews at the Babraham Institute in Cambridge.
 
 
 
