@@ -8,3 +8,15 @@ Next, in the 'Pipeline Family' dropdown menu, select 'exomeseq'. In the 'Genome'
 
 ### Input Specification
 
+Inputs for all WES and WGS pipelines are expected to be raw gzipped fastq files, from paired-end library construction only. SINGLE-END DATA IS NOT SUPPORTED. In addition, all read files for a single pipeline run are to be present in a single directory. There are currently two options for file naming:
+ 1. Each sample should have two gzipped fastq files named as follows: SAMPLENAME.R1.fastq.gz, SAMPLENAME.R2.fastq.gz
+ 2. Files can have any other extension beyond the SAMPLENAME portion of the file name, as long as paired files for a sample have identical SAMPLENAMEs. However, if the file extension does NOT match that described above (SAMPLENAME.R1.fastq.gz), then an additional file named 'labels.txt' must reside in the same directory. Within this file, the user must provide in two tab-separated columns the full name of the original file as named in the data directory (column 1) and the properly formatted file name as described above (e.g., SAMPLENAME.R1.fastq.gz) (column 2). If the 'labels.txt' file is provided, then all files in the data directory must be provided in the labels.txt file, not just the files for which renaming is required. In addition, sample renaming occurs at the fastq file level, NOT at the sample level. As a result, the 'labels.txt' file must contain an entry for every file separately, as follows:
+SAMPLENAME1_1000_R1_fastq.gz  SAMPLENAME1.R1.fastq.gz
+SAMPLENAME1_1000_R2_fastq.gz  SAMPLENAME1.R2.fastq.gz
+SAMPLENAME2_1000_R1_fastq.gz  SAMPLENAME2.R1.fastq.gz
+SAMPLENAME2_1000_R2_fastq.gz  SAMPLENAME2.R2.fastq.gz
+
+Once all read files have been placed in a single data directory, and they have been properly named or a 'labels.txt' files has been provided, you can use the 'Open Directory' button next to the 'Data Directory' input field to navigate to the directory that contains your input data. Similarly, you can then use the 'Open Directory' button next to the 'Working Directory' input field to navigate to a parent directory where you want output data to be written. Once you have pointed to this parent directory, you must then add an additional unique name for a working directory to be created. As an example:
+
+ 1. Use open directory to navigate to '/data/CCBR/projects'
+ 2. In the 'Working Directory' input field, add to this path the name of the directory that will be created and within which all pipeline outputs will be written: '/data/CCBR/projects/pipe_out_to_be_created'
