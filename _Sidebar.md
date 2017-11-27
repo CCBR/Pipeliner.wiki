@@ -3,10 +3,10 @@
  - [How to launch the Pipeliner GUI](https://github.com/CCBR/Pipeliner/wiki/Introduction-to-Pipeliner#how-to-launch-the-pipeliner-gui)
 
 ## [Running the RNASeq pipeline](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-pipeline#running-the-rnaseq-pipeline)
- - [Example dataset](https://github.com/CCBR/Pipeliner/wiki/How-to-run-RNASeq-pipeline#example-dataset)
- - [Phase 1: Initial QC](https://github.com/CCBR/Pipeliner/wiki/How-to-run-RNASeq-pipeline#phase-1-initial-qc)
-    * [Output form Initial QC](https://github.com/CCBR/Pipeliner/wiki/How-to-run-RNASeq-pipeline#output-form-initial-qc)
- - [Phase 2: Differential Expression of Genes (DEG)](https://github.com/CCBR/Pipeliner/wiki/How-to-run-RNASeq-pipeline#phase-2-differential-expression-workflow)
-    * [Output from DEG analysis](https://github.com/CCBR/Pipeliner/wiki/How-to-run-RNASeq-pipeline#output-from-deg-analysis)
+ - [Example dataset](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-pipeline#example-dataset)
+ - [Phase 1: Initial QC](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-pipeline#phase-1-initial-qc)
+    * [Output form Initial QC](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-pipeline#output-form-initial-qc)
+ - [Phase 2: Differential Expression of Genes (DEG)](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-pipeline#phase-2-differential-expression-workflow)
+    * [Output from DEG analysis](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-pipeline#output-from-deg-analysis)
 
 ## [FAQ](https://github.com/CCBR/Pipeliner/wiki/FAQ#faq)
