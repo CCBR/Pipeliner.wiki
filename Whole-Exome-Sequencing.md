@@ -70,6 +70,13 @@ Structural variants are called using Manta, and the resulting joint VCF is manta
 
 ## Tumor-Normal Somatic Variant Detection Pipeline
 
+In addition to the target BED file, the tumor-normal pipelines require specifying the tumor-normal pairs, and there are two ways to do this:
+
+1. The paired normal and tumor samples can be specified directly in the GUI. When you specify 'Somatic Tumor-Normal' in the Pipeline dropdown menu of the Options box, a 'Pairs' window will open. Within that window you can write in the pairs, with each pair on a separate line, the normal sample in the first column, the tumor sample in the second column, and with a tab separating the columns.
+2. Another way to provide the sample pairings is to have them written in a text file named 'pairs', in the same format as required in the pairs box (Normal\tTumor\n; a unique pair on each line). You can place this file in the working directory (you'll have to replace the 'pairs' files that already resides there) and then simply click the 'Load' button below the 'Pairs' box. This will load the pairs directly into the JSON.
+
+Individual germline samples samples can be used multiple times (e.g., for multiple tumors from the same patient), as long as one of the two samples in the pair is unique. You cannot run the exact pair in duplicate in the same run.
+
 ### SNPs and INDELs
 SNPs and/or short INDELs (shorter than the length of the NGS read) are independently called using 3 tools:
 1. MuTect2 - results found in mutect2_out directory. We STRONGLY recommend using the final MuTect2 variant calls for all downstream analyses. We use a panel of normals (PON) developed from the ExAC (excluding TCGA) dataset, filtered for variants <0.001 in the general population, and also including and in-house set of blacklisted recurrent germline variants that are not found in any population databases. We provide additional callers for comparison and due to the preference of more heavily used callers by some investigators, and also for the eventual approach of joint somatic detection across multiple callers.
