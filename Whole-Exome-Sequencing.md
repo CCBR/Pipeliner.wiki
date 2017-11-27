@@ -37,6 +37,12 @@ Progress and success/failure of your pipeline can be tracked several ways:
 
 The main outputs of the initialQC portion of the WES pipeline are the 'multiqc_report.html' and the final BAM files that serve as input for all variant calling tools (all named as SAMPLENAME.recal.bam). The multiqc_report.html file resides in the working directory, can be opened in any html viewer (e.g., Firefox, Safari, Chrome, etc.), and contains details of all QC metrics generated in our pipeline. Specifically, users should focus on the coverage statistics, read quality statistics, and duplication rates in the 'General Statistics' table at the top of the report, as well as utilizing the summarizing plots to examine contamination rates, trimming performance, and mapping/coverage performance.
 
-Once you have thoroughly examined the QC outputs for your samples, and you are content with the overall quality of your data, you are ready to move on to variant detection.
-
 # WES Variant Detection Workflows
+
+Once you have thoroughly examined the QC outputs for your samples, and you are content with the overall quality of your data, you are ready to move on to variant detection. The CCBR Pipeliner module provides 3 options for variant detection that can be run following successful completion of the initialQC portion of the WES pipeline.
+
+1. Germline Variant Calling - This workflow essentially executes GATK Best Practices with a few modifications to call germline SNPs and INDELs. In addition, we provide structural variants called using Manta v1.2.0, and basic analyses of sample relatedness and ancestry (e.g., % European, African, etc.)
+
+2. Tumor-Normal Somatic Variant Calling - This workflow calls somatic SNPs and INDELs using three variant detection algorithms, generates copy number calls with CNVkit, structural variants with Manta v1.2.0 and Delly, estimates of contamination and tumor purity/clonality, and basic analyses of sample relatedness and ancestry (e.g., % European, African, etc.)
+
+3. Tumor-only Somatic Variant Calling - This workflow calls somatic SNPs and INDELs using only MuTect2, generates copy number calls with CNVkit, structural variants with Manta v1.2.0 and Delly, and basic analyses of sample relatedness and ancestry (e.g., % European, African, etc.)
