@@ -17,7 +17,11 @@ After launching the GUI, in the project information section the text-box (please
 [[Images/RNA-Seq_Doc/Fig. Project_Information.png|alt=Fig. Project_Information]] _Fig. Project_Information_
 
 ### Global Settings
-Now, in the _Global Settings_ section, select a family of pipeline that you are intended to run (please see dashed blue color box in the following figure). Click on scroll down menu Select a pipeline and make the selection. Also, select a _Genome_ by clicking on the scroll down menu e.g. hg38 etc. 
+Now, in the _Global Settings_ section, select a family of pipeline that you are intended to run (please see dashed blue color box in the following figure). Click on scroll down menu Select a pipeline and make the selection. Also, select a _Genome_ by clicking on the scroll down menu e.g. hg38 etc. Currently, the CCBR Pipeliner RNASeq pipeline only supports the following genome builds:
+* hg19
+* hg38
+* mm9
+* mm10
 
 [[Images/RNA-Seq_Doc/Fig. Global_Settings.png|alt=Fig. Global_Settings]] _Fig. Global_Settings_
 
