@@ -6,7 +6,8 @@ Please, refer different page for specific instructions on [how to launch the CCB
 
 The example used consists of paired-end (PE) mRNA-Seq dataset, a poly-A selected library from human cells. There are four samples in total. Each group of samples (i.e Test and Control) contains two technical replicates. Since, it is PE data there are two read files for each sample e.g. 
 * test_1.R1.fastq.gz 
-* test_1.R2.fastq.gz. 
+* test_1.R2.fastq.gz
+ 
 Note that "R1" and "R2" do not represent the replicate number, denote forward and reverse reads, respectively. The current objective is to determine the differentially expressed genes from the dataset that pass the initialQC phase.
 
 ## Phase 1: Initial QC 
