@@ -1,6 +1,6 @@
 # MultiQC Report
 A modular tool to aggregate results from bioinformatics analyses across many samples into a single report.
-Not sure where to start? Watch a tutorial video [here](https://www.youtube.com/watch?v=qPbIlO_KWN0). The example MultiQC file can be [downloaded here](Images/RNA-Seq_Doc/MultiQC_Report/multiqc_report.html.zip) (use right click and "save links as").
+Not sure where to start? Watch a tutorial video [here](https://www.youtube.com/watch?v=qPbIlO_KWN0). The example MultiQC file can be [downloaded here](Images/RNA-Seq_Doc/MultiQC_Report/multiqc_report.html.zip).
 ## General Statistics 
 A tabular form of general statistics can be found at the begining of the MultiQC report file. Which look like this:
 [[Images/RNA-Seq_Doc/MultiQC_Report/General Statistics.png|alt=Fig. General Statistics]] 
@@ -126,8 +126,4 @@ This module parses the output from `samtools flagstat`. All numbers in millions.
 [[Images/RNA-Seq_Doc/MultiQC_Report/Samtools_Flagstat.png|alt=Fig. Samtools_Flagstat]] _Fig. Samtools_Flagstat_
 
 
-
-
-[ddd](https://github.com/CCBR/Pipeliner/blob/102bbbc2e24ae286f6ddb9c5ce58996ccb854dde/multiqc_report.html)
-[[Images/RNA-Seq_Doc/MultiQC_Report.png|alt=Fig. 2. Project_Information]] _Fig. 2. Project_Information_
 ***
