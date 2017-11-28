@@ -1,4 +1,4 @@
-This section offers an introduction to the Whole Genome Sequencing (WGS) pipelines available in the CCBR Pipeliner module, an overview of each workflows, and detailed descriptions of the QC and variant calling outputs. For detailed descriptions of the individual tools outlined in the WES workflows, refer to the specific tool's documentation and web sites (tools are listed below).
+This section offers an introduction to the Whole Genome Sequencing (WGS) pipelines available in the CCBR Pipeliner module, an overview of each workflows, and detailed descriptions of the QC and variant calling outputs. For detailed descriptions of the individual tools outlined in the WGS workflows, refer to the specific tool's documentation and web sites (tools are listed below).
 
 # Initial QC
 
@@ -96,7 +96,7 @@ Two different tools are used for copy number calling in the WGS tumor-normal wor
 2. Canvas - We also call CNVs (and tumor purity and ploidy as well) with Canvas. Outputs are written to the canvas_out directory. For each tumor-normal pair, a separate directory is generated (e.g., canvas_out/NORMAL+TUMOR/) with CNV VCFs for the tumor and normal written separately. In addition, in the header of each tumor VCF, estimates for purity and ploidy are given.
 
 ### Germline Variants
-Germline SNPs and INDELs are called jointly across all samples following the WES Germline workflow (outlined above), and the final VCF (combined.vcf) is written in the germline_vcfs directory.
+Germline SNPs and INDELs are called jointly across all samples following the WGS Germline workflow (outlined above), and the final VCF (combined.vcf) is written in the germline_vcfs directory.
 
 ### Tumor Purity, Contamination, Sample Network, Admixture
 To estimate tumor purity and contamination, we utilized ThetA2 and Conpair, respectively. The results of these two tools are summarized in the final multiqc_report.html file generated in the main working directory, and the outputs for these tools are generated in the conpair_out and theta_out directories. A sample phylogenetic network illustrating the relationships amongst all samples in the analysis based on raw genetic distance is generated (sample_network.bmp) in the main working directory. In addition, an admixture table (admixture_out/admixture_table.tsv) is generated that can be directly opened in excel, and depicts the proportion ancestry for the 5 super populations of the 1000 genomes dataset (EUR=European, EAS=East Asian, SAS=South Asian, AFR=African, AMR=Americas) of each sample run through the pipeline.
