@@ -27,6 +27,9 @@ Now, in the _Global Settings_ section, select a family of pipeline that you are 
 
 ### Project Description and RNASeq
 A project description or notes can be added in a text box that appears after clicking the _Project Description_ tab (please see dashed red color box in the following figure).
+
+[[Images/RNA-Seq_Doc/Fig. Project_description and RNA-Seq.png|alt=Fig. Project_description and RNA-Seq]] _Fig. Project_description and RNA-Seq_
+
 In the pipeline tab RNASeq, to enter the _Data Directory_ a full path can be typed to the directory containing all the fastq files or one can browse to the directory using _Open Directory_ e.g. /data/rawdata/.
 
 [[Images/RNA-Seq_Doc/Fig. Select_Data_Directory.png|alt=Fig. Select_Data_Directory]] _Fig. Select_Data_Directory_
