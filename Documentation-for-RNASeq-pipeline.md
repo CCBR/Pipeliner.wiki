@@ -8,7 +8,7 @@ The example used consists of paired-end (PE) mRNA-Seq dataset, a poly-A selected
 * test_1.R1.fastq.gz 
 * test_1.R2.fastq.gz
  
-Note that "R1" and "R2" do not represent the replicate number, denote forward and reverse reads, respectively. The current objective is to determine the differentially expressed genes from the dataset that pass the initialQC phase.
+Note that "R1" and "R2" do not represent the replicate number, but they denote forward and reverse reads, respectively. The current objective is to determine the differentially expressed genes from the dataset that pass the initialQC phase.
 
 ## Phase 1: Initial QC 
 ### Project information 
