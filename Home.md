@@ -1,5 +1,4 @@
 # Welcome to the Pipeliner wiki!
-## [Pipeliner Overview](https://github.com/CCBR/Pipeliner/wiki/Pipeliner-Overview)
 ## [RNA-Seq Gene Expression Pipeline Documentation](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-pipeline#running-the-rnaseq-pipeline)
 ### [Introduction to Pipeliner](https://github.com/CCBR/Pipeliner/wiki/Introduction-to-Pipeliner#introduction-to-pipeliner)
  - [Pre-requisites](https://github.com/CCBR/Pipeliner/wiki/Introduction-to-Pipeliner#pre-requisites)
