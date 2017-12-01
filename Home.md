@@ -13,9 +13,8 @@
  - [Phase 2: Differential Expression of Genes (DEG)](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-pipeline#phase-2-differential-expression-workflow)
     * [Output from DEG analysis](https://github.com/CCBR/Pipeliner/wiki/Documentation-for-RNASeq-pipeline#output-from-deg-analysis)
 
-## [RNASeq Variant Calling Pipeline Documentation](https://github.com/CCBR/Pipeliner/wiki/RNAseq-Variant-Calling)
-## [RNASeq Fusion Detection Pipeline Documentation](https://github.com/CCBR/Pipeliner/wiki/RNASeq-Fusion-Detection)
 ## [Whole Exome Sequencing Pipeline Documentation](https://github.com/CCBR/Pipeliner/wiki/Whole-Exome-Sequencing)
+## [RNASeq Fusion Detection Pipeline Documentation](https://github.com/CCBR/Pipeliner/wiki/RNASeq-Fusion-Detection)
 ## [Whole Genome Sequencing Pipeline Documentation](https://github.com/CCBR/Pipeliner/wiki/Whole-Genome-Sequencing)
-
+## [RNASeq Variant Calling Pipeline Documentation](https://github.com/CCBR/Pipeliner/wiki/RNAseq-Variant-Calling)
 ## [FAQ](https://github.com/CCBR/Pipeliner/wiki/FAQ#faq)
