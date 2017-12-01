@@ -12,6 +12,8 @@
     * [Example MultiQC report (Screen shots)](https://github.com/CCBR/Pipeliner/wiki/2a.-Example-MultiQC-Report#multiqc-report)
  - [Phase 2: Differential Expression of Genes (DEG)](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#phase-2-differential-expression-workflow)
     * [Output from DEG analysis](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#output-from-deg-analysis)
+    * [Example DEG report (Screen shots)](https://github.com/CCBR/Pipeliner/wiki/2b.-Example-DEG-(DESeq2)-Report)
+
 
 
 ## [Whole Exome Sequencing Pipeline Documentation](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing)
