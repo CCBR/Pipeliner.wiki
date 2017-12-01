@@ -4,7 +4,7 @@
  - [How to launch the Pipeliner GUI](https://github.com/CCBR/Pipeliner/wiki/1.-Introduction-to-Pipeliner#how-to-launch-the-pipeliner-gui)
 
 
-## [RNA-Seq Gene Expression Pipeline Documentation](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#running-the-rnaseq-pipeline)
+## [RNA-Seq Gene Expression Pipeline Documentation](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation)
 ### [Running the RNASeq pipeline](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#running-the-rnaseq-pipeline)
  - [Example dataset](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#example-dataset)
  - [Phase 1: Initial QC](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#phase-1-initial-qc)
