@@ -1,6 +1,6 @@
 Welcome to **Pipeliner** - an open-source and scalable solution to NGS analysis powered by the NIH's [Biowulf](https://hpc.nih.gov/) cluster. 
 
-Pipeliner provides access to a set of best-practices NGS pipelines developed, tested, and benchmarked by experts at [CCBR](https://ccbr.ccr.cancer.gov/) and [NCBR](https://ncbr.ncifcrf.gov/). This wiki is the main source of documentation for users and developers working with or contributing to `Pipeliner`. If you are unfamiliar with Pipeliner or this is the first time hearing about this project, please check out our getting started section.
+Pipeliner provides access to a set of best-practices NGS pipelines developed, tested, and benchmarked by experts at [CCBR](https://ccbr.ccr.cancer.gov/) and [NCBR](https://ncbr.ncifcrf.gov/). This wiki is the main source of documentation for users and developers working with or contributing to `Pipeliner`. If you are unfamiliar with Pipeliner or this is the first time hearing about this project, please check out the links below.
 
 ## Quick Navigation
 | About Pipeliner             | Project & Community              | FAQs          | Technical Documentation                  |
