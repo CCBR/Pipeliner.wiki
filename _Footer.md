@@ -1,1 +1,1 @@
-CCBR/Pipeliner/wiki/scRNASeq
+CCBR/Pipeliner/wiki/WXS
