@@ -1,1 +1,1 @@
-CCBR/Pipeliner/wiki/WXS
+[Back to wiki home](https://github.com/CCBR/Pipeliner/wiki)
