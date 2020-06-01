@@ -10,4 +10,4 @@ In the rawData directory for the project, create a directory titled “h5”. Na
 In the GUI, follow the standard usage to select the scRNASeq pipeline and an organism genome of interest. Current supported genomes are GRCh38 (human) and mm10 (mouse).
 ![scrnaSeq_GUI_launch](Images/scRNASeq_Doc/scRNASeq_GUI.png)
 
-
+Set the data directory the parent directory **containing** the h5 directory, **not** the h5 directory directly.  Create the working directory as normal and “Initialize Directory”. If set up properly, symlinks to the h5 files should be created within the working directory.
