@@ -38,11 +38,15 @@ All relevant databases are used for cell type identification; the choice of data
 #### Sample Tab Files
 As before, `groups.tab` contains three columns for each sample:
 
-`FileNameHeader(noExtension)    GroupID    SampleAlias`
+```
+FileNameHeader(noExtension)    GroupID    SampleAlias
+```
 
 `contrasts.tab` contains two columns:
 
-`Group1    Group2`
+```
+Group1    Group2
+```
 
 Contrasts are calculated as `Group1-Group2`.
 
@@ -57,8 +61,9 @@ Sample4    Group2    S4
 
 and `contrasts.tab` would contain:
 
-`Group2    Group1`
-
+```
+Group2    Group1
+```
 #### CITESeq
 CITESeq is a recent addition to single-cell technologies where antibody capture is used in conjunction with scRNASeq. This allows for more direct correlation to traditional cell sorting techniques, where surface markers are used to identify cells. By selecting this option, it retrieves the CITESeq data from the h5 object and performs relevant scaling and normalization, per [Seurat recommendations](https://satijalab.org/seurat/v3.1/multimodal_vignette.html) 
 
