@@ -59,13 +59,13 @@ Sample3    Group1    S3
 Sample4    Group2    S4
 ```
 
-and `contrasts.tab` would contain:
+and to determine `Group2-Group1`, `contrasts.tab` would contain:
 
 ```
 Group2    Group1
 ```
 #### CITESeq
-CITESeq is a recent addition to single-cell technologies where antibody capture is used in conjunction with scRNASeq. This allows for more direct correlation to traditional cell sorting techniques, where surface markers are used to identify cells. By selecting this option, it retrieves the CITESeq data from the h5 object and performs relevant scaling and normalization, per [Seurat recommendations](https://satijalab.org/seurat/v3.1/multimodal_vignette.html) 
+CITESeq is a recent addition to single-cell technologies where antibody capture is used in conjunction with scRNASeq. This allows for more direct correlation to traditional cell sorting techniques, where surface markers are used to identify cells. By selecting this option, it retrieves the CITESeq data from the h5 object and performs relevant scaling and normalization, per [Seurat recommendations](https://satijalab.org/seurat/v3.1/multimodal_vignette.html).
 
 
 
