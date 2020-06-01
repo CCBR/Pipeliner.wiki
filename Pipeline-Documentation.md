@@ -3,6 +3,7 @@
 - [Pre-requisites](https://github.com/CCBR/Pipeliner/wiki/1.-Introduction-to-Pipeliner#pre-requisites) 
 - [How to launch the Pipeliner GUI](https://github.com/CCBR/Pipeliner/wiki/1.-Introduction-to-Pipeliner#how-to-launch-the-pipeliner-gui)
 
+
 ## RNA-seq
 ### [Gene and isoform expression pipeline](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation)
 #### [Tutorial using test dataset](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#example-dataset)
@@ -16,10 +17,16 @@
 - [Getting Started](https://github.com/CCBR/Pipeliner/wiki/4.-RNASeq-Fusion-Detection#getting-started)
 - [Output from Quality-control](https://github.com/CCBR/Pipeliner/wiki/4.-RNASeq-Fusion-Detection#quality-control)
 - [Output from Gene-fusions analysis](https://github.com/CCBR/Pipeliner/wiki/4.-RNASeq-Fusion-Detection#gene-fusion-outputs)
+- [Additional Outputs](https://github.com/CCBR/Pipeliner/wiki/4.-RNASeq-Fusion-Detection#additional-outputs)
+
 
 ### [RNA variant calling pipeline](https://github.com/CCBR/Pipeliner/wiki/6.-RNAseq-Variant-Calling)
+- [Getting Started](https://github.com/CCBR/Pipeliner/wiki/6.-RNAseq-Variant-Calling#getting-started)
+- [Outputs from Quality-control](https://github.com/CCBR/Pipeliner/wiki/6.-RNAseq-Variant-Calling#quality-control)
+- [Outputs from Variant Calling](https://github.com/CCBR/Pipeliner/wiki/6.-RNAseq-Variant-Calling#variant-calling-outputs)
+- [Additional Outputs](https://github.com/CCBR/Pipeliner/wiki/6.-RNAseq-Variant-Calling#additional-outputs)
+
 
 ## DNA-seq
 ### [Whole exome sequencing pipeline](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing)
 ### [Whole genome sequencing pipeline](https://github.com/CCBR/Pipeliner/wiki/5.-Whole-Genome-Sequencing)
-## [FAQ](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq)
