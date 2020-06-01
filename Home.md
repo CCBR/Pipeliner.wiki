@@ -7,7 +7,7 @@ Pipeliner provides access to a set of best-practices NGS pipelines developed, te
 |----------------------------|---------------------------------|-------------------------------|---------------------------|
 | [[/Images/assets/tools.png]] | [[/Images/assets/users.png]] | [[/Images/assets/help.png]] | [[/Images/assets/database.png]] |
 | [About Pipeliner](https://github.com/CCBR/Pipeliner/wiki/1.-Introduction-to-Pipeliner#introduction-to-pipeliner) | [Project & Community](https://github.com/CCBR/Pipeliner/wiki/Community-and-contribution)       | [FAQ](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq) | [Technical Documentation]()|
-| Introducing Pipeliner - prerequisites and how to getting started | About our community, how to contribute and make feature requests | Frequently asked questions and solutions to common problems | Detailed technical documentation for users and developers about each of our pipelines |
+| Introducing Pipeliner - prerequisites and how to get started | About our community, how to contribute and make feature requests | Frequently asked questions and solutions to common problems | Detailed technical documentation for users and developers about each of our pipelines |
 
 ## Questions or need help?
 Please check out our [contact]() page for different ways of getting in touch.
