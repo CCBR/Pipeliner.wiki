@@ -10,6 +10,6 @@ Pipeliner provides access to a set of best-practices NGS pipelines developed, te
 | Introducing Pipeliner, prerequisites and how to get started | About our community, how to contribute and make feature requests | Frequently asked questions and solutions to common problems | Detailed technical documentation for users and developers about each of our pipelines |
 
 ## Questions or need help?
-Please check out our [FAQ](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq) or [contact]() page for different ways of getting in touch.
+Please check out our [FAQ](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq) or [contact](https://github.com/CCBR/Pipeliner/wiki/Contact-us) page for different ways of getting in touch.
 
 
