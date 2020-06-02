@@ -2,4 +2,4 @@
 - [Getting Started](https://github.com/CCBR/Pipeliner/wiki/1.-Introduction-to-Pipeliner)
 - [Pipeline Documentation](https://github.com/CCBR/Pipeliner/wiki/Pipeline-Documentation)
 - [FAQs](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq)
-- [Contact Us]()
+- [Contact Us](https://github.com/CCBR/Pipeliner/wiki/Contact-us)
