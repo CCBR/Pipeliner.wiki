@@ -29,4 +29,10 @@
 
 ## DNA-seq
 ### [I. Whole exome sequencing pipeline](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing)
+- [Getting Started](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing#getting-started)
+- [Quality-control](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing#initialqc-workflow-and-outputs)
+- [Variant Detection Workflows](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing#wes-variant-detection-workflows)
+  - [Germline variant calling pipeline](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing#germline-variant-detection-pipeline)
+  - [Tumor-Normal somatic variant calling pipeline](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing#tumor-normal-somatic-variant-detection-pipeline)
+  - [Tumor-only somatic variant calling pipeline](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing#tumor-only-somatic-variant-detection-pipeline)
 ### [II. Whole genome sequencing pipeline](https://github.com/CCBR/Pipeliner/wiki/5.-Whole-Genome-Sequencing)
