@@ -1,1 +1,1 @@
-[Back to wiki home](https://github.com/CCBR/Pipeliner/wiki)
+[Home](https://github.com/CCBR/Pipeliner/wiki) / [About](https://github.com/CCBR/Pipeliner/wiki/1.-Introduction-to-Pipeliner#introduction-to-pipeliner) / [Project](https://github.com/CCBR/Pipeliner/wiki/Community-and-contribution) / [FAQs](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq) / [Pipeline Docs](https://github.com/CCBR/Pipeliner/wiki/Pipeline-Documentation)
