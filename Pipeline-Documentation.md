@@ -5,7 +5,7 @@
 
 
 ## RNA-seq
-### [Gene and isoform expression pipeline](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation)
+### [I. Gene and isoform expression pipeline](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation)
 #### [Tutorial using test dataset](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#example-dataset)
  - [Phase 1: Initial QC](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#phase-1-initial-qc)
     * [Output form Initial QC](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#output-form-initial-qc)
@@ -13,14 +13,14 @@
  - [Phase 2: Differential Expression of Genes (DEG)](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#phase-2-differential-expression-workflow)
     * [Output from DEG analysis](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#output-from-deg-analysis)
     * [Example DEG report (Screen shots)](https://github.com/CCBR/Pipeliner/wiki/2b.-Example-DEG-(DESeq2)-Report)
-### [Gene-fusions pipeline](https://github.com/CCBR/Pipeliner/wiki/4.-RNASeq-Fusion-Detection)
+### [II. Gene-fusions pipeline](https://github.com/CCBR/Pipeliner/wiki/4.-RNASeq-Fusion-Detection)
 - [Getting Started](https://github.com/CCBR/Pipeliner/wiki/4.-RNASeq-Fusion-Detection#getting-started)
 - [Output from Quality-control](https://github.com/CCBR/Pipeliner/wiki/4.-RNASeq-Fusion-Detection#quality-control)
 - [Output from Gene-fusions analysis](https://github.com/CCBR/Pipeliner/wiki/4.-RNASeq-Fusion-Detection#gene-fusion-outputs)
 - [Additional Outputs](https://github.com/CCBR/Pipeliner/wiki/4.-RNASeq-Fusion-Detection#additional-outputs)
 
 
-### [RNA variant calling pipeline](https://github.com/CCBR/Pipeliner/wiki/6.-RNAseq-Variant-Calling)
+### [III. RNA variant calling pipeline](https://github.com/CCBR/Pipeliner/wiki/6.-RNAseq-Variant-Calling)
 - [Getting Started](https://github.com/CCBR/Pipeliner/wiki/6.-RNAseq-Variant-Calling#getting-started)
 - [Outputs from Quality-control](https://github.com/CCBR/Pipeliner/wiki/6.-RNAseq-Variant-Calling#quality-control)
 - [Outputs from Variant Calling](https://github.com/CCBR/Pipeliner/wiki/6.-RNAseq-Variant-Calling#variant-calling-outputs)
@@ -28,5 +28,5 @@
 
 
 ## DNA-seq
-### [Whole exome sequencing pipeline](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing)
-### [Whole genome sequencing pipeline](https://github.com/CCBR/Pipeliner/wiki/5.-Whole-Genome-Sequencing)
+### [I. Whole exome sequencing pipeline](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing)
+### [II. Whole genome sequencing pipeline](https://github.com/CCBR/Pipeliner/wiki/5.-Whole-Genome-Sequencing)
