@@ -1,5 +1,3 @@
-# Theory behind RNA-seq
-
 ## Introduction
 RNA-sequencing (**RNA-seq**) has a wide variety of applications; this transcriptome profiling method can be used to quantify gene and isoform expression, find changes in alternative splicing, detect gene-fusion events, call variants and much more. 
 
