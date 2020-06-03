@@ -13,20 +13,20 @@ The data that is generated will determine whether you have the potential to answ
 ### Library contruction
 rRNA can comprise up to 80% of the RNA in a cell. An important consideration is the RNA extraction protocol that will be used to remove the highly abundant ribosomal RNA (rRNA). For eukaryotic cells, there are two major considerations: choosing whether to enrich for mRNA or whether to deplete rRNA. 
 
-**mRNA**
+**mRNA:**
 Poly-(A) selection is the a common method used to enrich for mRNA. This method generates the highest percentage of reads which will ultimately map to protein coding genes-- making it a common choice for most applications. That being said, poly(A)-selection requires your RNA to be of high quality with minimal degradation. Degraded samples that are followed with ploy(A)-selection may result in a 3’ bias, which in effect, may introduce downstream biases into your results. 
 
-**total RNA**
+**total RNA:**
 The second method captures total RNA through depletion of rRNA. This method allows you to examine both mRNA and other non-coding RNA species such as lncRNAs. Again, depending on the question you are trying to answer this may be the right method for you. Although, it should be noted that both methods, mRNA and total RNA, require RINs (>8). But if you samples do contain slightly degraded RNA, you might be able to use the total RNA method over poly(A)-selection. 
 
 ### Sequencing Depth
 Sequencing depth or library size is another important design factor. As sequencing depth is increased, more transcript will be detected (up until a saturation point), and their relative abundance will be quantified more accurately.
 
-**mRNA: poly(A)-selection**
+**mRNA ~ poly(A)-selection:**
 For mRNA libraries, we recommend a minimum sequencing depth of 10-20M paired-end reads (or 20-40M reads). RNA must be high quality. 
 
 
-**total RNA: rRNA depletion**
+**total RNA ~ rRNA depletion:**
 For total RNA libraries, we recommend a sequencing depth of 25-60M paired-end reads (or 50-120M reads). RNA must be high quality.
 
 > Note: In the sections below, when I say paired-end reads I am referring to read pairs generated from paired-end sequencing of a given cDNA fragement. You will sometimes see reads reported as pairs of reads or total reads.
@@ -36,10 +36,10 @@ Sequencing depth again depends on the aims of the experiment. Are you trying to 
 ### Replicates
 Another important design factor is the number of replicates. That being said, biological replicates are always preferred over technical replicates. 
 
-**Recommended**
+**Recommended:**
 We recommend 4 biological replicates per experimental condition or group. Having more replicates is good several reasons, and in the real world problems arise, if you have a bad sample that cannot be used due to severe QC issues, you are still left with 3 biological replicates.  This allows you to drop a bad sample without comprising statistical power downstream. 
 
-**Bare Minimum**
+**Bare Minimum:**
 If cost is a factor, at a minimum, 3 biological replicates will ensure good statistical power for downstream analysis.
 
 ### Reducing Batch Effects 
@@ -61,8 +61,7 @@ To reduce the possibility of introducing batch effects from sequencing, all samp
 | Control_rep_3 |   WT  |   1   |    2   |
 | Control_rep_4 |   WT  |   2   |    2   |
 
-> Batch = properly balanced batches, easily corrected :relaxed:
-
+> Batch = properly balanced batches, easily corrected :relaxed:  
 > Batch* = Totally confounded Groups and Batches, cannot be corrected :worried:
 
 That being said, some problems cannot corrected for bioinformatically. If your variable of interest is totally confounded with your batches, applying batch correction to fix the problem is not going to work, and will lead to undesired results (i.e. `Batch*` column). If batches must be introduced due to other constraining factors, please keep note which samples belong to each batch, and please put some thought into how to properly balance the batches.
@@ -77,10 +76,10 @@ Before drawing biological conclusions, it is important to perform quality contro
 
 The general idea is to assess the quality of your reads before and after adapter removal, and to check for different sources of contamination before proceeding to alignment. Here are a few of tools that we use and recommend.
 
-**FastQC**
+**FastQC:**
 To assess sequencing quality of your data, we recommend running FastQC before and after adapter trimming. FastQC generates a set of basic statistics to identify problems that can arise during sequencing or library preparation. FastQC will summarizes per base and per read QC metrics such as quality scores and GC content (ideally, this plot should have a normal distribution with no forms of bimodality). It will also summarize the distribution of sequence lengths and will report the presence of adapter sequences, which is one reason we run it after removing adapters.
 
-**FastQ Screen and Kraken**
+**FastQ Screen and Kraken:**
 During the process of sample collection to library preparation, there is a risk for introducing wanted sources of DNA. FastQ Screen compares your sequencing data to a set of different reference genomes to determine if there is contamination. It allows a user to see if the composition of your library matches with what you expect. If your data has high levels of human, mouse, fungi, or bacterial contamination, FastQ Screen will tell you. FastQ Screen will tell you what percentage of your library aligns to these different reference genomes.
 
 If there are high levels of microbial contamination, Kraken will provide an estimation of the taxonomic composition. Kraken can be used in conjunction with Krona to produce interactive reports.
@@ -88,15 +87,15 @@ If there are high levels of microbial contamination, Kraken will provide an esti
 > Note: Due to high levels of homology between organisms there may be a small portion of your reads that align to an unexpected reference genome. Again, this should be a minimal percentage of your reads.
 
 ### Post-alignment
-Agian, there are a many tools available to assess the quality of you data post-alignment, and as stated before, there is no need to re-invent the wheel. Please see the table below for a generalized set of guidelines for different pre/post QC metrics.
+Again, there are many tools available to assess the quality of you data post-alignment, and as stated before, there is no need to re-invent the wheel. Please see the table below for a generalized set of guidelines for different pre/post QC metrics.
 
-**Preseq**
+**Preseq:**
 Preseq can be used to estimate the complexity of a library for each of your samples. If the duplication rate is very high, the overall library complexity will be low. Low library complexity could signal an issue with library prepartion where very little input RNA was over amplified.
 
-**Picard CollectRNAseqMetrics**
+**Picard CollectRNAseqMetrics:**
 Picard has a particularly useful sub-command called CollectRNAseqMetrics which reports the number and percentage of reads that align to various regions: such as coding, intronic, UTR, intergenic and ribosomal regions. This is particularly useful as you would expect a library constructed with ploy(A)-selection to have a high percentage of reads that map to coding regions. Picard CollectRNAseqMetrics will also report the uniformity of coverage across all genes, which is useful for determining whether a sample has a 3' bias (observed in libraries containing degraded RNA).
 
-**RSeQC**
+**RSeQC:**
 RSeQC is another particularity useful package that is taliored for RNA-seq data. The package is made up of over 20 sub-module that can be used to do things like calculate the average insert size between paired-end reads (which is useful for GEO upload), annotate the percentage of reads spanning known or novel splice junctions, and convert a BAM file into a normalized BigWig file.
 
 ### General QC Guidelines
@@ -123,13 +122,13 @@ Starting from raw data (FastQ files), how do we get a raw counts matrix, or how 
 
 >Raw data > Adapter Trimming > Alignment > Quantification
 
-**Adapter Trimming**
+**Adapter Trimming:**
 One of the first steps in this process is to remove any unwanted adapters sequences from your reads in before alignment. Adapters are composed of synthetic sequences and should be removed prior to alignment. Adapter removal is especially import in certain protocols, such as miRNA-seq. When smaller fragments are sequenced it is almost certain there will be some form of adapter contamination.
 
-**Alignment**
+**Alignment:**
 In the alignment step, we add biological context to the raw data. In this step, we align reads to the reference genome to find where the sequenced fragments originate. 
 
 Accurate alignment of the transcriptome is difficult. Alternative splicing introduces the problem of aligning to non-contiguous regions, and using traditional genomic alignment algorithms can produce inaccurate or low quality alignments due to the combination of alternative splicing and genomic variation (substitutions, insertions and deletions). This has lead to the development of *splice-aware* aligners like STAR, which are designed to overcomes these issues. STAR can also be run in a two-pass mode for enhanced detection of reads mapping to novel splice junctions. 
 
-**Quantification**
+**Quantification:**
 In the quantification step, the number of reads that mapped to a particular genomic feature (such as a gene or isoform) are counted. It is important to keep in mind that raw counts are bias by a number of factors such as library size, feature length, and other compositional biases. As so, it is important to normalize your data to remove these biases before summarizing differences between groups of samples. 
