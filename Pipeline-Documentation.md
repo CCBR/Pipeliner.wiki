@@ -1,7 +1,7 @@
 
 ## Getting started
-- [Pre-requisites](https://github.com/CCBR/Pipeliner/wiki/1.-Introduction-to-Pipeliner#pre-requisites) 
-- [How to launch the Pipeliner GUI](https://github.com/CCBR/Pipeliner/wiki/1.-Introduction-to-Pipeliner#how-to-launch-the-pipeliner-gui)
+### [I. Pre-requisites](https://github.com/CCBR/Pipeliner/wiki/1.-Introduction-to-Pipeliner#pre-requisites) 
+### [II. How to launch the Pipeliner GUI](https://github.com/CCBR/Pipeliner/wiki/1.-Introduction-to-Pipeliner#how-to-launch-the-pipeliner-gui)
 
 
 ## RNA-seq
