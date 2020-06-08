@@ -16,7 +16,7 @@ The quality-control and differential expression pipeline support the following g
 
 | Tool           | Version | Notes                                                                                                         |
 |----------------|:-------:|---------------------------------------------------------------------------------------------------------------|
-| FastQC         |  0.11.5 | **Quality-control step** to assess sequencing quality; run before and after cutadapt                          |
+| FastQC<sup></sup>         |  0.11.5 | **Quality-control step** to assess sequencing quality; run before and after cutadapt                          |
 | Cutadapt       |   1.18  | **Data processing step** to remove adapter sequences and perform quality trimming                             |
 | Kraken         |   1.1   | **Quality-control step** to assess microbial taxonomic composition                                            |
 | KronaTools     |   2.7   | **Quality-control step** to visualize kraken output                                                           |
@@ -39,15 +39,15 @@ The quality-control and differential expression pipeline support the following g
 
 ## References
 <sup>**1.**	Daley, T. and A.D. Smith, Predicting the molecular complexity of sequencing libraries. Nat Methods, 2013. 10(4): p. 325-7.</sup>  
-<sup>**2.**	Martin, M., Cutadapt removes adapter sequences from high-throughput sequencing reads. 2011 %9 next generation sequencing; small RNA; microRNA; adapter removal. Cutadapt removes adapter sequences from high-throughput sequencing reads, 2011. 17(1 %@ 2226-6089 %8 2011-05-02 %7 2011-08-02): p. 3.</sup>  
-<sup>**3.**	Dobin, A., et al., STAR: ultrafast universal RNA-seq aligner. Bioinformatics, 2013. 29(1): p. 15-21.</sup>  
-<sup>**4.**	Li, B. and C.N. Dewey, RSEM: accurate transcript quantification from RNA-Seq data with or without a reference genome. BMC Bioinformatics, 2011. 12: p. 323.</sup>  
-<sup>**5.**	Harrow, J., et al., GENCODE: the reference human genome annotation for The ENCODE Project. Genome Res, 2012. 22(9): p. 1760-74.</sup>
-<sup>**6.**	Law, C.W., et al., voom: Precision weights unlock linear model analysis tools for RNA-seq read counts. Genome Biol, 2014. 15(2): p. R29.</sup>  
-<sup>**7.**	Smyth, G.K., Linear models and empirical bayes methods for assessing differential expression in microarray experiments. Stat Appl Genet Mol Biol, 2004. 3: p. Article3.</sup> 
-<sup>**8.**	Fabregat, A., et al., The Reactome Pathway Knowledgebase. Nucleic Acids Res, 2018. 46(D1): p. D649-D655.</sup>  
-<sup>**9.**	Liberzon, A., et al., Molecular signatures database (MSigDB) 3.0. Bioinformatics, 2011. 27(12): p. 1739-40.</sup>  
-<sup>**10.**    Wang, L., et al. (2012). "RSeQC: quality control of RNA-seq experiments." Bioinformatics 28(16): 2184-2185.</sup>  
-<sup>**11.**    The Picard toolkit. https://broadinstitute.github.io/picard/.</sup>  
-<sup>**12.**    Love, M. I., et al. (2014). "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2." Genome Biol 15(12): 550.</sup>  
-
+<sup>**2.**    Andrews, S. (2010). FastQC: a quality control tool for high throughput sequence data. Available online at: http://www.bioinformatics.babraham.ac.uk/projects/fastqc.</sup>  
+<sup>**3.**	Martin, M., Cutadapt removes adapter sequences from high-throughput sequencing reads. 2011 %9 next generation sequencing; small RNA; microRNA; adapter removal. Cutadapt removes adapter sequences from high-throughput sequencing reads, 2011. 17(1 %@ 2226-6089 %8 2011-05-02 %7 2011-08-02): p. 3.</sup>  
+<sup>**4.**	Dobin, A., et al., STAR: ultrafast universal RNA-seq aligner. Bioinformatics, 2013. 29(1): p. 15-21.</sup>  
+<sup>**5.**	Li, B. and C.N. Dewey, RSEM: accurate transcript quantification from RNA-Seq data with or without a reference genome. BMC Bioinformatics, 2011. 12: p. 323.</sup>  
+<sup>**6.**	Harrow, J., et al., GENCODE: the reference human genome annotation for The ENCODE Project. Genome Res, 2012. 22(9): p. 1760-74.</sup>
+<sup>**7.**	Law, C.W., et al., voom: Precision weights unlock linear model analysis tools for RNA-seq read counts. Genome Biol, 2014. 15(2): p. R29.</sup>  
+<sup>**8.**	Smyth, G.K., Linear models and empirical bayes methods for assessing differential expression in microarray experiments. Stat Appl Genet Mol Biol, 2004. 3: p. Article3.</sup> 
+<sup>**9.**	Fabregat, A., et al., The Reactome Pathway Knowledgebase. Nucleic Acids Res, 2018. 46(D1): p. D649-D655.</sup>  
+<sup>**10.**	Liberzon, A., et al., Molecular signatures database (MSigDB) 3.0. Bioinformatics, 2011. 27(12): p. 1739-40.</sup>  
+<sup>**11.**    Wang, L., et al. (2012). "RSeQC: quality control of RNA-seq experiments." Bioinformatics 28(16): 2184-2185.</sup>  
+<sup>**12.**    The Picard toolkit. https://broadinstitute.github.io/picard/.</sup>  
+<sup>**13.**    Love, M. I., et al. (2014). "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2." Genome Biol 15(12): 550.</sup>  
