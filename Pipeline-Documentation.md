@@ -7,6 +7,7 @@
 ## RNA-seq
 ### [I. Gene and isoform expression pipeline](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation)
 #### [Theory and practical guidelines for RNA-seq](https://github.com/CCBR/Pipeliner/wiki/Theory-and-practical-guide-for-RNA-seq)
+#### [Expression pipeline tools and versions](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions)
 #### [Tutorial using test dataset](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#example-dataset)
  - [Phase 1: Initial QC](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#phase-1-initial-qc)
     * [Output form Initial QC](https://github.com/CCBR/Pipeliner/wiki/2.-RNA-Seq-Gene-Expression-Pipeline-Documentation#output-form-initial-qc)
