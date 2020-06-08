@@ -22,9 +22,9 @@
 | PCA Report      | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/PcaReport.Rmd)   | **Summarization step** to used to identify outliers prior to DE; contains pre- and post- normalization plots  |
 | MultiQC        | 1.4     | **Reporting step** to aggregate sample statistics and quality-control information across all sample           |
 ### Differential expression pipeline
-> _Raw counts matrix > Normalization > Differential Expression Analysis > Fuctional Analysis and Summarization_
+> _Raw counts matrix > Normalization > Differential Expression Analysis > Fuctional Impact and Summarization_
 
-**tool + version info comming soon...**
+**tool + version info coming soon...**
 
 ## References
 <sup>**1.**	Daley, T. and A.D. Smith, Predicting the molecular complexity of sequencing libraries. Nat Methods, 2013. 10(4): p. 325-7.</sup>  
