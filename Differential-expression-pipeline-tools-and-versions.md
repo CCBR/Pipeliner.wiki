@@ -26,7 +26,7 @@ The quality-control and differential expression pipeline support the following g
 | Picard         | 2.17.11 | **Quality-control step** to run `MarkDuplicates`, `CollectRnaSeqMetrics` and `AddOrReplaceReadGroups`         |
 | Preseq         |  2.0.3  | **Quality-control step** to estimate library complexity                                                       |
 | SAMtools       |   1.6   | **Quality-control step** to run `flagstat` to calculate alignment statistics                                  |
-| bam2strandedbw | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/bam2strandedbw.pe.sh)   | **Summarization step** to convert STAR aligned PE bam file to forward and reverse strand bigwigs              |
+| bam2strandedbw | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/bam2strandedbw.pe.sh)   | **Summarization step** to convert STAR aligned PE bam file into forward and reverse strand bigwigs suitable for a genomic track viewer like IGV              |
 | RSeQC          | 2.6.4   | **Quality-control step** to infer stranded-ness and read distributions over specific genomic features         |
 | RSEM           | 1.3.0   | **Data processing step** to quantify gene and isoform counts                                                  |
 | Subread        | 1.5.2   | **Data processing step** to run `featureCounts`, an alternative quantification method to RSEM                 |
