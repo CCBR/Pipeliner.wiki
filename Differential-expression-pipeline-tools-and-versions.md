@@ -1,5 +1,12 @@
 ## Tools and versions
 
+### Supported Reference Genomes
+**Human** `hg19` `hg38` `hg38_30` `hs37d5` `hs38d1` `hg38_30`  
+&emsp;**+ _Virus_** `hg38_30_KSHV` `hg38_HPV16`  
+**Mouse** `mm10` `mm9` `mm10_M21`  
+**Dog** `canFam3`  
+**Rhesus macaque** `Mmul_8.0.1`  
+
 ### Quality-control pipeline
 > _Raw data > Adapter Trimming > Alignment > Quantification (genes and isoforms)_
 
