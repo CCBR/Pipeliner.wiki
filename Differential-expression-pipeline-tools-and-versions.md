@@ -22,7 +22,7 @@
 | PCA Report      | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/PcaReport.Rmd)   | **Summarization step** to used to identify outliers prior to DE; contains pre- and post- normalization plots  |
 | MultiQC        | 1.4     | **Reporting step** to aggregate sample statistics and quality-control information across all sample           |
 ### Differential expression pipeline
-> _Raw counts matrix > Normalization > Differential Expression Analysis > Fuctional Impact and Summarization_
+> _Raw counts matrix > Normalization > Differential Expression Analysis > Fuctional Impact_
 
 **tool + version info coming soon...**
 
