@@ -1,9 +1,13 @@
-## Supported reference genomes
+## Reference genomes
+The quality-control and differential expression pipeline support the following genomes:  
+
 **Human** `hg19` `hg38` `hg38_30` `hs37d5` `hs38d1` `hg38_30`  
-&emsp;**+ _Virus_** `hg38_30_KSHV` `hg38_HPV16`  
+**Human + _Integrated Virus_** `hg38_30_KSHV` `hg38_HPV16`  
 **Mouse** `mm10` `mm9` `mm10_M21`  
 **Dog** `canFam3`  
 **Rhesus macaque** `Mmul_8.0.1`  
+
+> **Please note**: If you are looking for a reference genome and/or annotation **that is currently not available**, it can be generated using [Pipeliner Index Maker (PIM) ](https://github.com/CCBR/PIM). Given the reference's FASTA file `ref.fa` and a GTF file `genes.gtf`, PIM will create all of the required reference files to run RNA-seq pipeline on Biowulf.
 
 ## Tools and versions
 
