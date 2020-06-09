@@ -16,7 +16,7 @@ The quality-control and differential expression pipeline support the following g
 
 | Tool           | Version | Notes                                                                                                         |
 |----------------|:-------:|---------------------------------------------------------------------------------------------------------------|
-| FastQC<sup>2</sup>         |  0.11.5 | **Quality-control step** to assess sequencing quality; run before and after cutadapt                          |
+| FastQC<sup>2</sup>         |  0.11.5 | **Quality-control step** to assess sequencing quality, run before and after adapter trimming                          |
 | Cutadapt<sup>3</sup>       |   1.18  | **Data processing step** to remove adapter sequences and perform quality trimming                             |
 | Kraken<sup>18</sup>         |   1.1   | **Quality-control step** to assess microbial taxonomic composition                                            |
 | KronaTools<sup>19</sup>     |   2.7   | **Quality-control step** to visualize kraken output                                                           |
