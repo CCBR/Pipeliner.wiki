@@ -7,7 +7,7 @@ The quality-control and differential expression pipeline support the following g
 **Dog** `canFam3`  
 **Rhesus macaque** `Mmul_8.0.1`  
 
-> **Please note**: If you are looking for a reference genome and/or annotation **that is currently not available**, it can be generated using [Pipeliner Index Maker (PIM) ](https://github.com/CCBR/PIM). Given the reference's FASTA file `ref.fa` and a GTF file `genes.gtf`, PIM will create all of the required reference files to run RNA-seq pipeline on Biowulf.
+> **Please note**: If you are looking for a reference genome and/or annotation _**that is currently not available**_, it can be generated using [Pipeliner Index Maker (PIM) ](https://github.com/CCBR/PIM). Given the reference's FASTA file `ref.fa` and a GTF file `genes.gtf`, PIM will create all of the required reference files to run RNA-seq pipeline on Biowulf.
 
 ## Tools and versions
 
