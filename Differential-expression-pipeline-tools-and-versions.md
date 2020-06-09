@@ -1,11 +1,27 @@
 ## Reference genomes
 The quality-control and differential expression pipeline support the following genomes:  
-
+<!---
 **Human** `hg19` `hg38` `hg38_30` `hs37d5` `hs38d1` `hg38_30`  
 **Human + _Integrated Virus_** `hg38_30_KSHV` `hg38_HPV16`  
 **Mouse** `mm10` `mm9` `mm10_M21`  
 **Dog** `canFam3`  
-**Rhesus macaque** `Mmul_8.0.1`  
+**Rhesus macaque** `Mmul_8.0.1`
+--->  
+
+| GenomeName   | Species                                   | Annotation Version                                           | Comments                                                     |
+| ------------ | ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| hg19         | Homo sapiens (human)                      | [Gencode Release 19](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/gencode.v19.annotation.gtf.gz) | [GRCh37](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/GRCh37.p13.genome.fa.gz), Release date: 07/2013 |
+| hg38         | Homo sapiens (human)                      | [Gencode Release 28](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_28/gencode.v28.annotation.gtf.gz) | [GRCh38](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_28/GRCh38.primary_assembly.genome.fa.gz), Annotation Release date: 11/2017 |
+| hg38_30      | Homo sapiens (human)                      | [Gencode Release 30](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_30/gencode.v30.annotation.gtf.gz) | [GRCh38](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_28/GRCh38.primary_assembly.genome.fa.gz), Annotation Release date: 11/2018 |
+| hs37d5       | Homo sapiens (human)                      | [Gencode Release 19](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_19/gencode.v19.annotation.gtf.gz) | [hg19 + decoy sequences](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence) |
+| hs38d1       | Homo sapiens (human)                      | [Gencode Release 28](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_28/gencode.v28.annotation.gtf.gz) | hg38 + [decoy sequences](https://www.ncbi.nlm.nih.gov/assembly/GCA_000786075.2/) |
+| hg38_30_KSHV | Homo sapiens + KSHV                       | [Gencode Release 30](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_30/gencode.v30.annotation.gtf.gz) (hg38) + [06/2019](https://www.ncbi.nlm.nih.gov/nuccore/NC_009333.1) (KSHV) | hg38 + [NC_009333.1](https://www.ncbi.nlm.nih.gov/nuccore/NC_009333.1). Annotation Release dates: 11/2018(human) + 06/2019(KSHV) |
+| hg38_HPV16   | Homo sapiens + HPV16                      | [Gencode Release 28](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_28/gencode.v28.annotation.gtf.gz) (hg38) + 03/2019 (HPV16 custom annotation from Zheng lab) | hg38 + HPV16 custom sequence based off of KU298885.1 with custom annotation |
+| mm9          | Mus musculus (house mouse)                | [M1](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M1/gencode.vM1.annotation.gtf.gz) | [NCBIM37](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M1/NCBIM37.genome.fa.gz), Annotation Release date: 12/2011 |
+| mm10         | Mus musculus (house mouse)                | [M18](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M18/gencode.vM18.annotation.gtf.gz) | [GRCm38](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M18/GRCm38.primary_assembly.genome.fa.gz), Annotation Release date: 07/2018 |
+| mm10_M21     | Mus musculus (house mouse)                | [M21](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M21/gencode.vM21.annotation.gtf.gz) | [GRCm38](ftp://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M18/GRCm38.primary_assembly.genome.fa.gz), Annotation Release date: 04/2019 |
+| canFam3      | Canis lupus familiaris (dog)              | ??                                                           | [CanFam3.1](https://www.ncbi.nlm.nih.gov/assembly/GCF_000002285.3/) |
+| Mmul_8.0.1   | Macaca mulatta (Rhesus monkey or macaque) | [Ensembl Release 97](ftp://ftp.ensembl.org/pub/release-97/gtf/macaca_mulatta/Macaca_mulatta.Mmul_8.0.1.97.gtf.gz) | [Mmul_8.0.1 (rheMac8)](ftp://ftp.ensembl.org/pub/release-95/fasta/macaca_mulatta/dna/Macaca_mulatta.Mmul_8.0.1.dna.toplevel.fa.gz) |
 
 > **Please note**: If you are looking for a reference genome and/or annotation _**that is currently not available**_, it can be generated using [Pipeliner Index Maker (PIM) ](https://github.com/CCBR/PIM). Given the reference's FASTA file `ref.fa` and a GTF file `genes.gtf`, PIM will create all of the required reference files to run RNA-seq pipeline on Biowulf.
 
