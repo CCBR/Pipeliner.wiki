@@ -16,22 +16,22 @@ The quality-control and differential expression pipeline support the following g
 
 | Tool           | Version | Notes                                                                                                         |
 |----------------|:-------:|---------------------------------------------------------------------------------------------------------------|
-| FastQC<sup></sup>         |  0.11.5 | **Quality-control step** to assess sequencing quality; run before and after cutadapt                          |
-| Cutadapt       |   1.18  | **Data processing step** to remove adapter sequences and perform quality trimming                             |
+| FastQC<sup>2</sup>         |  0.11.5 | **Quality-control step** to assess sequencing quality; run before and after cutadapt                          |
+| Cutadapt<sup>3</sup>       |   1.18  | **Data processing step** to remove adapter sequences and perform quality trimming                             |
 | Kraken         |   1.1   | **Quality-control step** to assess microbial taxonomic composition                                            |
 | KronaTools     |   2.7   | **Quality-control step** to visualize kraken output                                                           |
 | FastQ Screen   |  0.9.3  | **Quality-control step** to assess contamination; additional dependencies: `bowtie2/2.3.4`, `perl/5.24.3`     |
-| STAR           |  2.7.0f | **Data processing step** to align reads against reference genome (using its two-pass mode)                    |
+| STAR<sup>4</sup>           |  2.7.0f | **Data processing step** to align reads against reference genome (using its two-pass mode)                    |
 | QualiMap       |  2.2.1  | **Quality-control step** to assess various alignment metrics, also calculates insert_size                     |
-| Picard         | 2.17.11 | **Quality-control step** to run `MarkDuplicates`, `CollectRnaSeqMetrics` and `AddOrReplaceReadGroups`         |
-| Preseq         |  2.0.3  | **Quality-control step** to estimate library complexity                                                       |
+| Picard<sup>12</sup>         | 2.17.11 | **Quality-control step** to run `MarkDuplicates`, `CollectRnaSeqMetrics` and `AddOrReplaceReadGroups`         |
+| Preseq<sup>1</sup>         |  2.0.3  | **Quality-control step** to estimate library complexity                                                       |
 | SAMtools       |   1.6   | **Quality-control step** to run `flagstat` to calculate alignment statistics                                  |
 | bam2strandedbw | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/bam2strandedbw.pe.sh)   | **Summarization step** to convert STAR aligned PE bam file into forward and reverse strand bigwigs suitable for a genomic track viewer like IGV              |
-| RSeQC          | 2.6.4   | **Quality-control step** to infer stranded-ness and read distributions over specific genomic features         |
-| RSEM           | 1.3.0   | **Data processing step** to quantify gene and isoform counts                                                  |
-| Subread        | 1.5.2   | **Data processing step** to run `featureCounts`, an alternative quantification method to RSEM                 |
+| RSeQC<sup>11</sup>          | 2.6.4   | **Quality-control step** to infer stranded-ness and read distributions over specific genomic features         |
+| RSEM<sup>5</sup>           | 1.3.0   | **Data processing step** to quantify gene and isoform counts                                                  |
+| Subread<sup>14</sup>        | 1.5.2   | **Data processing step** to run `featureCounts`, an alternative quantification method to RSEM                 |
 | PCA Report      | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/PcaReport.Rmd)   | **Summarization step** to used to identify outliers prior to DE, contains pre- and post- normalization plots  |
-| MultiQC        | 1.4     | **Reporting step** to aggregate sample statistics and quality-control information across all sample           |
+| MultiQC<sup>15</sup>        | 1.4     | **Reporting step** to aggregate sample statistics and quality-control information across all sample           |
 ### Differential expression pipeline
 > _Raw counts matrix > Normalization > Differential Expression Analysis > Fuctional Impact_
 
@@ -51,6 +51,8 @@ The quality-control and differential expression pipeline support the following g
 <sup>**11.**    Wang, L., et al. (2012). "RSeQC: quality control of RNA-seq experiments." Bioinformatics 28(16): 2184-2185.</sup>  
 <sup>**12.**    The Picard toolkit. https://broadinstitute.github.io/picard/.</sup>  
 <sup>**13.**    Love, M. I., et al. (2014). "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2." Genome Biol 15(12): 550.</sup>  
+<sup>**14.**    Liao, Y., et al. (2013). "The Subread aligner: fast, accurate and scalable read mapping by seed-and-vote." Nucleic Acids Research 41(10): e108-e108.</sup>  
+<sup>**15.**    Ewels, P., et al. (2016). "MultiQC: summarize analysis results for multiple tools and samples in a single report." Bioinformatics 32(19): 3047-3048.</sup>
 
 
 
