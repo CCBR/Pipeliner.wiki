@@ -20,9 +20,9 @@ The quality-control and differential expression pipeline support the following g
 | Cutadapt<sup>3</sup>       |   1.18  | **Data processing step** to remove adapter sequences and perform quality trimming                             |
 | Kraken<sup>18</sup>         |   1.1   | **Quality-control step** to assess microbial taxonomic composition                                            |
 | KronaTools<sup>19</sup>     |   2.7   | **Quality-control step** to visualize kraken output                                                           |
-| FastQ Screen   |  0.9.3  | **Quality-control step** to assess contamination; additional dependencies: `bowtie2/2.3.4`, `perl/5.24.3`     |
+| FastQ Screen<sup>21</sup>   |  0.9.3  | **Quality-control step** to assess contamination; additional dependencies: `bowtie2/2.3.4`, `perl/5.24.3`     |
 | STAR<sup>4</sup>           |  2.7.0f | **Data processing step** to align reads against reference genome (using its two-pass mode)                    |
-| QualiMap       |  2.2.1  | **Quality-control step** to assess various alignment metrics, also calculates insert_size                     |
+| QualiMap<sup>20</sup>       |  2.2.1  | **Quality-control step** to assess various alignment metrics, also calculates insert_size                     |
 | Picard<sup>12</sup>         | 2.17.11 | **Quality-control step** to run `MarkDuplicates`, `CollectRnaSeqMetrics` and `AddOrReplaceReadGroups`         |
 | Preseq<sup>1</sup>         |  2.0.3  | **Quality-control step** to estimate library complexity                                                       |
 | SAMtools<sup>17</sup>       |   1.6   | **Quality-control step** to run `flagstat` to calculate alignment statistics                                  |
@@ -57,3 +57,5 @@ The quality-control and differential expression pipeline support the following g
 <sup>**17.**    Li, H., et al. (2009). "The Sequence Alignment/Map format and SAMtools." Bioinformatics 25(16): 2078-2079.</sup>  
 <sup>**18.**    Wood, D. E. and S. L. Salzberg (2014). "Kraken: ultrafast metagenomic sequence classification using exact alignments." Genome Biol 15(3): R46.</sup>  
 <sup>**19.**    Ondov, B. D., et al. (2011). "Interactive metagenomic visualization in a Web browser." BMC Bioinformatics 12(1): 385.</sup>  
+<sup>**20.**    Okonechnikov, K., et al. (2015). "Qualimap 2: advanced multi-sample quality control for high-throughput sequencing data." Bioinformatics 32(2): 292-294.</sup>  
+<sup>**21.**    Wingett, S. and S. Andrews (2018). "FastQ Screen: A tool for multi-genome mapping and quality control." F1000Research 7(2): 1338.</sup>
