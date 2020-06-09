@@ -18,8 +18,8 @@ The quality-control and differential expression pipeline support the following g
 |----------------|:-------:|---------------------------------------------------------------------------------------------------------------|
 | FastQC<sup>2</sup>         |  0.11.5 | **Quality-control step** to assess sequencing quality; run before and after cutadapt                          |
 | Cutadapt<sup>3</sup>       |   1.18  | **Data processing step** to remove adapter sequences and perform quality trimming                             |
-| Kraken         |   1.1   | **Quality-control step** to assess microbial taxonomic composition                                            |
-| KronaTools     |   2.7   | **Quality-control step** to visualize kraken output                                                           |
+| Kraken<sup>18</sup>         |   1.1   | **Quality-control step** to assess microbial taxonomic composition                                            |
+| KronaTools<sup>19</sup>     |   2.7   | **Quality-control step** to visualize kraken output                                                           |
 | FastQ Screen   |  0.9.3  | **Quality-control step** to assess contamination; additional dependencies: `bowtie2/2.3.4`, `perl/5.24.3`     |
 | STAR<sup>4</sup>           |  2.7.0f | **Data processing step** to align reads against reference genome (using its two-pass mode)                    |
 | QualiMap       |  2.2.1  | **Quality-control step** to assess various alignment metrics, also calculates insert_size                     |
@@ -54,5 +54,6 @@ The quality-control and differential expression pipeline support the following g
 <sup>**14.**    Liao, Y., et al. (2013). "The Subread aligner: fast, accurate and scalable read mapping by seed-and-vote." Nucleic Acids Research 41(10): e108-e108.</sup>  
 <sup>**15.**    Ewels, P., et al. (2016). "MultiQC: summarize analysis results for multiple tools and samples in a single report." Bioinformatics 32(19): 3047-3048.</sup>  
 <sup>**16.**    R Core Team (2018). R: A Language and Environment for Statistical Computing. Vienna, Austria, R Foundation for Statistical Computing.</sup>  
-<sup>**17.**    Li, H., et al. (2009). "The Sequence Alignment/Map format and SAMtools." Bioinformatics 25(16): 2078-2079.</sup>
-
+<sup>**17.**    Li, H., et al. (2009). "The Sequence Alignment/Map format and SAMtools." Bioinformatics 25(16): 2078-2079.</sup>  
+<sup>**18.**    Wood, D. E. and S. L. Salzberg (2014). "Kraken: ultrafast metagenomic sequence classification using exact alignments." Genome Biol 15(3): R46.</sup>  
+<sup>**19.**    Ondov, B. D., et al. (2011). "Interactive metagenomic visualization in a Web browser." BMC Bioinformatics 12(1): 385.</sup>  
