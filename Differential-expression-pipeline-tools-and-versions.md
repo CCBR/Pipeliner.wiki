@@ -51,7 +51,14 @@ The quality-control and differential expression pipeline support the following g
 ### Differential expression pipeline
 > _Raw counts matrix > Normalization > Differential Expression Analysis > Fuctional Impact_
 
-**tool + version info coming soon...**
+| Tool          |                                              Version                                             | Notes                                                                                                         |
+|---------------|:------------------------------------------------------------------------------------------------:|---------------------------------------------------------------------------------------------------------------|
+| filtersamples | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/filtersamples.R) | **Data processing step** to remove low CPM genes prior to differential expression analysis                    |
+| EBSeq         | 1.2.0                                                                                            | **Data processing step** to find differentially expressed isoforms, additional dependencies: `rsem/1.3.0`     |
+| DESeq2        | 1.22.2                                                                                           | **Data processing step** to find differentially expressed genes                                               |
+| edgeR         | 3.24.3                                                                                           | **Data processing step** to find differentially expressed genes, counts are modeled using a negative binomial distribution with mean equal to the multiplication of library size and relative abundance and a quasi-likelihood F-test is used for testing gene differential expression |
+| limma         | 3.38.3                                                                                           | **Data processing step** to find differentially expressed genes,                                              |
+| PCAReport     | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/PcaReport.Rmd)   | **Summarization step** to used to identify outliers prior to DE, contains pre- and post- normalization plots  |
 
 ## References
 <sup>**1.**	Daley, T. and A.D. Smith, Predicting the molecular complexity of sequencing libraries. Nat Methods, 2013. 10(4): p. 325-7.</sup>  
