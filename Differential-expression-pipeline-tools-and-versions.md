@@ -46,7 +46,7 @@ The quality-control and differential expression pipeline support the following g
 | RSeQC<sup>11</sup>          | 2.6.4   | **Quality-control step** to infer stranded-ness and read distributions over specific genomic features         |
 | RSEM<sup>5</sup>           | 1.3.0   | **Data processing step** to quantify gene and isoform counts                                                  |
 | Subread<sup>14</sup>        | 1.5.2   | **Data processing step** to run `featureCounts`, an alternative quantification method to RSEM                 |
-| PCA Report<sup>16</sup>      | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/PcaReport.Rmd)   | **Summarization step** to used to identify outliers prior to DE, contains pre- and post- normalization plots  |
+| PCA Report<sup>16</sup>      | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/PcaReport.Rmd)   | **Summarization step** to identify outliers prior to DE, contains pre- and post- normalization plots  |
 | MultiQC<sup>15</sup>        | 1.4     | **Reporting step** to aggregate sample statistics and quality-control information across all sample           |
 ### Differential expression pipeline
 > _Raw counts matrix > Normalization > Differential Expression Analysis > Fuctional Impact_
@@ -54,12 +54,12 @@ The quality-control and differential expression pipeline support the following g
 | Tool          |                                              Version                                             | Notes                                                                                                         |
 |---------------|:------------------------------------------------------------------------------------------------:|---------------------------------------------------------------------------------------------------------------|
 | filtersamples<sup>16</sup> | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/filtersamples.R) | **Data processing step** to remove low CPM genes prior to differential expression analysis                    |
-| PCAReport<sup>16</sup>     | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/PcaReport.Rmd)   | **Summarization step** to used to identify outliers prior to DE, contains pre- and post- normalization plots  |
+| PCAReport<sup>16</sup>     | [custom](https://github.com/CCBR/Pipeliner/blob/master/Results-template/Scripts/PcaReport.Rmd)   | **Summarization step** to identify outliers prior to DE, contains pre- and post- normalization plots  |
 | EBSeq<sup>22</sup>         | 1.2.0                                                                                            | **Data processing step** to find differentially expressed isoforms, additional dependencies: `rsem/1.3.0`     |
 | edgeR<sup>23</sup>         | 3.24.3                                                                                           | **Data processing step** to find differentially expressed genes. Counts are modeled using a negative binomial distribution with mean equal to the multiplication of library size and relative abundance while a quasi-likelihood F-test is used for testing gene differential expression |
 | DESeq2<sup>13</sup>        | 1.22.2                                                                                           | **Data processing step** to find differentially expressed genes. Counts are modeled using a negative binomial distribution similar to edgeR while a wald-test is implemented to test for differential expression |
 | limma<sup>7,8</sup>         | 3.38.3                                                                                           | **Data processing step** to find differentially expressed genes. Log-transformed counts are modeled using a method analogous to a t-distribution while a moderated t-statistics is used to test for differential expression                                          |
-| l2p<sup>16</sup>     | [custom](https://github.com/CCBR/l2p)   | **Summarization step** to used for gene set enrichment analysis  |
+| l2p<sup>16</sup>     | [custom](https://github.com/CCBR/l2p)   | **Summarization step** for gene set enrichment analysis  |
 
 ## References
 <sup>**1.**	Daley, T. and A.D. Smith, Predicting the molecular complexity of sequencing libraries. Nat Methods, 2013. 10(4): p. 325-7.</sup>  
