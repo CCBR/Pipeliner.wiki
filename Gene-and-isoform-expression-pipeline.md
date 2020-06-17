@@ -6,13 +6,20 @@ Throughout the data analysis process, there are many steps that we must repeat. 
 This section offers an introduction to the RNA-seq gene and isoform expression pipelines. **If you are a new user**, we recommend following our [guided tutorial]() with the provided test data set on Biowulf. If you are a new user and you would like to skip our guided tutorial, please see our [quick start section](). 
 
 # Overview
-The RNA-seq expression pipeline is composed of two steps (or sub-workflows). In the first step, gene and isoform counts are quantified and a series of QC-checks are performed to assess the quality of the data.
-This pipeline stops at the generation of a raw counts matrix.
+The RNA-seq expression workflow is composed of two steps (or pipelines). In the first pipeline, gene and isoform expression are quantified and pre- and post- alignment QC is performed. In the second pipeline, differential expression analysis is performed. In both pipelines, a series of interactive reports are generated to allow a user to explore their results.
 
-<insert graphic here>
-Here is an overview of the Quantification and Quality-control sub-workflow.
+**Quantification and Quality-control pipeline**  
+In the first pipeline, the sequencing quality of each sample is independently assessed using FastQC, Preseq, Picard tools, RSeQC, SAMtools, and QualiMap. FastQ Screen and Kraken + Krona are used to screen for various sources of contamination. Adapter sequences are removed using Cutadapt prior to mapping to the user-selected reference genome. STAR is run in a two-pass mode where all the splice-junctions collected and aggregated across all samples and provided to the second-pass of STAR. Gene and isoform expression levels are quantified using RSEM and subread. The excepted counts from RSEM are merged for each sample to create a two counts matrices for genes and isoforms.
 
-In the second step, differential expression analysis is performed between user-defined groups of samples. As input, this sub-workflow will accept the raw counts matrix generated in the first step (i.e. RNA-seq quantification and quality-control pipeline), or it will accept a user-provided raw counts matrix.
+[[Images/RNA-Seq_Doc/RNA-seq_QC_Expression_Pipeline_v2.png|alt= RNASeq Quantification Pipeline]] <sup>**Fig 1. An Overview of the Quantification and Quality-control Pipeline.** Gene and isoform counts are quantified and a series of QC-checks are performed to assess the quality of the data. This pipeline stops at the generation of a raw counts matrix, which is input to the next sub-workflow. To run the pipeline, a user must select their raw data directory (i.e. the location to their FastQ files), a reference genome, and output directory (i.e. the location where the pipeline perform the analysis). Quality-control information is summarized across all samples in the MultiQC report.</sup>
+
+**Differential Expression pipeline**
+
+In the second step, the count matrices from RSEM are filtered to remove low count genes (i.e. `[CPM < 0.5] >=  X samples`) prior to differential expression analysis. The filtered raw gene count matrix is normalized and differential expression analysis is performed between user-defined groups of samples (i.e. contrasts) using three different methods: DESeq2, limma, and edgeR. Enriched pathways are identified via `l2p` over-representation test using gene sets from the Molecular Signatures Database. 
+
+> **Please note:** As input, this sub-workflow will accept the raw counts matrix generated in the first step (i.e. RNA-seq quantification and quality-control pipeline), or it will accept a user-provided raw counts matrix. 
+
+[[Images/RNA-Seq_Doc/RNA-seq_DE_Pipeline.png|alt= RNASeq DE Pipeline]] <sup>**Fig 2. An overview of the Differential Expression Pipeline.** Three different methods (Deseq2, limma, and edgeR) are employed to find differentially expressed genes for each user-defined contrast. EBSeq is used to find differentially expressed isoforms. A PCA report containing before and after normalization plots (using DESeq2, limma, and edgeR) is generated for each contrast.</sup>
 
 <insert graphic here >
 
