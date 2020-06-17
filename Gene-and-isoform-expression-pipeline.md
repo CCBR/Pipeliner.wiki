@@ -9,19 +9,17 @@ This section offers an introduction to the RNA-seq gene and isoform expression p
 The RNA-seq expression workflow is composed of two steps (or pipelines). In the first pipeline, gene and isoform expression are quantified and pre- and post- alignment QC is performed. In the second pipeline, differential expression analysis is performed. In both pipelines, a series of interactive reports are generated to allow a user to explore their results.
 
 **Quantification and Quality-control pipeline**  
-In the first pipeline, the sequencing quality of each sample is independently assessed using FastQC, Preseq, Picard tools, RSeQC, SAMtools, and QualiMap. FastQ Screen and Kraken + Krona are used to screen for various sources of contamination. Adapter sequences are removed using Cutadapt prior to mapping to the user-selected reference genome. STAR is run in a two-pass mode where all the splice-junctions collected and aggregated across all samples and provided to the second-pass of STAR. Gene and isoform expression levels are quantified using RSEM and subread. The excepted counts from RSEM are merged for each sample to create a two counts matrices for genes and isoforms.
+In the first pipeline, the sequencing quality of each sample is independently assessed using FastQC, Preseq, Picard tools, RSeQC, SAMtools, and QualiMap. FastQ Screen and Kraken + Krona are used to screen for various sources of contamination. Adapter sequences are removed using Cutadapt prior to mapping to the user-selected reference genome. STAR is run in a two-pass mode where splice-junctions are collected and aggregated across all samples and provided to the second-pass of STAR. Gene and isoform expression levels are quantified using RSEM and subread. The excepted counts from RSEM are merged for each sample to create a two counts matrices for genes and isoforms.
 
 [[Images/RNA-Seq_Doc/RNA-seq_QC_Expression_Pipeline_v2.png|alt= RNASeq Quantification Pipeline]] <sup>**Fig 1. An Overview of the Quantification and Quality-control Pipeline.** Gene and isoform counts are quantified and a series of QC-checks are performed to assess the quality of the data. This pipeline stops at the generation of a raw counts matrix, which is input to the next sub-workflow. To run the pipeline, a user must select their raw data directory (i.e. the location to their FastQ files), a reference genome, and output directory (i.e. the location where the pipeline perform the analysis). Quality-control information is summarized across all samples in the MultiQC report.</sup>
 
 **Differential Expression pipeline**
 
-In the second step, the count matrices from RSEM are filtered to remove low count genes (i.e. `[CPM < 0.5] >=  X samples`) prior to differential expression analysis. The filtered raw gene count matrix is normalized and differential expression analysis is performed between user-defined groups of samples (i.e. contrasts) using three different methods: DESeq2, limma, and edgeR. Enriched pathways are identified via `l2p` over-representation test using gene sets from the Molecular Signatures Database. 
+In the second step, the count matrices from RSEM are filtered to remove low count genes (i.e. `[CPM < 0.5] >=  X samples`) prior to differential expression analysis. The filtered raw gene count matrix is normalized, and differential expression analysis is performed between user-defined groups of samples (i.e. contrasts) using three different methods: DESeq2, limma, and edgeR. Enriched pathways are identified via `l2p` over-representation test using gene sets from the Molecular Signatures Database. 
 
-> **Please note:** As input, this sub-workflow will accept the raw counts matrix generated in the first step (i.e. RNA-seq quantification and quality-control pipeline), or it will accept a user-provided raw counts matrix. 
+> _**Please note:**_ As input, this sub-workflow will accept the raw counts matrix generated in the first step (i.e. RNA-seq quantification and quality-control pipeline), or it will accept a user-provided raw counts matrix. 
 
 [[Images/RNA-Seq_Doc/RNA-seq_DE_Pipeline.png|alt= RNASeq DE Pipeline]] <sup>**Fig 2. An overview of the Differential Expression Pipeline.** Three different methods (Deseq2, limma, and edgeR) are employed to find differentially expressed genes for each user-defined contrast. EBSeq is used to find differentially expressed isoforms. A PCA report containing before and after normalization plots (using DESeq2, limma, and edgeR) is generated for each contrast.</sup>
-
-<insert graphic here >
 
 # Tutorial
 
@@ -29,7 +27,29 @@ In the second step, the count matrices from RSEM are filtered to remove low coun
 
 This section offers a tutorial that you can follow along on Biowulf. We have provided a test data set so you can learn how to setup and run this pipeline. 
 
-> _**Please note:**_ To follow along with this tutorial, you must have a [Biowulf account](https://hpc.nih.gov/docs/accounts.html). 
+> _**Please note:**_ To follow along with this tutorial, you must have a [Biowulf account](https://hpc.nih.gov/docs/accounts.html).
 
 ### Getting started
-Here is an overview for setting up the pipeline.
+
+#### Quick Start
+To get started with the tutorial please, login into Biowulf with X11 forwarding enabled:  
+```sh
+# Step 0. Login
+ssh -Y $USER@biowulf.nih.gov
+```
+X11 is needed to instantiate Pipeliner's Tkinter-based graphical user interface.
+
+To see a complete listing of available Pipeliner modules on Biowulf, please the following command:
+```sh
+# Optional Step
+module avail
+```
+We recommend running the latest version of Pipeliner. In this tutorial, we will be using `ccbrpipeliner/4.0.2`. Please note that we use [semantic versioning](https://semver.org/) for each of our releases so version major versions will not be compatible with each other (i.e. `3.0` is not compatible with `4.0`). Please keep a note of the Pipeliner version that you are using for all of your analysis needs.
+
+As previously mentioned, we will be using `4.0.2`. Please load that module into your environment:
+```sh
+# Step 1.) Load Pipeliner
+module load ccbrpipeliner/4.0.2
+```
+
+> _**Please note:**_ If you do not give an exact version, the default version will be loaded into your environment. The default version is not guaranteed to stay the same so it is generally better to explicitly provide an exact version to load.
