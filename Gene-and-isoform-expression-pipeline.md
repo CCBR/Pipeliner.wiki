@@ -39,6 +39,12 @@ ssh -Y $USER@biowulf.nih.gov
 ```
 X11 is needed to instantiate Pipeliner's Tkinter-based graphical user interface.
 
+Although it is not required, we recommend running Pipeliner from an interactive node. This will speed up certain steps that require some overhead later like dry-running the pipeline. You can get an interactive node on Biowulf by running the following command.
+```sh
+# Recommended Step
+sinteractive --mem=16g --cpus-per-task=4
+```
+
 To see a complete listing of available Pipeliner modules on Biowulf, please the following command:
 ```sh
 # Optional Step
@@ -54,3 +60,9 @@ module load ccbrpipeliner/4.0.2
 Loading Pipeliner will add all of its dependencies and executables into your `$PATH`.
 
 > _**Please note:**_ If you do not give an exact version, the default version will be loaded into your environment. The default version is not guaranteed to stay the same so it is generally better to explicitly provide an exact version to load.
+
+You are now ready to start Pipeliner's graphical user interface. To start the GUI, please run the following command:
+```sh
+# Step 2.) Start the GUI
+ccbrpipe.sh
+```
