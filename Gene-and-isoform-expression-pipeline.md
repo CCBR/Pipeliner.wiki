@@ -3,7 +3,7 @@ This page is the main source of documentation for users that are getting started
 Throughout the data analysis process, there are many steps that we must repeat. These are often steps like removing adapter sequences, aligning reads, running QC, quantifying gene counts, and much more. Pipeline*r* is a pipeline _runner_. This means that those repetitive steps we needed to run before are now **automated**. With Pipeline*r*, you can run the same best-practices NGS pipelines developed, tested, and benchmarked by experts at [CCBR](https://ccbr.ccr.cancer.gov/) and [NCBR](https://ncbr.ncifcrf.gov/).
 
 
-This section offers an introduction to the RNA-seq gene and isoform expression pipelines. **If you are a new user**, we recommend following our [guided tutorial]() with the provided test data set on Biowulf. If you are a new user and you would like to skip our guided tutorial, please see our [quick start section](). 
+This section offers an introduction to the RNA-seq gene and isoform expression pipelines. **If you are a new user**, we recommend following our [guided tutorial]() with the provided test data set on Biowulf. If you are a new user and you would like to skip our guided tutorial, please see our [quick start section](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#quick-start). 
 
 # Overview
 The RNA-seq expression workflow is composed of two steps (or pipelines). In the first pipeline, gene and isoform expression are quantified and pre- and post- alignment QC is performed. In the second pipeline, differential expression analysis is performed. In both pipelines, a series of interactive reports are generated to allow a user to explore their results.
@@ -63,9 +63,13 @@ Loading Pipeliner will add all of its dependencies and executables into your `$P
 
 You are now ready to start Pipeliner's graphical user interface. To start the GUI, please run the following command:
 ```sh
-# Step 2.) Start the GUI
+# Step 2.) Start the gui
 ccbrpipe.sh
 ```
+After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
+
+### Running the Quantification and Quality-control pipeline
+This section provides step-by-step instructions for setting up the first pipeline (Quantification and Quality-control pipeline) and a brief description of the pipeline's output files and directories. 
 
 Example `groups.tab` file
 ```
