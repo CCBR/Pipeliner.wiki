@@ -67,6 +67,7 @@ You are now ready to start Pipeliner's graphical user interface. To start the GU
 ccbrpipe.sh
 ```
 After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
+[[Images/RNA-Seq_Doc/gui_open.png|alt=GUI Start]]
 
 ### Running the Quantification and Quality-control pipeline
 This section provides step-by-step instructions for setting up the first pipeline (Quantification and Quality-control pipeline) and a brief description of the pipeline's output files and directories. 
