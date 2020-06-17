@@ -66,3 +66,19 @@ You are now ready to start Pipeliner's graphical user interface. To start the GU
 # Step 2.) Start the GUI
 ccbrpipe.sh
 ```
+
+Example `groups.tab` file
+```
+Cntrl_S62	Cntrl	Cntrl_1
+Cntrl_S63	Cntrl	Cntrl_2
+Cntrl_S64	Cntrl	Cntrl_3
+Cntrl_S65	Cntrl	Cntrl_4
+TreatmentA_S66	TgA	TgA_1
+TreatmentA_S67	TgA	TgA_2
+TreatmentA_S68	TgA	TgA_3
+TreatmentA_S69	TgA	TgA_4
+TreatmentB_S70	TgB	TgB_1
+TreatmentB_S71	TgB	TgB_2
+TreatmentB_S72	TgB	TgB_3
+TreatmentB_S73	TgB	TgB_4
+```
