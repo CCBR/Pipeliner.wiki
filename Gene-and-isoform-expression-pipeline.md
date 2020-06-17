@@ -51,5 +51,6 @@ As previously mentioned, we will be using `4.0.2`. Please load that module into 
 # Step 1.) Load Pipeliner
 module load ccbrpipeliner/4.0.2
 ```
+Loading Pipeliner will add all of its dependencies and executables into your `$PATH`.
 
 > _**Please note:**_ If you do not give an exact version, the default version will be loaded into your environment. The default version is not guaranteed to stay the same so it is generally better to explicitly provide an exact version to load.
