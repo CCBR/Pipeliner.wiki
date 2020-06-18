@@ -92,6 +92,8 @@ Within **`basename`**, there are additional conventions you must follow. Please 
 
 ### Run Quantification and Quality-control pipeline 
 
+In this section we assume, you have successfully [Lauched Pipeliner]() and successfully [Setup Pipeliner]().
+
 **Step 0.) Select pipeline**  
 To run this pipeline, select **`Quality Control Analysis`** from the `Pipeline` field in the Options section.
 
@@ -122,8 +124,8 @@ Here is a list said paired-end FastQ files:
 | Knockout_S1.R1.fastq.gz | Knockout_S1.R2.fastq.gz |
 | Knockout_S2.R1.fastq.gz | Knockout_S2.R2.fastq.gz |
 
-Given the list of files in the example above, your groups.tab file might look something like this:
-** Example `groups.tab` file**
+Given the list of files in the example above, your groups.tab file might look something like this:  
+**`groups.tab` file**
 ```
 Wildtype_S1	WT	WT_1
 Wildtype_S2	WT	WT_2
@@ -132,6 +134,13 @@ Knockout_S2	KO	KO_2
 ```
 
 Again, the first column represents the sample's basename (filename without the `.R?.fastq.gz` extension); the second represents the sample's group; and, the third column represents an alias/label (an abbreviation) used for plotting figures.  
+
+There are two ways to provide Pipeline*r* with group information:
+ A. Select **`Set Groups`** from the `Sample Information` Section. Paste the group information from your text editor into the pop-up box and click **`save`**.  
+ B. Create a file called `groups.tab` in your working directory, then select **`Set Groups`** from the `Sample Information` Section and click **`load`** + **`save`**.  
+
+**Step 2.) Dry-run the pipeline**
+
 
 # Tutorial
 
