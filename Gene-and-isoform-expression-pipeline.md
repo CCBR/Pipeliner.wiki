@@ -62,11 +62,13 @@ You are now ready to start Pipeliner's graphical user interface. To start the GU
 ccbrpipe.sh
 ```
 After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
-[[Images/RNA-Seq_Doc/gui_open.png|alt=GUI Start|width=50]]
+<img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/gui_open.png" width="50%" height="50%"/>
 
 > _**Please note:**_ If you receive a message stating **`_tkinter.TclError: no display name and no $DISPLAY environment variabl`**, this may be due to logging into Biowulf without a enabling X11 forwarding. Please see your [FAQ](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq) for more information. 
 
 ## Setup Pipeline*r*
+
+In this section we assume, you have successfully [Lauched Pipeliner]().
 
 **Step 0.) Enter required fields**   
 To run the pipeline, please fill out the following required fields: `Project Id` and `Email Address`. From the `Pipeline Family` drop-down, please select **`rnaseq`**. From the `Genome` drop-down, please select a reference genome. You can find more information about each available reference genome on our [resources page](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#reference-genomes).
@@ -90,9 +92,9 @@ Within **`basename`**, there are additional conventions you must follow. Please 
   5. ✅ Filenames can contain underscores.
 
 
-### Run Quantification and Quality-control pipeline 
+## Run Quantification and Quality-control pipeline 
 
-In this section we assume, you have successfully [Lauched Pipeliner]() and successfully [Setup Pipeliner]().
+In this section we assume, you have successfully [Lauched Pipeliner]() and [Setup Pipeliner]().
 
 **Step 0.) Select pipeline**  
 To run this pipeline, select **`Quality Control Analysis`** from the `Pipeline` field in the Options section.
@@ -135,12 +137,12 @@ Knockout_S2	KO	KO_2
 
 Again, the first column represents the sample's basename (filename without the `.R?.fastq.gz` extension); the second represents the sample's group; and, the third column represents an alias/label (an abbreviation) used for plotting figures.  
 
-There are two ways to provide Pipeline*r* with group information:
- A. Select **`Set Groups`** from the `Sample Information` Section. Paste the group information from your text editor into the pop-up box and click **`save`**.  
- B. Create a file called `groups.tab` in your working directory, then select **`Set Groups`** from the `Sample Information` Section and click **`load`** + **`save`**.  
+There are two ways to provide Pipeline*r* with group information:  
+ 1. Select **`Set Groups`** from the `Sample Information` section. Paste the group information from your text editor into the pop-up box and click **`save`**.  
+ 2. Create a file called `groups.tab` in your working directory, then select **`Set Groups`** from the `Sample Information` section and click **`load`** + **`save`**.  
 
 **Step 2.) Dry-run the pipeline**
-
+Please select the `Dry-run` button.  
 
 # Tutorial
 
