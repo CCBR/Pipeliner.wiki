@@ -1,4 +1,4 @@
-# Quick Start
+## Quick Start
 This section contains information for [launching]() Pipeline*r*, [setting up]() Pipeline*r*, and detailed steps for running the following pipelines: 
  - [Quantification and Quality-control pipeline]()
  - [Differential Expression Pipeline]()
