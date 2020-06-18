@@ -108,8 +108,12 @@ Once you have pointed-to or navigated to the directory above, select `ok`. You s
 You are now ready to select your working directory. This is where all of the pipeline's output files will be created. In this tutorial, I set the working directory to `/scratch/demo/rnaseq`, but you could set it to another location like `/scratch/demo/yourUserName/`. The only pre-requisite is that this directory should not exist. The process very similar to the step above except, you will point to a directory that does not exist on the filesystem.
 
 **Step 4. Initialize your Working Directory**   
-In this step, we will initialize or create the Working Directory you defined in the step above.
+
+In this step, we will initialize or create the Working Directory defined in the step above. Please select the `Initialize Directory` button.
 [[Images/RNA-Seq_Doc/select_init.png|alt=Init Directory]]
+During this step, required resources are copied into the working directory. Here is a screenshot of the `/scratch/demo/rnaseq` working directory after initialization.
+
+> **Please note:** 
 
 **Step 5. Select the Pipeline**  
 
