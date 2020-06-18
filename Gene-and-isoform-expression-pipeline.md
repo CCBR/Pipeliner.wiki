@@ -91,14 +91,44 @@ Within **`basename`**, there are additional conventions you must follow. Please 
 
 
 ### Run Quantification and Quality-control pipeline 
+
+**Step 0.) Select pipeline**  
 To run this pipeline, select `Quality Control Analysis` from the `Pipeline` field in the Options section.
 
-> _**Please note:**_ If this the first time running the pipeline for a given set of samples, you will need to initialize your working directory. Please click the `Initialize Directory` button. This will create the directory you defined in the `Working Directory` field. You only need to do this one time for any user-defined `Working Directory`. Please do not click this button again after the directory has been initialized or when you run the second half of the pipeline. 
+**Optional**  
+If this the first time running the pipeline for a given set of samples, you will need to initialize your working directory. Please click the `Initialize Directory` button. 
 
-Next, you will need to provide `groups.tab` file. Please select the `Set Groups` button. The `groups.tab` is a tab-delimited sample sheet file with required three columns. It contains metadata for each sample: 
+> _**Please note:**_ This will create the directory you defined in the `Working Directory` field. You only need to do this one time for any user-defined `Working Directory`. Please do not click this button again after the directory has been initialized or when you run the second half of the pipeline. 
+
+**Step 1.) Provide sample metadata**  
+Next, you will need to provide `groups.tab` file. The `groups.tab` is a tab-delimited sample sheet file with required three columns. It contains metadata for each sample: 
  - **`Required Column 1`**: Contains the set of base names for each sample where `basename` == **basename**.fastq.gz. Please note that if you have paired-end data, you should only have one line in the `groups.tab` file for each sample.
  - **`Required Column 2`**: Contains group information for each sample. This sample metadata is used for coloring plots and for defining groups of samples in differential expression analysis 
- - **`Required Column 3`**: Contains label information for each sample. This metadata is used for creating an alias for each sample. The information in this column is used to create abbreviated sample names (or labels) when figures are generated. 
+ - **`Required Column 3`**: Contains label information for each sample. This metadata is used for creating an alias for each sample. The information in this column is used to create abbreviated sample names (or labels) when figures are generated.
+
+**Creating a `groups.tab` file**
+Creating the group metadata file is easy. You can use your text editor of choice to create the file. 
+
+> _**Please note:**_ If you use excel to create your groups file, you could run into some unexpected problems. Even after saving a file as TSV in excel, Microsoft products tend to add a new-line character that is not posix-compliant. You may need to run a tool like `dos2unix` on your file to fix this problem. As so, it is best to use a real text editor when creating this file. There are many free, open-source options: emacs, nano, neovim, vim, doom, evil, spacemacs, VS Code, Sublime Text, Atom, Text Wrangler, TextMate, Notepad++, etc.
+
+As an example, let's assume have 4 paired-end samples (8 FastQ files) with two groups: `KO` and `WT`. Each group has 2 replicates.  
+
+Here is a list said FastQ files: 
+
+| R1 | R2 |
+|-------------------------|-------------------------| 
+| Wildtype_S1.R1.fastq.gz | Wildtype_S1.R2.fastq.gz |
+| Wildtype_S2.R1.fastq.gz | Wildtype_S2.R2.fastq.gz |
+| Knockout_S1.R1.fastq.gz | Knockout_S1.R2.fastq.gz |
+| Knockout_S2.R1.fastq.gz | Knockout_S2.R2.fastq.gz |
+
+** Example `groups.tab` file**
+```
+Wildtype_S1	WT	WT_1
+Wildtype_S2	WT	WT_2
+Knockout_S1	KO	KO_1
+Knockout_S2	KO	KO_2
+```
 
 
 
@@ -139,14 +169,7 @@ TreatmentB_S73.R1.fastq.gz	TreatmentB_S73.R2.fastq.gz
 
 > _**Please Note:**_ that "R1" and "R2" do not represent the replicate number. They denote forward and reverse reads, respectively. 
 
-Pipeliner expects input files to follow a specific naming convention: `<sampleName>.R1.fastq.gz`, `<sampleName>.R2.fastq.gz`. FastQ files should end with the following extensions: `.R1.fastq.gz` and `.R2.fastq.gz`. Within `<sampleName>`, there are additional conventions you must follow. Please carefully read through all the rules for creating filenames.
-
-**Rules for naming your raw data files**
- 1. Filenames _should NOT_ contain spaces!
- 2. Filenames _should NOT_ contain hyphens or minus signs (i.e. `-`)!
- 3. Filenames _should NOT_ start with a number!
- 4. Filenames can contain underscores
- 5. Filenames _should NOT_ contain the strings `sample`, `R1` or `R2`.
+Pipeliner expects input files to follow a specific naming convention: `<sampleName>.R1.fastq.gz`, `<sampleName>.R2.fastq.gz`. FastQ files should end with the following extensions: `.R1.fastq.gz` and `.R2.fastq.gz`. Within `<sampleName>`, there are additional conventions you must follow. Please carefully read through [all the rules](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#rules-for-naming-raw-data-files) for creating filenames.
 
 Before you can run the expression pipeline, there are a few key pieces of information that must be provided.
 
