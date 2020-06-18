@@ -10,7 +10,7 @@ The RNA-seq expression workflow is composed of two steps (or pipelines). In the 
 
 ### Quantification and Quality-control pipeline 
 
-In the first pipeline, the sequencing quality of each sample is independently assessed using FastQC, Preseq, Picard tools, RSeQC, SAMtools, and QualiMap. FastQ Screen and Kraken + Krona are used to screen for various sources of contamination. Adapter sequences are removed using Cutadapt prior to mapping to the user-selected reference genome. STAR is run in a two-pass mode where splice-junctions are collected and aggregated across all samples and provided to the second-pass of STAR. Gene and isoform expression levels are quantified using RSEM and subread. The expected counts from RSEM are merged for each sample to create a two counts matrices for genes and isoforms.
+In the first pipeline, the sequencing quality of each sample is independently assessed using FastQC, Preseq, Picard tools, RSeQC, SAMtools, and QualiMap. FastQ Screen and Kraken + Krona are used to screen for various sources of contamination. Adapter sequences are removed using Cutadapt prior to mapping to the user-selected reference genome. STAR is run in a two-pass mode where splice-junctions are collected and aggregated across all samples and provided to the second-pass of STAR. Gene and isoform expression levels are quantified using RSEM and subread. The expected counts from RSEM are merged across samples to create a two counts matrices for genes and isoforms.
 
 [[Images/RNA-Seq_Doc/RNA-seq_QC_Expression_Pipeline_v2.png|alt= RNASeq Quantification Pipeline]] <sup>**Fig 1. An Overview of the Quantification and Quality-control Pipeline.** Gene and isoform counts are quantified and a series of QC-checks are performed to assess the quality of the data. This pipeline stops at the generation of a raw counts matrix, which is input to the next sub-workflow. To run the pipeline, a user must select their raw data directory (i.e. the location to their FastQ files), a reference genome, and output directory (i.e. the location where the pipeline performs the analysis). Quality-control information is summarized across all samples in the MultiQC report.</sup>
 
@@ -206,15 +206,17 @@ This section contains three fields: `Project Id`, `Email address`, `Flow Cell ID
 **Step 1. Select the correct Pipeline Family**  
 Please select **`rnaseq`** from the pipeline family drop-down menu.
 
-<img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/pfamily.png" width="50%" height="50%"/>
+<p align="center">
+    <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/pfamily.png" width="50%" height="50%"/>
+</p>
 
 > _**Please note:**_ The `scrnaseq` option is for single-cell data. This tutorial and pipeline are for bulk RNA-seq. To run the single-cell RNA-seq pipeline, please see its documentation.
 
 **Step 2. Select the Reference Genome**  
 As mentioned above, these samples originate from a human cell-line. Please select `hg38` from the `Genome` drop-down menu.
-
-<img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/refgenome.png" width="50%" height="50%"/>
-
+<p align="center">
+    <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/refgenome.png" width="50%" height="50%"/>
+</p>
 > _**Please Note:**_ If you select a reference genome that is not supported by the pipeline, a pop-up box will notify you.
 
 **Step 3. Select your Data Directory**   
@@ -223,8 +225,9 @@ If you are following along with this tutorial, you can use the included demo dat
 /data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/
 ```
 Once you have pointed-to or navigated to the directory above, select **`OK`**. You should receive a message that 24 files were found:
-
-<img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/found_data.png" width="50%" height="50%"/>
+<p align="center">
+    <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/found_data.png" width="50%" height="50%"/>
+</p>
 
 **Step 3. Select your Working Directory**  
 You are now ready to select your working directory. This is where all of the pipeline's output files will be created. In this tutorial, I set the working directory to `/scratch/demo/rnaseq`, but you could set it to another location like `/scratch/demo/yourUserName/`. The only pre-requisite is that this directory should not exist. The process very similar to the step above except, you will point to a directory that does not exist on the filesystem.
@@ -232,9 +235,9 @@ You are now ready to select your working directory. This is where all of the pip
 **Step 4. Initialize your Working Directory**   
 
 In this step, we will initialize or create the Working Directory defined in the step above. Please select the **`Initialize Directory`** button. During this step, the required resources to run the pipeline are copied into the working directory. After a few moments, you should receive a notification stating the directory was successfully initialized:
-
-<img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/select_init.png" width="50%" height="50%"/>
-
+<p align="center">
+    <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/select_init.png" width="50%" height="50%"/>
+</p>
 **Step 5. Select the Pipeline**  
 
 You are now ready to select the Quantification and Quality-control Pipeline. In the options section, please select **`Quality Control Analysis`** from the `Pipeline` field.
@@ -269,4 +272,27 @@ Please select the **`Dry-run`** button. This will generate the pipeline's *Snake
 **Step 8. Run the pipeline**   
 You are now ready to run the Quantification and Quality-control pipeline! Please select the **`Run`** button. In a few moments, a pop-up box will appear stating that the job is starting. Please select **`OK`**.
 
-That's it! Once the pipeline is finished running you will receive an automated email. It should be noted that this pipeline takes around 3-4 hours to run.
+<p align="center">
+   <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/starting_job.png" width="50%" height="50%"/>
+</p>
+
+That's it! You will receive an automated email when the pipeline starts and ends.
+ 
+<p align="center">
+   <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/Fig. InitialQC_Started_SlurmEmail.png" width="50%" height="50%"/>
+</p>
+
+You can now close out of the GUI. It should be noted that this pipeline takes around 3-4 hours to run. If you are curious to see what jobs are running, you can run `sjobs` (or `squeue -u $USER`). All of Pipeliner's jobs beign with the prefix `pl:`. 
+
+<p align="center">
+   <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/sjobs.png" width="50%" height="50%"/>
+</p>
+
+
+Before running the second pipeline, it is important to ensure the pipeline has run to completion. There are a lot of factors that can cause a job to fail, some of which are out of our hands. To see if all the jobs have finished successfully, navigate to the Reports directory within your working directory, and examine the last few lines of the snakemake.log file. This file tracks the progress of all the jobs that get submitted to the cluster. If the pipeline has run to completion, it will look like this: 
+
+<p align="center">
+   <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/Fig. SnakemakeLog.png" width="50%" height="50%"/>
+</p>
+
+If the pipeline reports that it's **`(100%) done`**, you are ready to run the second half of the pipeline: Differential Expression Pipeline.
