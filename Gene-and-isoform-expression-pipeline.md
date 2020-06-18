@@ -76,7 +76,38 @@ After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
 This section provides step-by-step instructions for setting up the first pipeline (Quantification and Quality-control pipeline) and a brief description of the pipeline's output files and directories. We assume that you have already successfully launched the GUI. If not, please see the [quick start](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#quick-start) above. 
 
 **About the Demo Dataset**  
-We have provided a test dataset that you can use to follow along with this tutorial. The raw data for this demo resides in `/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/`. This demo dataset consists of 24 paired-end FastQ files for 12 samples. originating from a human cell-line. Libraries were constructed with a poly-A selection library preparation kit. There are three groups each with 4 replicates: `Cntrl`, `TgA`, and `TgB`. The `Cntrl` samples represent a baseline biological state while `TgA` and `TgB` samples represent the same cell-line after the treatment of two drugs: `A` and `B`. 
+We have provided a test dataset that you can use to follow along with this tutorial. The raw data for this demo resides in `/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/`. This demo dataset consists of 24 paired-end FastQ files for 12 samples. originating from a human cell-line. Libraries were constructed with a poly-A selection library preparation kit. There are three groups each with 4 replicates: `Cntrl`, `TgA`, and `TgB`. The `Cntrl` samples represent a baseline biological state while `TgA` and `TgB` samples represent the same cell-line after the treatment of two drugs: `A` and `B`.  
+Here is a listing of all the samples in the demo dataseet:
+```
+# Cntrl group
+Cntrl_S62.R1.fastq.gz	Cntrl_S62.R2.fastq.gz
+Cntrl_S63.R1.fastq.gz	Cntrl_S63.R2.fastq.gz
+Cntrl_S64.R1.fastq.gz	Cntrl_S64.R2.fastq.gz
+Cntrl_S65.R1.fastq.gz	Cntrl_S65.R2.fastq.gz
+
+# TgA group
+TreatmentA_S66.R1.fastq.gz	TreatmentA_S66.R2.fastq.gz
+TreatmentA_S67.R1.fastq.gz	TreatmentA_S67.R2.fastq.gz
+TreatmentA_S68.R1.fastq.gz	TreatmentA_S68.R2.fastq.gz
+TreatmentA_S69.R1.fastq.gz	TreatmentA_S69.R2.fastq.gz
+
+# TgB group
+TreatmentB_S70.R1.fastq.gz	TreatmentB_S70.R2.fastq.gz
+TreatmentB_S71.R1.fastq.gz	TreatmentB_S71.R2.fastq.gz
+TreatmentB_S72.R1.fastq.gz	TreatmentB_S72.R2.fastq.gz
+TreatmentB_S73.R1.fastq.gz	TreatmentB_S73.R2.fastq.gz
+```
+
+> _**Please Note:**_ that "R1" and "R2" do not represent the replicate number. They denote forward and reverse reads, respectively. 
+
+Pipeliner expects input files to follow a specific naming convention: `<sampleName>.R1.fastq.gz`, `<sampleName>.R2.fastq.gz`. FastQ files should end with the following extensions: `.R1.fastq.gz` and `.R2.fastq.gz`. Within `<sampleName>`, there are additional conventions you must follow. Please carefully read through all the rules below.
+
+**Rules for naming your raw data files**
+ 1. Filenames _should NOT_ contain spaces!
+ 2. Filenames _should NOT_ contain hyphens or minus signs (i.e. `-`)!
+ 3. Filenames _should NOT_ start with a number!
+ 4. Filenames can contain underscores
+ 5. Filenames _should NOT_ contain the strings `sample`, `R1` or `R2`.
 
 Before you can run the expression pipeline, there are a few key pieces of information that must be provided.
 
@@ -109,15 +140,15 @@ You are now ready to select your working directory. This is where all of the pip
 
 **Step 4. Initialize your Working Directory**   
 
-In this step, we will initialize or create the Working Directory defined in the step above. Please select the `Initialize Directory` button.
+In this step, we will initialize or create the Working Directory defined in the step above. Please select the `Initialize Directory` button. During this step, the required resources to run the pipeline are copied into the working directory. After a few moments, you should receive a notification stating the directory was successfully initialized:
 [[Images/RNA-Seq_Doc/select_init.png|alt=Init Directory]]
-During this step, required resources are copied into the working directory. Here is a screenshot of the `/scratch/demo/rnaseq` working directory after initialization.
-
-> **Please note:** 
 
 **Step 5. Select the Pipeline**  
 
+You are now ready to select the Quantification and Quality-control Pipeline. In the options section, please select `Quality Control Analysis` from the `Pipeline` field.
+
 **Step 6. Load Group Information**  
+In the options, you will need to provide group information for each sample in the form of a `groups.tab` file.  
 
 **Step 7. Dry-run the pipeline**  
 
