@@ -62,13 +62,13 @@ You are now ready to start Pipeliner's graphical user interface. To start the GU
 ccbrpipe.sh
 ```
 After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
-[[Images/RNA-Seq_Doc/gui_open.png|alt=GUI Start]]
+[[Images/RNA-Seq_Doc/gui_open.png|alt=GUI Start|width=50]]
 
-> _**Please note:**_ If you receive a message stating `**_tkinter.TclError: no display name and no $DISPLAY environment variable**`, this may be due to logging into Biowulf without a enabling X11 forwarding. Please see your [FAQ](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq) for more information. 
+> _**Please note:**_ If you receive a message stating **`_tkinter.TclError: no display name and no $DISPLAY environment variabl`**, this may be due to logging into Biowulf without a enabling X11 forwarding. Please see your [FAQ](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq) for more information. 
 
 ## Setup Pipeline*r*
 
-**Step 0.) Fill out required fields**   
+**Step 0.) Enter required fields**   
 To run the pipeline, please fill out the following required fields: `Project Id` and `Email Address`. From the `Pipeline Family` drop-down, please select **`rnaseq`**. From the `Genome` drop-down, please select a reference genome. You can find more information about each available reference genome on our [resources page](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#reference-genomes).
 
 **Step 1.) Provide PATHS**  
@@ -76,7 +76,7 @@ _To run the pipeline, you will need to provide two PATHS:_
  1. `Data Directory`: an existing PATH on the filesystem to your raw data (i.e. FASTQ files)
     - Files must adhere to our naming convention. Please see the rules below for naming your files.  
  2. `Working Directory`: PATH to the analysis output 
-    - If this is your first time running the pipeline for a given set of samples, this should be a new PATH on the filesystem (i.e. Pipeliner will create this folder when selecting `Initialize Directory` and copy over its required resources into this PATH)
+    - If this is your first time running the pipeline for a given set of samples, this should be a new PATH on the filesystem (i.e. Pipeliner will create this folder when selecting `Initialize Directory` and copy over its required resources into this PATH). If you are carrying on the your analysis, this will be the same directory you initialized in a previous run of Pipeliner.
 
 > _**Please note:**_ Pipeliner expects input files to follow a specific naming convention: **basename**.R1.fastq.gz, **basename**.R2.fastq.gz. FastQ files should end with the following extensions: `.R1.fastq.gz` and `.R2.fastq.gz`.
 
@@ -93,12 +93,12 @@ Within **`basename`**, there are additional conventions you must follow. Please 
 ### Run Quantification and Quality-control pipeline 
 
 **Step 0.) Select pipeline**  
-To run this pipeline, select `Quality Control Analysis` from the `Pipeline` field in the Options section.
+To run this pipeline, select **`Quality Control Analysis`** from the `Pipeline` field in the Options section.
 
 **Optional**  
 If this the first time running the pipeline for a given set of samples, you will need to initialize your working directory. Please click the `Initialize Directory` button. 
 
-> _**Please note:**_ This will create the directory you defined in the `Working Directory` field. You only need to do this one time for any user-defined `Working Directory`. Please do not click this button again after the directory has been initialized or when you run the second half of the pipeline. 
+> _**Please note:**_ This will create the directory you defined in the `Working Directory` field. You only need to do this one time for any user-defined `Working Directory`. Please do not click this button again after the directory has been initialized or when you run the second half of the RNA-seq pipeline (Differential Expression pipeline). 
 
 **Step 1.) Provide sample metadata**  
 Next, you will need to provide `groups.tab` file. The `groups.tab` is a tab-delimited sample sheet file with required three columns. It contains metadata for each sample: 
@@ -106,14 +106,14 @@ Next, you will need to provide `groups.tab` file. The `groups.tab` is a tab-deli
  - **`Required Column 2`**: Contains group information for each sample. This sample metadata is used for coloring plots and for defining groups of samples in differential expression analysis 
  - **`Required Column 3`**: Contains label information for each sample. This metadata is used for creating an alias for each sample. The information in this column is used to create abbreviated sample names (or labels) when figures are generated.
 
-**Creating a `groups.tab` file**
-Creating the group metadata file is easy. You can use your text editor of choice to create the file. 
+**Creating a `groups.tab` file** is easy! You can use your text editor of choice to create the file. 
 
 > _**Please note:**_ If you use excel to create your groups file, you could run into some unexpected problems. Even after saving a file as TSV in excel, Microsoft products tend to add a new-line character that is not posix-compliant. You may need to run a tool like `dos2unix` on your file to fix this problem. As so, it is best to use a real text editor when creating this file. There are many free, open-source options: emacs, nano, neovim, vim, doom, evil, spacemacs, VS Code, Sublime Text, Atom, Text Wrangler, TextMate, Notepad++, etc.
 
-As an example, let's assume have 4 paired-end samples (8 FastQ files) with two groups: `KO` and `WT`. Each group has 2 replicates.  
+**Example**  
+As an example, let's assume we have 4 paired-end samples (8 FastQ files) with two groups: `KO` and `WT`. Each group has 2 replicates.  
 
-Here is a list said FastQ files: 
+Here is a list said paired-end FastQ files: 
 
 | R1 | R2 |
 |-------------------------|-------------------------| 
@@ -122,6 +122,7 @@ Here is a list said FastQ files:
 | Knockout_S1.R1.fastq.gz | Knockout_S1.R2.fastq.gz |
 | Knockout_S2.R1.fastq.gz | Knockout_S2.R2.fastq.gz |
 
+Given the list of files in the example above, your groups.tab file might look something like this:
 ** Example `groups.tab` file**
 ```
 Wildtype_S1	WT	WT_1
@@ -130,7 +131,7 @@ Knockout_S1	KO	KO_1
 Knockout_S2	KO	KO_2
 ```
 
-
+Again, the first column represents the sample's basename (filename without the `.R?.fastq.gz` extension); the second represents the sample's group; and, the third column represents an alias/label (an abbreviation) used for plotting figures.  
 
 # Tutorial
 
