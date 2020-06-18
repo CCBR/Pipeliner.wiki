@@ -217,6 +217,7 @@ As mentioned above, these samples originate from a human cell-line. Please selec
 <p align="center">
     <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/refgenome.png" width="50%" height="50%"/>
 </p>
+
 > _**Please Note:**_ If you select a reference genome that is not supported by the pipeline, a pop-up box will notify you.
 
 **Step 3. Select your Data Directory**   
@@ -238,6 +239,7 @@ In this step, we will initialize or create the Working Directory defined in the 
 <p align="center">
     <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/select_init.png" width="50%" height="50%"/>
 </p>
+
 **Step 5. Select the Pipeline**  
 
 You are now ready to select the Quantification and Quality-control Pipeline. In the options section, please select **`Quality Control Analysis`** from the `Pipeline` field.
