@@ -11,7 +11,7 @@ The RNA-seq expression workflow is composed of two steps (or pipelines). In the 
 **Quantification and Quality-control pipeline**  
 In the first pipeline, the sequencing quality of each sample is independently assessed using FastQC, Preseq, Picard tools, RSeQC, SAMtools, and QualiMap. FastQ Screen and Kraken + Krona are used to screen for various sources of contamination. Adapter sequences are removed using Cutadapt prior to mapping to the user-selected reference genome. STAR is run in a two-pass mode where splice-junctions are collected and aggregated across all samples and provided to the second-pass of STAR. Gene and isoform expression levels are quantified using RSEM and subread. The excepted counts from RSEM are merged for each sample to create a two counts matrices for genes and isoforms.
 
-[[Images/RNA-Seq_Doc/RNA-seq_QC_Expression_Pipeline_v2.png|alt= RNASeq Quantification Pipeline]] <sup>**Fig 1. An Overview of the Quantification and Quality-control Pipeline.** Gene and isoform counts are quantified and a series of QC-checks are performed to assess the quality of the data. This pipeline stops at the generation of a raw counts matrix, which is input to the next sub-workflow. To run the pipeline, a user must select their raw data directory (i.e. the location to their FastQ files), a reference genome, and output directory (i.e. the location where the pipeline perform the analysis). Quality-control information is summarized across all samples in the MultiQC report.</sup>
+[[Images/RNA-Seq_Doc/RNA-seq_QC_Expression_Pipeline_v2.png|alt= RNASeq Quantification Pipeline]] <sup>**Fig 1. An Overview of the Quantification and Quality-control Pipeline.** Gene and isoform counts are quantified and a series of QC-checks are performed to assess the quality of the data. This pipeline stops at the generation of a raw counts matrix, which is input to the next sub-workflow. To run the pipeline, a user must select their raw data directory (i.e. the location to their FastQ files), a reference genome, and output directory (i.e. the location where the pipeline performs the analysis). Quality-control information is summarized across all samples in the MultiQC report.</sup>
 
 **Differential Expression pipeline**
 
@@ -45,7 +45,7 @@ Although it is not required, we recommend running Pipeliner from an interactive 
 sinteractive --mem=16g --cpus-per-task=4
 ```
 
-To see a complete listing of available Pipeliner modules on Biowulf, please the following command:
+To see a complete listing of available Pipeliner modules on Biowulf, please run the following command:
 ```sh
 # Optional Step
 module avail
@@ -70,7 +70,41 @@ After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
 [[Images/RNA-Seq_Doc/gui_open.png|alt=GUI Start]]
 
 ### Running the Quantification and Quality-control pipeline
-This section provides step-by-step instructions for setting up the first pipeline (Quantification and Quality-control pipeline) and a brief description of the pipeline's output files and directories. 
+
+This section provides step-by-step instructions for setting up the first pipeline (Quantification and Quality-control pipeline) and a brief description of the pipeline's output files and directories. We assume that you have already successfully launched the GUI. If not, please see the [quick start](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#quick-start) above. 
+
+**Demo Dataset**  
+We have provided a test dataset that you can use to follow along with this tutorial. The raw data for this demo resides in `/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/`. This demo dataset consists of 24 paired-end FastQ files for 12 samples. originating from a human cell-line. Libraries were constructed with a poly-A selection library preparation kit. There are three groups each with 4 replicates: `Cntrl`, `TgA`, and `TgB`. The `Cntrl` samples represent a baseline biological state while `TgA` and `TgB` samples represent the same cell-line after the treatment of two drugs: `A` and `B`. 
+
+Before you can run the expression pipeline, there are a few key pieces of information that must be provided.
+
+**Step 0. Fill out the `Project Information` section**  
+This section contains three fields: `Project Id`, `Email address`, `Flow Cell ID`. For this demo, you can set _Project Id_ to `project`. This will be the name of the pipeline's master job. Please enter your email address in the `Email address` field.
+
+**Step 1. Select the correct Pipeline Family**  
+Please select `rnaseq` from the pipeline family drop-down menu.
+
+[[Images/RNA-Seq_Doc/pfamily.png|alt=Select Pipeline Family]]
+
+> _**Please note:**_ The `scrnaseq` option is for single-cell data. This tutorial and pipeline is for bulk RNA-seq. To run the single-cell RNA-seq pipeline, please see its documentation.
+
+**Step 2. Select the Reference Genome**  
+As mentioned above, these samples originate from a human cell-line. Please select `hg38` from the drop-down menu.
+[[Images/RNA-Seq_Doc/refgenome.png|alt=Select Reference Genome]]
+
+**Step 3. Select your Data Directory**   
+
+**Step 3. Select your Working Directory**  
+
+**Step 4. Initialize your Working Directory**   
+
+**Step 5. Select the Pipeline**  
+
+**Step 6. Load Group Information**  
+
+**Step 7. Dry-run the pipeline**  
+
+**Step 8. Run the pipeline**  
 
 Example `groups.tab` file
 ```
