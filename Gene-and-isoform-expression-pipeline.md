@@ -56,7 +56,7 @@ TreatmentB_S73.R1.fastq.gz	TreatmentB_S73.R2.fastq.gz
 
 > _**Please Note:**_ that "R1" and "R2" do not represent the replicate number. They denote forward and reverse reads, respectively. 
 
-Pipeliner expects input files to follow a specific naming convention: `<sampleName>.R1.fastq.gz`, `<sampleName>.R2.fastq.gz`. FastQ files should end with the following extensions: `.R1.fastq.gz` and `.R2.fastq.gz`. Within `<sampleName>`, there are additional conventions you must follow. Please carefully read through [all the rules](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#rules-for-naming-raw-data-files) for creating filenames.
+Pipeliner expects input files to follow a specific naming convention: `<sampleName>.R1.fastq.gz`, `<sampleName>.R2.fastq.gz`. FastQ files should end with the following extensions: `.R1.fastq.gz` and `.R2.fastq.gz`. Within `<sampleName>`, there are additional conventions you must follow. Please carefully read through [all the rules](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#rules-for-naming-raw-data-files) for creating filenames.
 
 Before you can run the expression pipeline, there are a few key pieces of information that must be provided.
 
