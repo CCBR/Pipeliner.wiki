@@ -69,6 +69,8 @@ ccbrpipe.sh
 After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
 [[Images/RNA-Seq_Doc/gui_open.png|alt=GUI Start]]
 
+> _**Please note:**_ If you receive a message stating `**_tkinter.TclError: no display name and no $DISPLAY environment variable**`, this may be due to logging into Biowulf without a enabling X11 forwarding. Please see your [FAQ](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq) for more information. 
+
 ### Running the Quantification and Quality-control pipeline
 
 This section provides step-by-step instructions for setting up the first pipeline (Quantification and Quality-control pipeline) and a brief description of the pipeline's output files and directories. We assume that you have already successfully launched the GUI. If not, please see the [quick start](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#quick-start) above. 
@@ -103,10 +105,11 @@ Once you have pointed-to or navigated to the directory above, select `ok`. You s
 [[Images/RNA-Seq_Doc/found_data.png|alt=Found raw data]]
 
 **Step 3. Select your Working Directory**  
-You are now ready to select your working directory. This is where all of the pipeline's output files will be created. In this tutorial, I set the working directory to `/scratch/demo/rnaseq` but you could set it to another location in `/scratch/` (i.e. `/scratch/yourUserName/`). The only pre-requisite is that this directory should not exist. In Step 4, we will initialize or create the directory.
-
+You are now ready to select your working directory. This is where all of the pipeline's output files will be created. In this tutorial, I set the working directory to `/scratch/demo/rnaseq`, but you could set it to another location like `/scratch/demo/yourUserName/`. The only pre-requisite is that this directory should not exist. The process very similar to the step above except, you will point to a directory that does not exist on the filesystem.
 
 **Step 4. Initialize your Working Directory**   
+In this step, we will initialize or create the Working Directory you defined in the step above.
+[[Images/RNA-Seq_Doc/select_init.png|alt=Init Directory]]
 
 **Step 5. Select the Pipeline**  
 
