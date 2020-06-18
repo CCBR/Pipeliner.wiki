@@ -95,11 +95,16 @@ As mentioned above, these samples originate from a human cell-line. Please selec
 > _**Please Note:**_ If you select a reference genome that is not supported by the pipeline, a pop-up box will notify you.
 
 **Step 3. Select your Data Directory**   
-If you are following along with this tutorial, you can use the included demo dataset. Please use select the `Open Directory` button and navigate to the following path:   ```/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/`
-
-
+If you are following along with this tutorial, you can use the included demo dataset. Please use select the `Open Directory` button and navigate to the following path in the pop-up box:  
+```
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/
+```
+Once you have pointed-to or navigated to the directory above, select `ok`. You should receive a message that 24 files were found:
+[[Images/RNA-Seq_Doc/found_data.png|alt=Found raw data]]
 
 **Step 3. Select your Working Directory**  
+You are now ready to select your working directory. This is where all of the pipeline's output files will be created. In this tutorial, I set the working directory to `/scratch/demo/rnaseq` but you could set it to another location in `/scratch/` (i.e. `/scratch/yourUserName/`). The only pre-requisite is that this directory should not exist. In Step 4, we will initialize or create the directory.
+
 
 **Step 4. Initialize your Working Directory**   
 
