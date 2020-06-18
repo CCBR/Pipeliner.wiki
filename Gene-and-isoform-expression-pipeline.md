@@ -65,7 +65,7 @@ ccbrpipe.sh
 ```
 After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
 <p align="center">
- <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/gui_open.png" width="60%" height="60%"/>
+ <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/gui_open.png" width="50%" height="50%"/>
 </p>
 
 > _**Please note:**_ If you receive a message stating **`_tkinter.TclError: no display name and no $DISPLAY environment variable`**, this may be due to logging into Biowulf without enabling X11 forwarding. Please see your [FAQ](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq) for more information. 
@@ -89,7 +89,11 @@ _To run the pipeline, you will need to provide two PATHS:_
  1. `Data Directory`: an existing PATH on the filesystem to your raw data (i.e. FASTQ files)
     - Files must adhere to our naming convention. Please see the rules below for naming your files.  
  2. `Working Directory`: PATH to the analysis output 
-    - If this is your first time running the pipeline for a given set of samples, this should be a new PATH on the filesystem (i.e. Pipeliner will create this folder when selecting `Initialize Directory` and copy over its required resources into this PATH). If you are carrying on the your analysis, this will be the same directory you initialized in a previous run of Pipeliner.
+    - If this is your first time running the pipeline for a given set of samples, this should be a new PATH on the filesystem (i.e. Pipeliner will create this folder when selecting `Initialize Directory` and copy over its required resources into this PATH). If you are carrying on your analysis, this will be the same directory you initialized in a previous run of Pipeliner.
+
+<p align="center">
+ <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/select_init.png" width="50%" height="50%"/>
+</p>
 
 > _**Please note:**_ Pipeliner expects input files to follow a specific naming convention: **basename**.R1.fastq.gz, **basename**.R2.fastq.gz. FastQ files should end with the following extensions: `.R1.fastq.gz` and `.R2.fastq.gz`.
 
