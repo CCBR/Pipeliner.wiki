@@ -68,7 +68,7 @@ After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
 
 ## Setup Pipeline*r*
 
-**Step 0.) Fill out required fields**  
+**Step 0.) Fill out required fields**   
 To run the pipeline, please fill out the following required fields: `Project Id` and `Email Address`. From the `Pipeline Family` drop-down, please select **`rnaseq`**. From the `Genome` drop-down, please select a reference genome. You can find more information about each available reference genome on our [resources page](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#reference-genomes).
 
 **Step 1.) Provide PATHS**  
