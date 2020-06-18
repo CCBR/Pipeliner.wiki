@@ -73,7 +73,7 @@ After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
 
 This section provides step-by-step instructions for setting up the first pipeline (Quantification and Quality-control pipeline) and a brief description of the pipeline's output files and directories. We assume that you have already successfully launched the GUI. If not, please see the [quick start](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#quick-start) above. 
 
-**Demo Dataset**  
+**About the Demo Dataset**  
 We have provided a test dataset that you can use to follow along with this tutorial. The raw data for this demo resides in `/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/`. This demo dataset consists of 24 paired-end FastQ files for 12 samples. originating from a human cell-line. Libraries were constructed with a poly-A selection library preparation kit. There are three groups each with 4 replicates: `Cntrl`, `TgA`, and `TgB`. The `Cntrl` samples represent a baseline biological state while `TgA` and `TgB` samples represent the same cell-line after the treatment of two drugs: `A` and `B`. 
 
 Before you can run the expression pipeline, there are a few key pieces of information that must be provided.
@@ -89,10 +89,15 @@ Please select `rnaseq` from the pipeline family drop-down menu.
 > _**Please note:**_ The `scrnaseq` option is for single-cell data. This tutorial and pipeline is for bulk RNA-seq. To run the single-cell RNA-seq pipeline, please see its documentation.
 
 **Step 2. Select the Reference Genome**  
-As mentioned above, these samples originate from a human cell-line. Please select `hg38` from the drop-down menu.
+As mentioned above, these samples originate from a human cell-line. Please select `hg38` from the `Genome` drop-down menu.
 [[Images/RNA-Seq_Doc/refgenome.png|alt=Select Reference Genome]]
 
+> _**Please Note:**_ If you select a reference genome that is not supported by the pipeline, a pop-up box will notify you.
+
 **Step 3. Select your Data Directory**   
+If you are following along with this tutorial, you can use the included demo dataset. Please use select the `Open Directory` button and navigate to the following path:   ```/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/`
+
+
 
 **Step 3. Select your Working Directory**  
 
