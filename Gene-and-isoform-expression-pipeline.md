@@ -119,7 +119,7 @@ If this the first time running the pipeline for a given set of samples, you will
 
 > _**Please note:**_ This will create the directory you defined in the `Working Directory` field. You only need to do this one time for any user-defined `Working Directory`. Please do not click this button again after the directory has been initialized or when you run the second half of the RNA-seq pipeline (Differential Expression pipeline). 
 
-**Step 1.) Provide sample metadata**  
+**Step 1.) Understanding sample metadata**  
 Next, you will need to provide `groups.tab` file. The `groups.tab` is a tab-delimited sample sheet file with three required columns. This file contains metadata for each sample: 
  - **`Required Column 1`**: Contains the set of base names for each sample where `basename` == **basename**.fastq.gz. Please note that if you have paired-end data, you should only have one line in the `groups.tab` file for each sample.
  - **`Required Column 2`**: Contains group information for each sample. This sample metadata is used for coloring plots and for defining groups of samples in differential expression analysis 
@@ -152,12 +152,22 @@ Knockout_S2	KO	KO_2
 
 Again, the first column represents the sample's basename (filename without the `.R?.fastq.gz` extension); the second represents the sample's group; and, the third column represents an alias/label (an abbreviation) used for plotting figures.  
 
+**Step 2.) Providing sample metadata** 
 There are two ways to provide Pipeline*r* with group information:  
  1. Select **`Set Groups`** from the `Sample Information` section. Paste the group information from your text editor into the pop-up box and click **`save`**.  
- 2. Create a file called `groups.tab` in your working directory, then select **`Set Groups`** from the `Sample Information` section and click **`load`** + **`save`**.  
+ 2. Create or copy a file called `groups.tab` in your working directory, then select **`Set Groups`** from the `Sample Information` section and click **`load`** + **`save`**.  
 
-**Step 2.) Dry-run the pipeline**
-Please select the `Dry-run` button.  
+<p align="center">
+ <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/groups.png" width="50%" height="50%"/>
+</p>
+
+**Step 3.) Dry-run the pipeline**
+Please select the **`Dry-run`** button. This will generate the pipeline's Snakefile, run.json, and it will dry run the pipeline.
+
+<p float="left" align="center">
+  <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/ready2dryrun.png" align="top" width="30%" height="30%"/>
+  <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/dryrun.png" width="30%" height="30%"/>
+</p>
 
 # Tutorial
 
