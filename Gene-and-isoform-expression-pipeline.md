@@ -119,40 +119,27 @@ If this the first time running the pipeline for a given set of samples, you will
 
 > _**Please note:**_ This will create the directory you defined in the `Working Directory` field. You only need to do this one time for any user-defined `Working Directory`. Please do not click this button again after the directory has been initialized or when you run the second half of the RNA-seq pipeline (Differential Expression pipeline). 
 
-**Step 1.) Understanding sample metadata**  
-Next, you will need to provide `groups.tab` file. The `groups.tab` is a tab-delimited sample sheet file with three required columns. This file contains metadata for each sample: 
- - **`Required Column 1`**: Contains the set of base names for each sample where `basename` == **basename**.fastq.gz. Please note that if you have paired-end data, you should only have one line in the `groups.tab` file for each sample.
- - **`Required Column 2`**: Contains group information for each sample. This sample metadata is used for coloring plots and for defining groups of samples in differential expression analysis 
- - **`Required Column 3`**: Contains label information for each sample. This metadata is used for creating an alias for each sample. The information in this column is used to create abbreviated sample names (or labels) when figures are generated.
-
-**Creating a `groups.tab` file** is easy! You can use your text editor of choice to create the file. 
-
-> _**Please note:**_ If you use excel to create your groups file, you could run into some unexpected problems. Even after saving a file as TSV in excel, Microsoft products tend to add a new-line character that is not posix-compliant. You may need to run a tool like `dos2unix` on your file to fix this problem. As so, it is best to use a real text editor when creating this file. There are many free, open-source options: emacs, nano, neovim, vim, doom, evil, spacemacs, VS Code, Sublime Text, Atom, Text Wrangler, TextMate, Notepad++, etc.
-
-**Example**  
-As an example, let's assume we have 4 paired-end samples (8 FastQ files) with two groups: `KO` and `WT`. Each group has 2 replicates.  
-
-Here is a list said paired-end FastQ files: 
-
-| R1 | R2 |
-|-------------------------|-------------------------| 
-| Wildtype_S1.R1.fastq.gz | Wildtype_S1.R2.fastq.gz |
-| Wildtype_S2.R1.fastq.gz | Wildtype_S2.R2.fastq.gz |
-| Knockout_S1.R1.fastq.gz | Knockout_S1.R2.fastq.gz |
-| Knockout_S2.R1.fastq.gz | Knockout_S2.R2.fastq.gz |
-
-Given the list of files in the example above, your groups.tab file might look something like this:  
-**`groups.tab` file**
+**Step 1.) Understanding required sample metadata**  
+Next, you will need to provide `groups.tab` file. The `groups.tab` is a tab-delimited sample sheet file with three required columns. This file contains metadata for each sample. Here are an example and a description of each column: 
 ```
 Wildtype_S1	WT	WT_1
 Wildtype_S2	WT	WT_2
 Knockout_S1	KO	KO_1
 Knockout_S2	KO	KO_2
 ```
+ - **`Column_1`**: Contains the set of base names for each sample where `basename` ~ **basename**.fastq.gz. Please note that if you have paired-end data, you should only have one line in the `groups.tab` file for each sample.
+ - **`Column_2`**: Contains group information for each sample. This sample metadata is used for coloring plots and for defining groups of samples in differential expression analysis 
+ - **`Column_3`**: Contains label information for each sample. This metadata is used for creating an alias for each sample. The information in this column is used to create abbreviated sample names (or labels) when figures are generated.
+
+**Creating a `groups.tab` file** is easy! You can use your text editor of choice to create the file. 
+
+> _**Please note:**_ If you use excel to create your groups file, you could run into some unexpected problems. Even after saving a file as TSV in excel, Microsoft products tend to add a new-line character that is not posix-compliant. You may need to run a tool like `dos2unix` on your file to fix this problem. As so, it is best to use a real text editor when creating this file. There are many free, open-source options: emacs, nano, neovim, vim, doom, evil, spacemacs, VS Code, Sublime Text, Atom, Text Wrangler, TextMate, Notepad++, etc.
+
+It is also worth noting that you can have more than two groups in your `groups.tab`; however, the relationship between sample and group must be `1:1`. This means that you cannot have a sample belonging to more than one group. 
 
 Again, the first column represents the sample's basename (filename without the `.R?.fastq.gz` extension); the second represents the sample's group; and, the third column represents an alias/label (an abbreviation) used for plotting figures.  
 
-**Step 2.) Providing sample metadata** 
+**Step 2.) Providing sample metadata**   
 There are two ways to provide Pipeline*r* with group information:  
  1. Select **`Set Groups`** from the `Sample Information` section. Paste the group information from your text editor into the pop-up box and click **`save`**.  
  2. Create or copy a file called `groups.tab` in your working directory, then select **`Set Groups`** from the `Sample Information` section and click **`load`** + **`save`**.  
@@ -161,25 +148,28 @@ There are two ways to provide Pipeline*r* with group information:
  <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/groups.png" width="50%" height="50%"/>
 </p>
 
-**Step 3.) Dry-run the pipeline**
-Please select the **`Dry-run`** button. This will generate the pipeline's Snakefile, run.json, and it will dry run the pipeline.
+**Step 3.) Dry-run the pipeline**  
+Please select the **`Dry-run`** button. This will generate the pipeline's *Snakefile*, *run.json*, and it will dry run the pipeline.
 
 <p float="left" align="center">
   <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/ready2dryrun.png" align="top" width="30%" height="30%"/>
   <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/dryrun.png" width="30%" height="30%"/>
 </p>
 
+**Step 4.) Run the pipeline**
+You are now ready to run the pipeline. Please select the **`Run`** button. In a few moments, a pop-up box will appear stating that the job is starting. Please select **`OK`**. 
+
 # Tutorial
 
 **Estimated completion time:** `15 mins`
 
-This section offers a tutorial that you can follow along on Biowulf. We have provided a test data set so you can learn how to setup and run this pipeline. 
+This section offers a tutorial that you can follow along on Biowulf. We have provided a test data set so you can learn how to set-up and run this pipeline. 
 
 > _**Please note:**_ To follow along with this tutorial, you must have a [Biowulf account](https://hpc.nih.gov/docs/accounts.html).
 
 ### Getting started with the Quantification and Quality-control pipeline
 
-This section provides step-by-step instructions for setting up the first pipeline (Quantification and Quality-control pipeline) and a brief description of the pipeline's output files and directories. We assume that you have already successfully launched the GUI. If not, please see the [quick start](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#quick-start) above. 
+This section provides step-by-step instructions for setting up the first pipeline (Quantification and Quality-control pipeline) and a brief description of the pipeline's output files and directories. We assume that you have already successfully launched the GUI. If not, please see the [Launch Pipeliner](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#quick-start). 
 
 **About the Demo Dataset**  
 We have provided a test dataset that you can use to follow along with this tutorial. The raw data for this demo resides in `/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/`. This demo dataset consists of 24 paired-end FastQ files for 12 samples. originating from a human cell-line. Libraries were constructed with a poly-A selection library preparation kit. There are three groups each with 4 replicates: `Cntrl`, `TgA`, and `TgB`. The `Cntrl` samples represent a baseline biological state while `TgA` and `TgB` samples represent the same cell-line after the treatment of two drugs: `A` and `B`.  
@@ -214,44 +204,43 @@ Before you can run the expression pipeline, there are a few key pieces of inform
 This section contains three fields: `Project Id`, `Email address`, `Flow Cell ID`. For this demo, you can set _Project Id_ to `project`. This will be the name of the pipeline's master job. Please enter your email address in the `Email address` field.
 
 **Step 1. Select the correct Pipeline Family**  
-Please select `rnaseq` from the pipeline family drop-down menu.
+Please select **`rnaseq`** from the pipeline family drop-down menu.
 
-[[Images/RNA-Seq_Doc/pfamily.png|alt=Select Pipeline Family]]
+<img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/pfamily.png" width="50%" height="50%"/>
 
-> _**Please note:**_ The `scrnaseq` option is for single-cell data. This tutorial and pipeline is for bulk RNA-seq. To run the single-cell RNA-seq pipeline, please see its documentation.
+> _**Please note:**_ The `scrnaseq` option is for single-cell data. This tutorial and pipeline are for bulk RNA-seq. To run the single-cell RNA-seq pipeline, please see its documentation.
 
 **Step 2. Select the Reference Genome**  
 As mentioned above, these samples originate from a human cell-line. Please select `hg38` from the `Genome` drop-down menu.
-[[Images/RNA-Seq_Doc/refgenome.png|alt=Select Reference Genome]]
+
+<img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/refgenome.png" width="50%" height="50%"/>
 
 > _**Please Note:**_ If you select a reference genome that is not supported by the pipeline, a pop-up box will notify you.
 
 **Step 3. Select your Data Directory**   
-If you are following along with this tutorial, you can use the included demo dataset. Please use select the `Open Directory` button and navigate to the following path in the pop-up box:  
+If you are following along with this tutorial, you can use the included demo dataset. Please select the **`Open Directory`** button and navigate to the following path in the pop-up box:  
 ```
 /data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/
 ```
-Once you have pointed-to or navigated to the directory above, select `ok`. You should receive a message that 24 files were found:
-[[Images/RNA-Seq_Doc/found_data.png|alt=Found raw data]]
+Once you have pointed-to or navigated to the directory above, select **`OK`**. You should receive a message that 24 files were found:
+
+<img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/found_data.png" width="50%" height="50%"/>
 
 **Step 3. Select your Working Directory**  
 You are now ready to select your working directory. This is where all of the pipeline's output files will be created. In this tutorial, I set the working directory to `/scratch/demo/rnaseq`, but you could set it to another location like `/scratch/demo/yourUserName/`. The only pre-requisite is that this directory should not exist. The process very similar to the step above except, you will point to a directory that does not exist on the filesystem.
 
 **Step 4. Initialize your Working Directory**   
 
-In this step, we will initialize or create the Working Directory defined in the step above. Please select the `Initialize Directory` button. During this step, the required resources to run the pipeline are copied into the working directory. After a few moments, you should receive a notification stating the directory was successfully initialized:
-[[Images/RNA-Seq_Doc/select_init.png|alt=Init Directory]]
+In this step, we will initialize or create the Working Directory defined in the step above. Please select the **`Initialize Directory`** button. During this step, the required resources to run the pipeline are copied into the working directory. After a few moments, you should receive a notification stating the directory was successfully initialized:
+
+<img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/select_init.png" width="50%" height="50%"/>
 
 **Step 5. Select the Pipeline**  
 
-You are now ready to select the Quantification and Quality-control Pipeline. In the options section, please select `Quality Control Analysis` from the `Pipeline` field.
+You are now ready to select the Quantification and Quality-control Pipeline. In the options section, please select **`Quality Control Analysis`** from the `Pipeline` field.
 
 **Step 6. Load Group Information**  
-In the options, you will need to provide group information for each sample in the form of a `groups.tab` file.  
-
-**Step 7. Dry-run the pipeline**  
-
-**Step 8. Run the pipeline**  
+In the options, you will need to provide group information for each sample. Select **`Set Groups`** from the `Sample Information` section. Paste the group information below into the pop-up box and click **`save`**.  
 
 Example `groups.tab` file
 ```
@@ -268,3 +257,16 @@ TreatmentB_S71	TgB	TgB_2
 TreatmentB_S72	TgB	TgB_3
 TreatmentB_S73	TgB	TgB_4
 ```
+
+**Step 7. Dry-run the pipeline**  
+Please select the **`Dry-run`** button. This will generate the pipeline's *Snakefile*, *run.json*, and it will dry run the pipeline.
+
+<p float="left" align="center">
+  <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/ready2dryrun.png" align="top" width="30%" height="30%"/>
+  <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/dryrun.png" width="30%" height="30%"/>
+</p>
+
+**Step 8. Run the pipeline**   
+You are now ready to run the Quantification and Quality-control pipeline! Please select the **`Run`** button. In a few moments, a pop-up box will appear stating that the job is starting. Please select **`OK`**.
+
+That's it! Once the pipeline is finished running you will receive an automated email. It should be noted that this pipeline takes around 3-4 hours to run.
