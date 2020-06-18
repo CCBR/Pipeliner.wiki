@@ -21,17 +21,12 @@ In the second step, the count matrices from RSEM are filtered to remove low coun
 
 [[Images/RNA-Seq_Doc/RNA-seq_DE_Pipeline.png|alt= RNASeq DE Pipeline]] <sup>**Fig 2. An overview of the Differential Expression Pipeline.** Three different methods (Deseq2, limma, and edgeR) are employed to find differentially expressed genes for each user-defined contrast. EBSeq is used to find differentially expressed isoforms. A PCA report containing before and after normalization plots (using DESeq2, limma, and edgeR) is generated for each contrast.</sup>
 
-# Tutorial
+# Quick Start
+This section contains information for [launching]() Pipeline*r*, [setting up]() Pipeline*r*, and detailed steps for running the following pipelines: 
+ - [Quantification and Quality-control pipeline]()
+ - [Differential Expression Pipeline]()
 
-**Estimated completion time:** `15 mins`
-
-This section offers a tutorial that you can follow along on Biowulf. We have provided a test data set so you can learn how to setup and run this pipeline. 
-
-> _**Please note:**_ To follow along with this tutorial, you must have a [Biowulf account](https://hpc.nih.gov/docs/accounts.html).
-
-### Getting started
-
-#### Quick Start
+## Launch Pipeline*r* 
 To get started with the tutorial please, login into Biowulf with X11 forwarding enabled:  
 ```sh
 # Step 0. Login
@@ -63,7 +58,7 @@ Loading Pipeliner will add all of its dependencies and executables into your `$P
 
 You are now ready to start Pipeliner's graphical user interface. To start the GUI, please run the following command:
 ```sh
-# Step 2.) Start the gui
+# Step 2.) Launch Pipeliner
 ccbrpipe.sh
 ```
 After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
@@ -71,7 +66,51 @@ After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
 
 > _**Please note:**_ If you receive a message stating `**_tkinter.TclError: no display name and no $DISPLAY environment variable**`, this may be due to logging into Biowulf without a enabling X11 forwarding. Please see your [FAQ](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq) for more information. 
 
-### Running the Quantification and Quality-control pipeline
+## Setup Pipeline*r*
+
+**Step 0.) Fill out required fields**  
+To run the pipeline, please fill out the following required fields: `Project Id` and `Email Address`. From the `Pipeline Family` drop-down, please select **`rnaseq`**. From the `Genome` drop-down, please select a reference genome. You can find more information about each available reference genome on our [resources page](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#reference-genomes).
+
+**Step 1.) Provide PATHS**  
+_To run the pipeline, you will need to provide two PATHS:_
+ 1. `Data Directory`: an existing PATH on the filesystem to your raw data (i.e. FASTQ files)
+    - Files must adhere to our naming convention. Please see the rules below for naming your files.  
+ 2. `Working Directory`: PATH to the analysis output 
+    - If this is your first time running the pipeline for a given set of samples, this should be a new PATH on the filesystem (i.e. Pipeliner will create this folder when selecting `Initialize Directory` and copy over its required resources into this PATH)
+
+> _**Please note:**_ Pipeliner expects input files to follow a specific naming convention: **basename**.R1.fastq.gz, **basename**.R2.fastq.gz. FastQ files should end with the following extensions: `.R1.fastq.gz` and `.R2.fastq.gz`.
+
+Within **`basename`**, there are additional conventions you must follow. Please carefully read through all the rules for creating filenames. 
+
+#### Rules for naming raw data files
+  1. ❌ Filenames _should NOT_ contain spaces!  
+  2. ❌ Filenames _should NOT_ contain hyphens or minus signs (i.e. `-`)!  
+  3. ❌ Filenames _should NOT_ start with a number!  
+  4. ❌ Filenames _should NOT_ contain the strings `sample`, `R1` or `R2`!  
+  5. ✅ Filenames can contain underscores.
+
+
+### Run Quantification and Quality-control pipeline 
+To run this pipeline, select `Quality Control Analysis` from the `Pipeline` field in the Options section.
+
+> _**Please note:**_ If this the first time running the pipeline for a given set of samples, you will need to initialize your working directory. Please click the `Initialize Directory` button. This will create the directory you defined in the `Working Directory` field. You only need to do this one time for any user-defined `Working Directory`. Please do not click this button again after the directory has been initialized or when you run the second half of the pipeline. 
+
+Next, you will need to provide `groups.tab` file. Please select the `Set Groups` button. The `groups.tab` is a tab-delimited sample sheet file with required three columns. It contains metadata for each sample: 
+ - **`Required Column 1`**: Contains the set of base names for each sample where `basename` == **basename**.fastq.gz. Please note that if you have paired-end data, you should only have one line in the `groups.tab` file for each sample.
+ - **`Required Column 2`**: Contains group information for each sample. This sample metadata is used for coloring plots and for defining groups of samples in differential expression analysis 
+ - **`Required Column 3`**: Contains label information for each sample. This metadata is used for creating an alias for each sample. The information in this column is used to create abbreviated sample names (or labels) when figures are generated. 
+
+
+
+# Tutorial
+
+**Estimated completion time:** `15 mins`
+
+This section offers a tutorial that you can follow along on Biowulf. We have provided a test data set so you can learn how to setup and run this pipeline. 
+
+> _**Please note:**_ To follow along with this tutorial, you must have a [Biowulf account](https://hpc.nih.gov/docs/accounts.html).
+
+### Getting started with the Quantification and Quality-control pipeline
 
 This section provides step-by-step instructions for setting up the first pipeline (Quantification and Quality-control pipeline) and a brief description of the pipeline's output files and directories. We assume that you have already successfully launched the GUI. If not, please see the [quick start](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#quick-start) above. 
 
@@ -100,7 +139,7 @@ TreatmentB_S73.R1.fastq.gz	TreatmentB_S73.R2.fastq.gz
 
 > _**Please Note:**_ that "R1" and "R2" do not represent the replicate number. They denote forward and reverse reads, respectively. 
 
-Pipeliner expects input files to follow a specific naming convention: `<sampleName>.R1.fastq.gz`, `<sampleName>.R2.fastq.gz`. FastQ files should end with the following extensions: `.R1.fastq.gz` and `.R2.fastq.gz`. Within `<sampleName>`, there are additional conventions you must follow. Please carefully read through all the rules below.
+Pipeliner expects input files to follow a specific naming convention: `<sampleName>.R1.fastq.gz`, `<sampleName>.R2.fastq.gz`. FastQ files should end with the following extensions: `.R1.fastq.gz` and `.R2.fastq.gz`. Within `<sampleName>`, there are additional conventions you must follow. Please carefully read through all the rules for creating filenames.
 
 **Rules for naming your raw data files**
  1. Filenames _should NOT_ contain spaces!
