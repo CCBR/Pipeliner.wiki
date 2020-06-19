@@ -157,4 +157,4 @@ Before running the second pipeline, it is important to ensure the pipeline has r
    <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/Fig. SnakemakeLog.png" width="50%" height="50%"/>
 </p>
 
-If the pipeline reports that it's **`(100%) done`**, you are ready to run the second half of the pipeline: Differential Expression Pipeline.
+If the pipeline reports that it's **`(100%) done`**, you are ready to run the Differential Expression Pipeline.
