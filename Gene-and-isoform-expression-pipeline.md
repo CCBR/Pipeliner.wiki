@@ -23,7 +23,13 @@ This page is the main source of documentation for users that are getting started
 **If you are a new user**, we recommend following our [guided tutorial](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#tutorial) with the provided test data set on Biowulf. If you are a new user and you would like to skip our guided tutorial, please see our [quick start section](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#quick-start). 
 
 # 2. Overview
-The RNA-seq expression workflow is composed of two steps (or pipelines). In the first pipeline, gene and isoform expression are quantified and pre- and post- alignment QC is performed. In the second pipeline, differential expression analysis is performed. In both pipelines, a series of interactive reports are generated to allow a user to explore their results.
+The RNA-seq expression workflow is composed of two steps (or pipelines). In the first pipeline, gene and isoform expression are quantified and pre- and post- alignment QC is performed. In the second pipeline, differential expression analysis is performed. In both pipelines, a series of interactive reports are generated to allow a user to explore their results. Both pipelines support the following reference genomes:  
+
+*Human* `hg19` `hg38` `hg38_30` `hs37d5` `hs38d1` `hg38_30`  
+*Human + _Integrated Virus_* `hg38_30_KSHV` `hg38_HPV16`  
+*Mouse* `mm10` `mm9` `mm10_M21`  
+*Canine* `canFam3`  
+*Rhesus macaque* `Mmul_8.0.1`
 
 ### 2.1 Quantification and Quality-control pipeline 
 
