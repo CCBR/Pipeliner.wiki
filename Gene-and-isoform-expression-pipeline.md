@@ -25,11 +25,11 @@ This page is the main source of documentation for users that are getting started
 # 2. Overview
 The RNA-seq expression workflow is composed of two steps (or pipelines). In the first pipeline, gene and isoform expression are quantified and pre- and post- alignment QC is performed. In the second pipeline, differential expression analysis is performed. In both pipelines, a series of interactive reports are generated to allow a user to explore their results. Both pipelines support the following reference genomes:  
 
-*Human* `hg19` `hg38` `hg38_30` `hs37d5` `hs38d1` `hg38_30`  
-*Human + _Integrated Virus_* `hg38_30_KSHV` `hg38_HPV16`  
-*Mouse* `mm10` `mm9` `mm10_M21`  
-*Canine* `canFam3`  
-*Rhesus macaque* `Mmul_8.0.1`
+**Human** `hg19` `hg38` `hg38_30` `hs37d5` `hs38d1` `hg38_30`  
+**Human + _Integrated Virus_** `hg38_30_KSHV` `hg38_HPV16`  
+**Mouse** `mm10` `mm9` `mm10_M21`  
+**Canine** `canFam3`  
+**Rhesus macaque** `Mmul_8.0.1`
 
 ### 2.1 Quantification and Quality-control pipeline 
 
