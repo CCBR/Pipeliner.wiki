@@ -7,7 +7,7 @@
     &emsp;1.3.2 [Differential Expression pipeline]()   
 2. [Overview]()  
     2.1 [Understanding the Quantification and QC pipeline]()  
-    3.2 [Understanding the Differential Expression pipeline]()  
+    2.2 [Understanding the Differential Expression pipeline]()  
 3. [Tutorial]()   
     3.1 [User-tutorial for the Quantification and QC pipeline]()  
     3.2 [User-tutorial for the Differential Expression pipeline]()  
