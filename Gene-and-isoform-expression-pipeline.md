@@ -1,8 +1,8 @@
 # Table of contents
-1. [Introduction](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#1-introduction)  
+1. [Introduction](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#1-introduction)    
     1.1 [Theory and practical guide to RNA-seq](https://github.com/CCBR/Pipeliner/wiki/Theory-and-practical-guide-for-RNA-seq)    
     1.2 [Supported Reference Genomes](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#reference-genomes)  
-    1.3 [Tools and Verions](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#tools-and-versions)  
+    1.3 [Tools and Versions](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#tools-and-versions)  
     &emsp;1.3.1 [Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#quality-control-pipeline)  
     &emsp;1.3.2 [Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#differential-expression-pipeline)   
 2. [Overview](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#2-overview)  
