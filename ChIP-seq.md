@@ -1,7 +1,3 @@
----
-typora-copy-images-to: ./Images/ChIP-seq_doc
----
-
 This page is the main source of documentation for users that are getting started with the ChIP-seq pipeline. Please check out our [expression pipeline resources](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq-pipeline-tools-and-versions) page for a comprehensive listing of supported reference genomes and different tools the (with version information) pipeline employs.
 
 **If you are a new user**, we recommend following our [guideutorial](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#tutorial) with the provided test data set on Biowulf. If you are a new user and you would like to skip our guided tutorial, please see our [quick start section](https://github.com/CCBR/Pipeliner/wiki/TLDR-ChIP-seq#quick-start). 
