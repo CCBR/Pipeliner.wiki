@@ -12,7 +12,7 @@ This page is the main source of documentation for users that are getting started
 
 This section provides step-by-step instructions for setting up the first pipeline (Quality-control pipeline) and a brief description of the pipeline's output files and directories. We assume that you have already successfully launched the GUI. If not, please see [Launch Pipeliner](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#quick-start). Also, in order to use CCBR_Pipeliner on [biowulf](https://hpc.nih.gov), you will need an active biowulf account which can be requested [here](https://hpc.nih.gov/docs/accounts.html).
 
-#### **About the Demo Dataset** 
+### **About the Demo Dataset** 
 
 For the purposes of this demo we have chosen a subset of a publicly available dataset from GEO([GSE76478](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE76478)). The origin datasets contains CTCF and H3K27ac ChIP-seq experimental data at early and late stages in iPS cells. Here we will focus on the following samples:
 
@@ -63,21 +63,21 @@ SRR3081772_1.fastq.gz	WCE_p3_input.R1.fastq.gz
 SRR3081773_1.fastq.gz	WCE_p20_input.R1.fastq.gz
 ```
 
-#### **Phase 1: Initial QC**
+### **Phase 1: Initial QC**
 
 Before you can run the QC portion of the ChIP-seq pipeline, there are a few key pieces of information that must be provided.
 
-##### **Step 0. Fill out the `Project Information` section**  
+#### **Step 0. Fill out the `Project Information` section**  
 
 This section contains three fields: `Project Id`, `Email address`, `Flow Cell ID`. For this demo, you can set _Project Id_ to `project`. This will be the name of the pipeline's master job. Please enter your email address in the `Email address` field. You may leave `Flow cel ID` blank for now.
 
-##### **Step 1. Setting `Pipeline`**
+#### **Step 1. Setting `Pipeline`**
 
 Under the `Pipeline Family` select `ChIPSeq`. Once `ChIPSeq` pipeline is selected a new tab should appear next to `Project Description`.
 
 ![Select Pipeline](Images/ChIP-seq_doc/pfamily.png)
 
-##### **Step 2. Select `Genome`**
+#### **Step 2. Select `Genome`**
 
 Next select the genome to choose `mm10` as this is *Mus musculus* data. Although many genome options show up in the `Genome` drop down only the following four are supported by the ChIP-seq pipeline.
 
@@ -96,7 +96,7 @@ If any other genome is selected from the drop-down, then a pop-up will give a wa
 
 > _**Please Note:**_ If you select a reference genome that is not supported by the pipeline, a pop-up box will notify you.
 
-##### **Step 3. Select your Data Directory**  
+#### **Step 3. Select your Data Directory**  
 
 If you are following along with this tutorial, you can use the included demo dataset. Please select the **`Open Directory`** button and navigate to the following path on biowulf's filesystem in the pop-up box:  
 
@@ -116,7 +116,7 @@ Once you have pointed-to or navigated to the directory above, select **`OK`**. Y
 
 Click OK.
 
-##### **Step 4. Select your Working Directory**  
+#### **Step 4. Select your Working Directory**  
 
 You are now ready to select your working directory on biowulf's filesystem. This is where all of the pipeline's output files will be created. In this tutorial, I set the working directory to `/scratch/demo/chipseq`, but you could set it to another location like `/scratch/<yourUserName>/chipseq_demo`. The only pre-requisite is that this directory should not exist. The process very similar to the previous step except, you will point to a directory that does not exist on the biowulf filesystem, as it will be created in the next step.
 
@@ -128,7 +128,7 @@ You are now ready to select your working directory on biowulf's filesystem. This
 
 
 
-##### **Step 5. Initialize your Working Directory**   
+#### **Step 5. Initialize your Working Directory**   
 
 In this step, we will initialize or create the Working Directory defined in the step above. Please select the **`Initialize Directory`** button. During this step, the required resources to run the pipeline are copied into the working directory. After a few moments, you should receive a notification stating the directory was successfully initialized:
 
@@ -140,7 +140,7 @@ If the directory already exists or you do not have write permissions, then you w
 
 ![Warning](Images/ChIP-seq_doc/workdir_not_initialized.png)
 
-##### **Step 6. Set Peak information**
+#### **Step 6. Set Peak information**
 
 Under `Options`, `InitialChIPseqQC`is selected by default. Click the `Set Peak Information` button, to pop-up another window, where you can specify which samples are *ChIP* samples and which samples should be used as their corresponding *Input* samples:
 
@@ -152,7 +152,7 @@ Under `Options`, `InitialChIPseqQC`is selected by default. Click the `Set Peak I
 * Click `Save` button once done and close the popup. This will save this information as *peakcall.tab* file in the *work directory*. Here we created three groups, namely **mac_p20**, **map_p3** and **mef_p20**. Each of these groups have 2 replicates each denoted by the `_1` and `_2` in the file basenames.
 * You can also save the three columns, ie, **ChIP Names**, **Input Names** and **Group Names** as a tab-delimited file in the *work directory*, name it *peakcall.tab* and load the predfined file using the `Load` button.
 
-##### **Step 7. Perform Dry Run**
+#### **Step 7. Perform Dry Run**
 
 Click on the `Dry Run` button to check if the initial QC phase tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup.  This step take about 10-20 seconds to run, so please be patient until under window pops up with DAG information:
 
@@ -160,7 +160,7 @@ Click on the `Dry Run` button to check if the initial QC phase tasks and the pip
 
 If there is no error in the `Dry Run`, then you are ready to proceed
 
-##### **Step 8. Run**
+#### **Step 8. Run**
 
 Close the `Dry Run` popup and click the `Run` button. In a few seconds, you will see another popup:
 
