@@ -1,7 +1,5 @@
 ---
 
----
-
 [TOC]
 
 This page is the main source of documentation for users that are getting started with the ChIP-seq pipeline. Please check out our [expression pipeline resources](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq-pipeline-tools-and-versions) page for a comprehensive listing of supported reference genomes and different tools the (with version information) pipeline employs.
