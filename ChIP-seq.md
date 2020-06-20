@@ -158,7 +158,7 @@ Click on the `Dry Run` button to check if the initial QC phase tasks and the pip
 
 ![Dry run](Images/ChIP-seq_doc/dag.png)
 
-If there is no error in the `Dry Run`, then you are ready to proceed
+If there is no error in the `Dry Run`, then you are ready to proceed.
 
 #### **Step 8. Run**
 
@@ -168,5 +168,67 @@ Close the `Dry Run` popup and click the `Run` button. In a few seconds, you will
 
 Once you click `OK`button on the popup, the job is submitted to the [slurm queue](https://hpc.nih.gov/docs/userguide.html) on biowulf.
 
-You can check status of the jobs submitted using the HPC [dashboard](https://hpc.nih.gov/dashboard/).
+### Check progress
 
+You can check status of the jobs submitted using the HPC [dashboard](https://hpc.nih.gov/dashboard/). If you are comfortable using the command line, you can use `squeue` or `sjobs` command to monitor jobs submitted to *slurm*. Please refer *slurm* [documentation](https://hpc.nih.gov/docs/userguide.html) for details.
+
+### Confirm successful completion of Phase 1.
+
+In the *work directory*, look for a file name *HPC_usage_table.txt*, which lists details about all submitted jobs. Here are columns in this tab-delimited file:
+
+```bash
+1 JobName
+2 Jobid
+3 Partition
+4 State
+5 Nodes
+6 CPUs
+7 Walltime
+8 Runtime
+9 MemReq
+10 MemUsed
+11 Nodelist
+12 MaxCPUUsed
+13 Queuetime
+14 CPUHours
+15 Account
+16 Username
+```
+
+This file can be open in Microsoft Excel for easy viewing. Examine the values under the column **Status** . The values can be **COMPLETED**. or **FAILED**. If no **FAILED** values are found and all values are **COMPLETED**, then Phase 1 has finished running successfully and you are ready to move to phase 2.
+
+### **Phase 2: Peak calling, differential peak calling, annotations, and motif searches**  
+
+Phase 1 will take a few hours to run. It is important to know that the second phase of the ChIPseq Pipeliner can only be run after successful completion of initialQC phase. This workflow is to be executed in the same working directory (e.g.`/scratch/<yourUserName>/chipseq_demo`) as that specified in the InitialQC phase, so that the pipeline can identify the output files from the InitialQC run, that are being used as input files to the differential expression workflow.   
+
+#### Step 1. Initial Setup
+
+Repeat steps 0 through 3 from Phase 1. Also enter the *work directory* to the same folder selected in Step 4 of Phase 1, the only difference is that the *work directory* should already exist with Phase 1 results in it.
+
+#### Step 2. Select Pipeline Options
+
+From `Options` select `ChIPseq` `Pipeline` from the dropdown.
+
+![Select ChIPseq](Images/ChIP-seq_doc/chipseq_phase2.png)
+
+#### Step 3. Set contrasts
+
+If you want to do differential peak calling, use commandline to create contrast.tab within the working directory. This should be a two-column tab-delimited file listing the Groups from peakcall.tab that should be compared.  
+
+#### **Step 4. Perform Dry Run**
+
+Click on the `Dry Run` button to check if the phase2 tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup. This step take about 10-20 seconds to run, so please be patient until under window pops up with DAG information:
+
+
+
+If there is no error in the `Dry Run`, then you are ready to proceed.
+
+#### **Step 5. Run**
+
+Close the `Dry Run` popup and click the `Run` button. In a few seconds, you will see another popup:
+
+![Submit to Slurm](https://github.com/CCBR/Pipeliner/wiki/Images/ChIP-seq_doc/slurm.png)
+
+Once you click `OK`button on the popup, the job is submitted to the [slurm queue](https://hpc.nih.gov/docs/userguide.html) on biowulf.
+
+You can check status of the jobs submitted using the HPC [dashboard](https://hpc.nih.gov/dashboard/).
