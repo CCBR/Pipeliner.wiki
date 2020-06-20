@@ -209,7 +209,7 @@ Repeat steps 0 through 3 from Phase 1. Also enter the *work directory* to the sa
 
 From `Options` select `ChIPseq` `Pipeline` from the dropdown.
 
-![Select ChIPseq](Images/ChIP-seq_doc/chipseq_phase2.png)
+![Select ChIPseq](Images/ChIP-seq_doc/chipseq.png)
 
 #### Step 3. Set contrasts
 
