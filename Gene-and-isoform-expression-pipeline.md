@@ -139,7 +139,7 @@ You are now ready to run the Quantification and Quality-control pipeline! Please
 </p>
 
 That's it! You will receive an automated email when the pipeline starts and ends.
- 
+
 <p align="center">
    <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/Fig. InitialQC_Started_SlurmEmail.png" width="50%" height="50%"/>
 </p>
