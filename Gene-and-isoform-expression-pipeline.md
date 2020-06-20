@@ -1,17 +1,43 @@
-This page is the main source of documentation for users that are getting started with the RNA-seq expression pipeline. If you have not read through our [theory and guide to RNA-seq](https://github.com/CCBR/Pipeliner/wiki/Theory-and-practical-guide-for-RNA-seq) page, please check it out! That section provides a conceptual overview to RNA-seq analysis and as well as a set of generalized guidelines for different quality-control metrics. Also, please check out our [expression pipeline resources](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions) page for a comprehensive listing of supported reference genomes and different tools the (with version information) pipeline employs.
+# Table of contents
+1. [Introduction](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#1-introduction)    
+    1.1 [Theory and practical guide to RNA-seq](https://github.com/CCBR/Pipeliner/wiki/Theory-and-practical-guide-for-RNA-seq)    
+    1.2 [Supported Reference Genomes](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#reference-genomes)  
+    1.3 [Tools and Versions](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#tools-and-versions)  
+    &emsp;1.3.1 [Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#quality-control-pipeline)  
+    &emsp;1.3.2 [Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#differential-expression-pipeline)   
+2. [Overview](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#2-overview)  
+    2.1 [Understanding the Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#21-quantification-and-quality-control-pipeline)  
+    2.2 [Understanding the Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#22-differential-expression-pipeline)  
+3. [Tutorial](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#3-tutorial)   
+    3.1 [User-tutorial for the Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#31-getting-started-with-the-quantification-and-quality-control-pipeline)  
+    3.2 [User-tutorial for the Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#31-getting-started-with-the-differential-expression-pipeline)  
+4. [TLDR](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq)  
+    4.1 [Launch Pipeliner](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#launch-pipeliner)  
+    4.1 [Run the Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#run-quantification-and-quality-control-pipeline)  
+    4.2 [Run the Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#run-differential-expression-pipeline)  
+5. [References](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#references) 
+
+# 1. Introduction
+This page is the main source of documentation for users that are getting started with the RNA-seq expression pipeline. If you have not read through our [theory and guide to RNA-seq](https://github.com/CCBR/Pipeliner/wiki/Theory-and-practical-guide-for-RNA-seq) page, please check it out. That page provides a conceptual overview to RNA-seq analysis and as well as a set of generalized guidelines for different quality-control metrics. Please check out the expression pipeline's [resources page](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions) for a list of supported reference genomes. The resource page also contains documentation for every tool the pipeline employs along with its version and reference.
 
 **If you are a new user**, we recommend following our [guided tutorial](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#tutorial) with the provided test data set on Biowulf. If you are a new user and you would like to skip our guided tutorial, please see our [quick start section](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#quick-start). 
 
-# Overview
-The RNA-seq expression workflow is composed of two steps (or pipelines). In the first pipeline, gene and isoform expression are quantified and pre- and post- alignment QC is performed. In the second pipeline, differential expression analysis is performed. In both pipelines, a series of interactive reports are generated to allow a user to explore their results.
+# 2. Overview
+The RNA-seq expression workflow is composed of two steps (or pipelines). In the first pipeline, gene and isoform expression are quantified and pre- and post- alignment QC is performed. In the second pipeline, differential expression analysis is performed. In both pipelines, a series of interactive reports are generated to allow a user to explore their results. Both pipelines support the following reference genomes:  
 
-### Quantification and Quality-control pipeline 
+**Human** `hg19` `hg38` `hg38_30` `hs37d5` `hs38d1` `hg38_30`  
+**Human + _Integrated Virus_** `hg38_30_KSHV` `hg38_HPV16`  
+**Mouse** `mm10` `mm9` `mm10_M21`  
+**Canine** `canFam3`  
+**Rhesus macaque** `Mmul_8.0.1`
+
+### 2.1 Quantification and Quality-control pipeline 
 
 In the first pipeline, the sequencing quality of each sample is independently assessed using FastQC, Preseq, Picard tools, RSeQC, SAMtools, and QualiMap. FastQ Screen and Kraken + Krona are used to screen for various sources of contamination. Adapter sequences are removed using Cutadapt prior to mapping to the user-selected reference genome. STAR is run in a two-pass mode where splice-junctions are collected and aggregated across all samples and provided to the second-pass of STAR. Gene and isoform expression levels are quantified using RSEM and subread. The expected counts from RSEM are merged across samples to create a two counts matrices for genes and isoforms.
 
 [[Images/RNA-Seq_Doc/RNA-seq_QC_Expression_Pipeline_v2.png|alt= RNASeq Quantification Pipeline]] <sup>**Fig 1. An Overview of the Quantification and Quality-control Pipeline.** Gene and isoform counts are quantified and a series of QC-checks are performed to assess the quality of the data. This pipeline stops at the generation of a raw counts matrix, which is input to the next sub-workflow. To run the pipeline, a user must select their raw data directory (i.e. the location to their FastQ files), a reference genome, and output directory (i.e. the location where the pipeline performs the analysis). Quality-control information is summarized across all samples in the MultiQC report.</sup>
 
-### Differential Expression pipeline
+### 2.2 Differential Expression pipeline
 
 In the second step, the count matrices from RSEM are filtered to remove low count genes (i.e. `[CPM < 0.5] >=  X samples`) prior to differential expression analysis. The filtered raw gene count matrix is normalized, and differential expression analysis is performed between user-defined groups of samples (i.e. contrasts) using three different methods: DESeq2, limma, and edgeR. Enriched pathways are identified via `l2p` over-representation test using gene sets from the Molecular Signatures Database. 
 
@@ -19,7 +45,7 @@ In the second step, the count matrices from RSEM are filtered to remove low coun
 
 [[Images/RNA-Seq_Doc/RNA-seq_DE_Pipeline.png|alt= RNASeq DE Pipeline]] <sup>**Fig 2. An overview of the Differential Expression Pipeline.** Three different methods (Deseq2, limma, and edgeR) are employed to find differentially expressed genes for each user-defined contrast. EBSeq is used to find differentially expressed isoforms. A PCA report containing before and after normalization plots (using DESeq2, limma, and edgeR) is generated for each contrast.</sup>
 
-# Tutorial
+# 3. Tutorial
 
 **Estimated completion time:** `15 mins`
 
@@ -27,7 +53,7 @@ This section offers a tutorial that you can follow along on Biowulf. We have pro
 
 > _**Please note:**_ To follow along with this tutorial, you must have a [Biowulf account](https://hpc.nih.gov/docs/accounts.html).
 
-### Getting started with the Quantification and Quality-control pipeline
+### 3.1 Getting started with the Quantification and Quality-control pipeline
 
 This section provides step-by-step instructions for setting up the first pipeline (Quantification and Quality-control pipeline) and a brief description of the pipeline's output files and directories. We assume that you have already successfully launched the GUI. If not, please see [Launch Pipeliner](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#quick-start). 
 
@@ -157,4 +183,4 @@ Before running the second pipeline, it is important to ensure the pipeline has r
    <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/Fig. SnakemakeLog.png" width="50%" height="50%"/>
 </p>
 
-If the pipeline reports that it's **`(100%) done`**, you are ready to run the second half of the pipeline: Differential Expression Pipeline.
+If the pipeline reports that it's **`(100%) done`**, you are ready to run the Differential Expression Pipeline.
