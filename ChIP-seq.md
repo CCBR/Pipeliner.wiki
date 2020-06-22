@@ -154,7 +154,7 @@ Under `Options`, `InitialChIPseqQC`is selected by default. Click the `Set Peak I
 
 #### **Step 7. Perform Dry Run**
 
-Click on the `Dry Run` button to check if the initial QC phase tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup.  This step take about 10-20 seconds to run, so please be patient until under window pops up with DAG information:
+Click on the `Dry Run` button to check if the initial QC phase tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup.  This step take about 10-20 seconds to run, so please be patient until anotheer window pops up with DAG information:
 
 ![Dry run](Images/ChIP-seq_doc/dag.png)
 
@@ -209,26 +209,45 @@ Repeat steps 0 through 3 from Phase 1. Also enter the *work directory* to the sa
 
 From `Options` select `ChIPseq` `Pipeline` from the dropdown.
 
-![Select ChIPseq](Images/ChIP-seq_doc/chipseq.png)
+![Select Pipeline](Images/ChIP-seq_doc/chipseq.png)
 
 #### Step 3. Set contrasts
 
-If you want to do differential peak calling, use commandline to create contrast.tab within the working directory. This should be a two-column tab-delimited file listing the Groups from peakcall.tab that should be compared.  
+You can now set contrasts by clicking `Set Groups to compare peaks`
 
-#### **Step 4. Perform Dry Run**
+![Set groups to compare peaks](Images/ChIP-seq_doc/setgroups.png)
 
-Click on the `Dry Run` button to check if the phase2 tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup. This step take about 10-20 seconds to run, so please be patient until under window pops up with DAG information:
+This will popup another window where you can select the groups to compare. Here, each row denoted a different comparison, ie, an independent instance of differential peak analysis using *DiffBind*.
 
+![Set contrasts](Images/ChIP-seq_doc/setcontrasts.png)
 
+Clicking `Save` button creates a *contrast.tab* file in the *work directory*. If you are familiar with creating and editing file at the command line, then you can also create a tab-delimited file with the name *contrast.tab* in the *work directory* in order to set the contrasts without using the GUI interface. The *contrast.tab* looks like this:
 
-If there is no error in the `Dry Run`, then you are ready to proceed.
+```bash
+Macrophage_p3	Macrophage_p20
+MEF_p20	Macrophage_p20
+```
+
+Here, we have specified two contrasts trying to compare the peaks in the groups *Macrophage_p3* and *MEF_p20* with respect to the peaks in group *Macrophage_p20*.
+
+#### Step 4. Perform Dry Run*
+
+Close the previous popup and then, click on the `Dry Run` button to check if the phase2 tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup. This step take about 10-20 seconds to run, so please be patient until anotherde window pops up with DAG information:
+
+![Dry Run](Images/ChIP-seq_doc/d)
+
+If there is no error in the `Dry Run` , as seen the truncated snap, then you are ready to proceed.
 
 #### **Step 5. Run**
 
-Close the `Dry Run` popup and click the `Run` button. In a few seconds, you will see another popup:
+Close the `Dry Run` popup and click the `Run` button . In a few seconds, you will see another popup:
 
-![Submit to Slurm](https://github.com/CCBR/Pipeliner/wiki/Images/ChIP-seq_doc/slurm.png)
+![Submit to Slurm](https://github.com/CCBR/Pipeliner/wiki/Images/ChIP-seq_doc/slurm2.png)
 
 Once you click `OK`button on the popup, the job is submitted to the [slurm queue](https://hpc.nih.gov/docs/userguide.html) on biowulf.
 
 You can check status of the jobs submitted using the HPC [dashboard](https://hpc.nih.gov/dashboard/).
+
+### Check progress
+
+You can check status of the jobs submitted using the HPC [dashboard](https://hpc.nih.gov/dashboard/). If you are comfortable using the command line, you can use `squeue` or `sjobs` command to monitor jobs submitted to *slurm*. Please refer *slurm* [documentation](https://hpc.nih.gov/docs/userguide.html) for details. You can also use the *HPC_usage_table.txt* as we did in Phase 1.
