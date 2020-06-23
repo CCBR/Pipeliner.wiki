@@ -124,7 +124,7 @@ You are now ready to select your working directory on biowulf's filesystem. This
 
 
 
-> _**Please Note:**_ Input files will be read from and output files will be written to the biowulf filesystem. If you rawdata does not exist on biowulf, then you may need to upload it there first. Output files can also be downloaded from biowulf to your local computer for downstream analysis.
+> _**Please Note:**_ Input files will be read from and output files will be written to the biowulf filesystem. If you rawdata does not exist on biowulf, then you may need to upload it there first. Output files can be downloaded from biowulf to your local computer for downstream analysis.
 
 
 
@@ -154,7 +154,7 @@ Under `Options`, `InitialChIPseqQC`is selected by default. Click the `Set Peak I
 
 #### **Step 7. Perform Dry Run**
 
-Click on the `Dry Run` button to check if the initial QC phase tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup.  This step take about 10-20 seconds to run, so please be patient until anotheer window pops up with DAG information:
+Click on the `Dry Run` button to check if the initial QC phase tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup.  This step take about 10-20 seconds to run, so please be patient until another window pops up with DAG information:
 
 ![Dry run](Images/ChIP-seq_doc/dag.png)
 
@@ -199,7 +199,7 @@ This file can be open in Microsoft Excel for easy viewing. Examine the values un
 
 ### **Phase 2: Peak calling, differential peak calling, annotations, and motif searches**  
 
-Phase 1 will take a few hours to run. It is important to know that the second phase of the ChIPseq Pipeliner can only be run after successful completion of initialQC phase. This workflow is to be executed in the same working directory (e.g.`/scratch/<yourUserName>/chipseq_demo`) as that specified in the InitialQC phase, so that the pipeline can identify the output files from the InitialQC run, that are being used as input files to the differential expression workflow.   
+Phase 1 will take a few hours to run. It is important to know that the second phase of the ChIP-seq Pipeliner can only be run after successful completion of initialQC phase. This workflow is to be executed in the same working directory (e.g.`/scratch/<yourUserName>/chipseq_demo`) as that specified in the InitialQC phase, so that the pipeline can identify the output files from the InitialQC run, that are being used as input files to the differential expression workflow.   
 
 #### Step 1. Initial Setup
 
@@ -232,7 +232,7 @@ Here, we have specified two contrasts trying to compare the peaks in the groups 
 
 #### Step 4. Perform Dry Run*
 
-Close the previous popup and then, click on the `Dry Run` button to check if the phase2 tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup. This step take about 10-20 seconds to run, so please be patient until anotherde window pops up with DAG information:
+Close the previous popup and then, click on the `Dry Run` button to check if the phase2 tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup. This step take about 10-20 seconds to run, so please be patient until another window pops up with DAG information:
 
 ![Dry Run](Images/ChIP-seq_doc/d)
 
