@@ -1,5 +1,5 @@
 ## Reference genomes
-> _**Warning:**_ This section contains FTP links. Clicking on a link will initiate the download of a reference file.  
+> _**Warning:**_ This section contains FTP links for downloading each reference file.  
 
 The quality-control and differential expression pipeline support the following genomes:    
 <!---
