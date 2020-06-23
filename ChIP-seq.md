@@ -150,7 +150,7 @@ Under `Options`, `InitialChIPseqQC`is selected by default. Click the `Set Peak I
 * For each ChIP sample, select the matching control sample (Input, IgG control, mock, no tag control, or WCE) in the *Input Names* column. Inputs can be paired to more than one ChIP sample. Leave as N/A if there is no control match for a ChIP sample. 
 * Type a *Group Name* for each ChIP sample or select from the pull-down list in the rightmost column. Each ChIP sample must have a Group Name. Replicates should be given the same Group Name. Group names should only contain alphanumeric characters. (No spaces, hyphens, dashes, etc.)
 * Click `Save` button once done and close the popup. This will save this information as *peakcall.tab* file in the *work directory*. Here we created three groups, namely **mac_p20**, **map_p3** and **mef_p20**. Each of these groups have 2 replicates each denoted by the `_1` and `_2` in the file basenames.
-* You can also save the three columns, ie, **ChIP Names**, **Input Names** and **Group Names** as a tab-delimited file in the *work directory*, name it *peakcall.tab* and load the predfined file using the `Load` button.
+* You can also save the three columns, ie, **ChIP Names**, **Input Names** and **Group Names** as a tab-delimited file in the *work directory*, name it *peakcall.tab* and load the predefined file using the `Load` button.
 
 #### **Step 7. Perform Dry Run**
 
