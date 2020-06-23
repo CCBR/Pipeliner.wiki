@@ -118,7 +118,12 @@ Click OK.
 
 #### **Step 4. Select your Working Directory**  
 
-You are now ready to select your working directory on biowulf's filesystem. This is where all of the pipeline's output files will be created. In this tutorial, I set the working directory to `/scratch/demo/chipseq`, but you could set it to another location like `/scratch/<yourUserName>/chipseq_demo`. The only pre-requisite is that this directory should not exist. The process very similar to the previous step except, you will point to a directory that does not exist on the biowulf filesystem, as it will be created in the next step.
+You are now ready to select your working directory on biowulf's filesystem. This is where all of the pipeline's output files will be created. In this tutorial, I set the working directory to `/scratch/demo/chipseq` by clicking the `Open Directory` button in front of `Working Directory` and then navigating the my directory of choice. But, you could set it to another location like `/scratch/<yourUserName>/chipseq_demo`. The only pre-requisites are that
+
+* this directory should **not** exist.
+* this directory should **not** be a sub-directory of CCBR pipeliner *working dir* from a previous run.
+
+The process very similar to the previous step except, you will point to a directory that does not exist on the biowulf filesystem by typing in the directory name, as it will be created in the next step. 
 
 ![Select Pipeline](Images/ChIP-seq_doc/workdir.png)
 
@@ -148,13 +153,13 @@ Under `Options`, `InitialChIPseqQC`is selected by default. Click the `Set Peak I
 
 * Select all the ChIP samples in the *ChIP Names* column. 
 * For each ChIP sample, select the matching control sample (Input, IgG control, mock, no tag control, or WCE) in the *Input Names* column. Inputs can be paired to more than one ChIP sample. Leave as N/A if there is no control match for a ChIP sample. 
-* Type a *Group Name* for each ChIP sample or select from the pull-down list in the rightmost column. Each ChIP sample must have a Group Name. Replicates should be given the same Group Name. Group names should only contain alphanumeric characters. (No spaces, hyphens, dashes, etc.)
+* Type a *Group Name* for each ChIP sample or select from the pull-down list in the rightmost column. Each ChIP sample must have a Group Name. Replicates should be given the same Group Name. Group names should only contain alphanumeric characters (No spaces, hyphens, dashes, etc.), but underscores are okay. 
 * Click `Save` button once done and close the popup. This will save this information as *peakcall.tab* file in the *work directory*. Here we created three groups, namely **mac_p20**, **map_p3** and **mef_p20**. Each of these groups have 2 replicates each denoted by the `_1` and `_2` in the file basenames.
 * You can also save the three columns, ie, **ChIP Names**, **Input Names** and **Group Names** as a tab-delimited file in the *work directory*, name it *peakcall.tab* and load the predfined file using the `Load` button.
 
 #### **Step 7. Perform Dry Run**
 
-Click on the `Dry Run` button to check if the initial QC phase tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup.  This step take about 10-20 seconds to run, so please be patient until anotheer window pops up with DAG information:
+Click on the `Dry Run` button to check if the initial QC phase tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup.  This step take about 10-20 seconds to run, so please be patient until another window pops up with DAG information:
 
 ![Dry run](Images/ChIP-seq_doc/dag.png)
 
@@ -174,7 +179,7 @@ You can check status of the jobs submitted using the HPC [dashboard](https://hpc
 
 ### Confirm successful completion of Phase 1.
 
-In the *work directory*, look for a file name *HPC_usage_table.txt*, which lists details about all submitted jobs. Here are columns in this tab-delimited file:
+In the *work directory*, look for a file name *HPC_usage_table.txt*, which lists details about all submitted jobs. This file doesn't appear until the job is finished. Here are columns in this tab-delimited file:
 
 ```bash
 1 JobName
@@ -209,11 +214,11 @@ Repeat steps 0 through 3 from Phase 1. Also enter the *work directory* to the sa
 
 From `Options` select `ChIPseq` `Pipeline` from the dropdown.
 
-![Select Pipeline](Images/ChIP-seq_doc/chipseq.png)
+![Select Pipeline](Images/ChIP-seq_doc/phase2.png)
 
-#### Step 3. Set contrasts
+#### Step 3. Set contrasts (Optional)
 
-You can now set contrasts by clicking `Set Groups to compare peaks`
+If you wish to compare peaks between groups after peakcalling, then you can specify the contrasts that need to be performed here. Click `Set Groups to compare peaks`
 
 ![Set groups to compare peaks](Images/ChIP-seq_doc/setgroups.png)
 
@@ -230,23 +235,21 @@ MEF_p20	Macrophage_p20
 
 Here, we have specified two contrasts trying to compare the peaks in the groups *Macrophage_p3* and *MEF_p20* with respect to the peaks in group *Macrophage_p20*.
 
-#### Step 4. Perform Dry Run*
+#### Step 4. Perform Dry Run
 
-Close the previous popup and then, click on the `Dry Run` button to check if the phase2 tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup. This step take about 10-20 seconds to run, so please be patient until anotherde window pops up with DAG information:
+Close the previous popup and then, click on the `Dry Run` button to check if the phase2 tasks and the pipeline is configured properly. A successful dry run will display all tasks to be run and will have a job counts table at the top and bottom of the popup. This step take about 10-20 seconds to run, so please be patient until another window pops up with DAG information:
 
-![Dry Run](Images/ChIP-seq_doc/d)
+![Dry Run](Images/ChIP-seq_doc/dryrun.png)
 
-If there is no error in the `Dry Run` , as seen the truncated snap, then you are ready to proceed.
+If there is no error in the `Dry Run` , as seen in the truncated snapshot above, then you are ready to proceed.
 
 #### **Step 5. Run**
 
-Close the `Dry Run` popup and click the `Run` button . In a few seconds, you will see another popup:
+Close the `Dry Run` popup and click the `Run` button on the main GUI. In a few seconds, you will see another popup:
 
-![Submit to Slurm](https://github.com/CCBR/Pipeliner/wiki/Images/ChIP-seq_doc/slurm2.png)
+![Submit to Slurm](Images/ChIP-seq_doc/slurm2.png)
 
 Once you click `OK`button on the popup, the job is submitted to the [slurm queue](https://hpc.nih.gov/docs/userguide.html) on biowulf.
-
-You can check status of the jobs submitted using the HPC [dashboard](https://hpc.nih.gov/dashboard/).
 
 ### Check progress
 
