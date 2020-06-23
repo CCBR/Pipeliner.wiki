@@ -6,11 +6,11 @@
     &emsp;1.3.1 [Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#quality-control-pipeline)  
     &emsp;1.3.2 [Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#differential-expression-pipeline)   
 2. [Overview](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#2-overview)  
-    2.1 [Understanding the Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#21-quantification-and-quality-control-pipeline)  
-    2.2 [Understanding the Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#22-differential-expression-pipeline)  
+    2.1 [Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#21-quantification-and-quality-control-pipeline)  
+    2.2 [Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#22-differential-expression-pipeline)  
 3. [Tutorial](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#3-tutorial)   
-    3.1 [User-tutorial for the Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#31-getting-started-with-the-quantification-and-quality-control-pipeline)  
-    3.2 [User-tutorial for the Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#31-getting-started-with-the-differential-expression-pipeline)  
+    3.1 [Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#31-getting-started-with-the-quantification-and-quality-control-pipeline)  
+    3.2 [Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#31-getting-started-with-the-differential-expression-pipeline)  
 4. [TLDR](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq)  
     4.1 [Launch Pipeliner](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#launch-pipeliner)  
     4.1 [Run the Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#run-quantification-and-quality-control-pipeline)  
@@ -60,25 +60,34 @@ This section provides step-by-step instructions for setting up the first pipelin
 **About the Demo Dataset**  
 We have provided a test dataset that you can use to follow along with this tutorial. The raw data for this demo resides in `/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/`. This demo dataset consists of 24 paired-end FastQ files for 12 samples, originating from a human cell-line. Libraries were constructed with a poly-A selection library preparation kit. There are three groups each with 4 replicates: `Cntrl`, `TgA`, and `TgB`. The `Cntrl` samples represent a baseline biological state while `TgA` and `TgB` samples represent the same cell-line after the treatment of two drugs: `A` and `B`.  
 Here is a listing of all the samples in the demo dataset:
+```bash 
+$ ls /data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/*.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/Cntrl_S62.R1.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/Cntrl_S62.R2.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/Cntrl_S63.R1.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/Cntrl_S63.R2.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/Cntrl_S64.R1.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/Cntrl_S64.R2.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/Cntrl_S65.R1.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/Cntrl_S65.R2.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentA_S66.R1.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentA_S66.R2.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentA_S67.R1.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentA_S67.R2.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentA_S68.R1.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentA_S68.R2.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentA_S69.R1.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentA_S69.R2.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentB_S70.R1.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentB_S70.R2.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentB_S71.R1.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentB_S71.R2.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentB_S72.R1.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentB_S72.R2.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentB_S73.R1.fastq.gz
+/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/TreatmentB_S73.R2.fastq.gz
 ```
-# Cntrl group
-Cntrl_S62.R1.fastq.gz	Cntrl_S62.R2.fastq.gz
-Cntrl_S63.R1.fastq.gz	Cntrl_S63.R2.fastq.gz
-Cntrl_S64.R1.fastq.gz	Cntrl_S64.R2.fastq.gz
-Cntrl_S65.R1.fastq.gz	Cntrl_S65.R2.fastq.gz
 
-# TgA group
-TreatmentA_S66.R1.fastq.gz	TreatmentA_S66.R2.fastq.gz
-TreatmentA_S67.R1.fastq.gz	TreatmentA_S67.R2.fastq.gz
-TreatmentA_S68.R1.fastq.gz	TreatmentA_S68.R2.fastq.gz
-TreatmentA_S69.R1.fastq.gz	TreatmentA_S69.R2.fastq.gz
-
-# TgB group
-TreatmentB_S70.R1.fastq.gz	TreatmentB_S70.R2.fastq.gz
-TreatmentB_S71.R1.fastq.gz	TreatmentB_S71.R2.fastq.gz
-TreatmentB_S72.R1.fastq.gz	TreatmentB_S72.R2.fastq.gz
-TreatmentB_S73.R1.fastq.gz	TreatmentB_S73.R2.fastq.gz
-```
 
 > _**Please Note:**_ that "R1" and "R2" do not represent the replicate number. They denote forward and reverse reads, respectively. 
 

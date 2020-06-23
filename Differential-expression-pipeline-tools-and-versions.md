@@ -1,5 +1,7 @@
 ## Reference genomes
-The quality-control and differential expression pipeline support the following genomes:  
+> _**Warning:**_ This section contains FTP links for downloading each reference file.  
+
+The quality-control and differential expression pipeline support the following genomes:    
 <!---
 **Human** `hg19` `hg38` `hg38_30` `hs37d5` `hs38d1` `hg38_30`  
 **Human + _Integrated Virus_** `hg38_30_KSHV` `hg38_HPV16`  
@@ -83,5 +85,5 @@ The quality-control and differential expression pipeline support the following g
 <sup>**19.**    Ondov, B. D., et al. (2011). "Interactive metagenomic visualization in a Web browser." BMC Bioinformatics 12(1): 385.</sup>  
 <sup>**20.**    Okonechnikov, K., et al. (2015). "Qualimap 2: advanced multi-sample quality control for high-throughput sequencing data." Bioinformatics 32(2): 292-294.</sup>  
 <sup>**21.**    Wingett, S. and S. Andrews (2018). "FastQ Screen: A tool for multi-genome mapping and quality control." F1000Research 7(2): 1338.</sup>  
-<sup>**22.**    Leng, N., et al. (2013). "EBSeq: an empirical Bayes hierarchical model for inference in RNA-seq experiments." Bioinformatics 29(8): 1035-1043.
-<sup>**23.**    Robinson, M. D., et al. (2009). "edgeR: a Bioconductor package for differential expression analysis of digital gene expression data." Bioinformatics 26(1): 139-140.</sup>
+<sup>**22.**    Leng, N., et al. (2013). "EBSeq: an empirical Bayes hierarchical model for inference in RNA-seq experiments." Bioinformatics 29(8): 1035-1043.</sup>  
+<sup>**23.**    Robinson, M. D., et al. (2009). "edgeR: a Bioconductor package for differential expression analysis of digital gene expression data." Bioinformatics 26(1): 139-140.</sup>  
