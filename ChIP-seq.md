@@ -4,7 +4,7 @@
 
 This page is the main source of documentation for users that are getting started with the ChIP-seq pipeline. Please check out our [expression pipeline resources](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq-pipeline-tools-and-versions) page for a comprehensive listing of supported reference genomes and different tools the (with version information) pipeline employs.
 
-**If you are a new user**, we recommend following our [guideutorial](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#tutorial) with the provided test data set on Biowulf. If you are a new user and you would like to skip our guided tutorial, please see our [quick start section](https://github.com/CCBR/Pipeliner/wiki/TLDR-ChIP-seq#quick-start). 
+**If you are a new user**, we recommend following our [Tutorial](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#tutorial) with the provided test data set on Biowulf. If you are a new user and you would like to skip our guided tutorial, please see our [quick start section](https://github.com/CCBR/Pipeliner/wiki/TLDR-ChIP-seq#quick-start). 
 
 # Tutorial
 
@@ -40,7 +40,7 @@ The raw fastq files were downloaded from SRA using the [sra toolkit](https://hpc
 /data/CCBR_Pipeliner/testdata/chipseq/SRR3081773_1.fastq.gz
 ```
 
-This is single ended sequencing dataset, hence we have one fastq file per sample. Single ended (SE) sequencing is the preferred sequencing choice for ChIP-seq data, but CCBR_Pipeliner does accept paired end (PE) data. In case of PE data, each sample will have two fastq files of raw data, namely, a *Read1* and a *Read2*, generally denoted by *R1* and *R2*. Please note that, *R1* and *R2* in the context of PE data, do not represent two different replicates as this is the most common source of confusion for most novoice NGS data analysts.
+This is single-ended sequencing dataset, hence we have one fastq file per sample. Single-ended (SE) sequencing is the preferred sequencing choice for ChIP-seq data, but CCBR_Pipeliner does accept paired-end (PE) data. In case of PE data, each sample will have two fastq files of raw data, namely, a *Read1* and a *Read2*, generally denoted by *R1* and *R2*. Please note that, *R1* and *R2* in the context of PE data, do not represent two different replicates as this is the most common source of confusion for most novice NGS data analysts.
 
 The SRA filenames do not comply with our [file naming convention](). There are three possible ways to fix this:
 
@@ -69,7 +69,7 @@ Before you can run the QC portion of the ChIP-seq pipeline, there are a few key 
 
 #### **Step 0. Fill out the `Project Information` section**  
 
-This section contains three fields: `Project Id`, `Email address`, `Flow Cell ID`. For this demo, you can set _Project Id_ to `project`. This will be the name of the pipeline's master job. Please enter your email address in the `Email address` field. You may leave `Flow cel ID` blank for now.
+This section contains three fields: `Project Id`, `Email address`, `Flow Cell ID`. For this demo, you can set _Project Id_ to `project`. This will be the name of the pipeline's master job. Please enter your email address in the `Email address` field. You may leave `Flow cell ID` blank for now.
 
 #### **Step 1. Setting `Pipeline`**
 
@@ -108,9 +108,9 @@ If you are following along with this tutorial, you can use the included demo dat
 
 
 
-> _**Please Note:**_ Input files will be read from and output files will be written to the biowulf filesystem. If you rawdata does not exist on biowulf, then you may need to upload it there first. Output files can also be downloaded from biowulf to your local computer for downstream analysis.
+> _**Please Note:**_ Input files will be read from and output files will be written to the biowulf filesystem. If your rawdata does not exist on biowulf, then you may need to upload it there first. Output files can be downloaded from biowulf to your local computer for downstream analysis.
 
-Once you have pointed-to or navigated to the directory above, select **`OK`**. You should receive a message that 8 single end files were found:
+Once you have pointed to or navigated to the directory above, select **`OK`**. You should receive a message that 8 single end files were found:
 
 ![Select Pipeline](Images/ChIP-seq_doc/filesfound.png)
 
