@@ -14,7 +14,7 @@ This section provides step-by-step instructions for setting up the first pipelin
 
 ### **About the Demo Dataset** 
 
-For the purposes of this demo we have chosen a subset of a publicly available dataset from GEO([GSE76478](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE76478)). The origin datasets contains CTCF and H3K27ac ChIP-seq experimental data at early and late stages in iPS cells. Here we will focus on the following samples:
+For the purposes of this demo we have chosen a subset of a publicly available dataset from GEO ([GSE76478](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE76478)). The origin datasets contains CTCF and H3K27ac ChIP-seq experimental data at early and late stages in iPS cells. Here we will focus on the following samples:
 
 | GSM number | SRR number | Sample                     | Cell type                                                    |
 | ---------- | ---------- | -------------------------- | ------------------------------------------------------------ |
