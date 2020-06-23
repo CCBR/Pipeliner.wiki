@@ -1,5 +1,7 @@
 ## Reference genomes
-The quality-control and differential expression pipeline support the following genomes:  
+> _**Warning:**_ This section contains FTP links. Clicking on a link will initiate the download of a reference file.  
+
+The quality-control and differential expression pipeline support the following genomes:    
 <!---
 **Human** `hg19` `hg38` `hg38_30` `hs37d5` `hs38d1` `hg38_30`  
 **Human + _Integrated Virus_** `hg38_30_KSHV` `hg38_HPV16`  
