@@ -1,7 +1,5 @@
 
 
-[TOC]
-
 # Table of contents
 
 * [Peak calls](#peak-calls)
