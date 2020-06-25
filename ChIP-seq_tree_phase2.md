@@ -4,11 +4,9 @@
 
 # Table of contents
 
-[Peak calls](#peak-calls)
-
-​	[GEM](#gem)
-
-​	[MACS2 for broad peaks](##macs2-for-broad-peaks)
+* [Peak calls](#peak-calls)
+  * [GEM](#gem)
+  * [MACS2 for broad peaks](##macs2-for-broad-peaks)
 
 Successful completion of Phase 2 of the ChIPseq tutorial demo data will create the following file/folder structure in addition to the files created in Phase 1:
 
