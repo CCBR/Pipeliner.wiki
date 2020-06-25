@@ -1,25 +1,37 @@
+
+
 Successful completion of Phase 1 of the ChIPseq tutorial demo data will create the following file/folder structure:
 
+Symlinks to the raw fastq files:
+
 ```bash
-.
-├── cluster.json
+<working_dir>
+│ 
+│ 
 ├── CTCF_ChIP_macrophage_p20_1.R1.fastq.gz -> /data/CCBR_Pipeliner/testdata/chipseq//SRR3081748_1.fastq.gz
 ├── CTCF_ChIP_macrophage_p20_2.R1.fastq.gz -> /data/CCBR_Pipeliner/testdata/chipseq//SRR3081749_1.fastq.gz
-├── CTCF_ChIP_macrophage_p3_1.R1.fastq.gz -> /data/CCBR_Pipeliner/testdata/chipseq//SRR3081750_1.fastq.gz
-├── CTCF_ChIP_macrophage_p3_2.R1.fastq.gz -> /data/CCBR_Pipeliner/testdata/chipseq//SRR3081751_1.fastq.gz
-├── CTCF_ChIP_MEF_p20_1.R1.fastq.gz -> /data/CCBR_Pipeliner/testdata/chipseq//SRR3081752_1.fastq.gz
-├── CTCF_ChIP_MEF_p20_2.R1.fastq.gz -> /data/CCBR_Pipeliner/testdata/chipseq//SRR3081753_1.fastq.gz
-├── WCE_p20_input.R1.fastq.gz -> /data/CCBR_Pipeliner/testdata/chipseq//SRR3081773_1.fastq.gz
-├── WCE_p3_input.R1.fastq.gz -> /data/CCBR_Pipeliner/testdata/chipseq//SRR3081772_1.fastq.gz
-├── HPC_usage_table.txt
-├── logfiles
-│   └── blank
-├── pairs
-├── peakcall.tab
-├── pipeline_ctrl.sh
-├── run.json
-├── samples
-├── Snakefile
+├── ...
+├── ...
+```
+
+`bam` folder has following files for each sample:
+
+ * `.bam`: binary version of the alignment file. There are 3 versions of alignment files:
+   	* `sorted.bam`: all alignments sorted by coordinates
+   	* `Q5.bam`: sorted alignments filtered to exclude alignments with MAPQ<5
+   	* `Q5DD.bam`: deduplicated version of the `Q5.bam` file
+ * Each of the `.bam` files may also have the following secondary files:
+   	* `.bai`: index for the `.bam` file
+   	* `.flagstat`: file containing the alignment statistics
+   	* `.idxstat`: file containing number of reads aligning per chromosome
+   	* `.ppqt`: cross-correlation statistics
+   	* `.pdf`: cross-correlation plots
+	* `.tagAlign.gz`: alignments in bed format for downstream peak calling by MACS2
+
+```bash
+<working_dir>
+│ 
+│ 
 ├── bam
 │   ├── CTCF_ChIP_macrophage_p20_1.Q5.bam.bai
 │   ├── CTCF_ChIP_macrophage_p20_1.Q5.bam.flagstat
@@ -37,158 +49,45 @@ Successful completion of Phase 1 of the ChIPseq tutorial demo data will create t
 │   ├── CTCF_ChIP_macrophage_p20_1.sorted.bam.idxstat
 │   ├── CTCF_ChIP_macrophage_p20_1.sorted.pdf
 │   ├── CTCF_ChIP_macrophage_p20_1.sorted.ppqt
-│   ├── CTCF_ChIP_macrophage_p20_2.Q5.bam.bai
-│   ├── CTCF_ChIP_macrophage_p20_2.Q5.bam.flagstat
-│   ├── CTCF_ChIP_macrophage_p20_2.Q5.bam.idxstat
-│   ├── CTCF_ChIP_macrophage_p20_2.Q5DD.bam
-│   ├── CTCF_ChIP_macrophage_p20_2.Q5DD.bam.bai
-│   ├── CTCF_ChIP_macrophage_p20_2.Q5DD.bam.flagstat
-│   ├── CTCF_ChIP_macrophage_p20_2.Q5DD.bam.idxstat
-│   ├── CTCF_ChIP_macrophage_p20_2.Q5DD.pdf
-│   ├── CTCF_ChIP_macrophage_p20_2.Q5DD.ppqt
-│   ├── CTCF_ChIP_macrophage_p20_2.Q5DD.tagAlign.gz
-│   ├── CTCF_ChIP_macrophage_p20_2.sorted.bam
-│   ├── CTCF_ChIP_macrophage_p20_2.sorted.bam.bai
-│   ├── CTCF_ChIP_macrophage_p20_2.sorted.bam.flagstat
-│   ├── CTCF_ChIP_macrophage_p20_2.sorted.bam.idxstat
-│   ├── CTCF_ChIP_macrophage_p20_2.sorted.pdf
-│   ├── CTCF_ChIP_macrophage_p20_2.sorted.ppqt
-│   ├── CTCF_ChIP_macrophage_p3_1.Q5.bam.bai
-│   ├── CTCF_ChIP_macrophage_p3_1.Q5.bam.flagstat
-│   ├── CTCF_ChIP_macrophage_p3_1.Q5.bam.idxstat
-│   ├── CTCF_ChIP_macrophage_p3_1.Q5DD.bam
-│   ├── CTCF_ChIP_macrophage_p3_1.Q5DD.bam.bai
-│   ├── CTCF_ChIP_macrophage_p3_1.Q5DD.bam.flagstat
-│   ├── CTCF_ChIP_macrophage_p3_1.Q5DD.bam.idxstat
-│   ├── CTCF_ChIP_macrophage_p3_1.Q5DD.pdf
-│   ├── CTCF_ChIP_macrophage_p3_1.Q5DD.ppqt
-│   ├── CTCF_ChIP_macrophage_p3_1.Q5DD.tagAlign.gz
-│   ├── CTCF_ChIP_macrophage_p3_1.sorted.bam
-│   ├── CTCF_ChIP_macrophage_p3_1.sorted.bam.bai
-│   ├── CTCF_ChIP_macrophage_p3_1.sorted.bam.flagstat
-│   ├── CTCF_ChIP_macrophage_p3_1.sorted.bam.idxstat
-│   ├── CTCF_ChIP_macrophage_p3_1.sorted.pdf
-│   ├── CTCF_ChIP_macrophage_p3_1.sorted.ppqt
-│   ├── CTCF_ChIP_macrophage_p3_2.Q5.bam.bai
-│   ├── CTCF_ChIP_macrophage_p3_2.Q5.bam.flagstat
-│   ├── CTCF_ChIP_macrophage_p3_2.Q5.bam.idxstat
-│   ├── CTCF_ChIP_macrophage_p3_2.Q5DD.bam
-│   ├── CTCF_ChIP_macrophage_p3_2.Q5DD.bam.bai
-│   ├── CTCF_ChIP_macrophage_p3_2.Q5DD.bam.flagstat
-│   ├── CTCF_ChIP_macrophage_p3_2.Q5DD.bam.idxstat
-│   ├── CTCF_ChIP_macrophage_p3_2.Q5DD.pdf
-│   ├── CTCF_ChIP_macrophage_p3_2.Q5DD.ppqt
-│   ├── CTCF_ChIP_macrophage_p3_2.Q5DD.tagAlign.gz
-│   ├── CTCF_ChIP_macrophage_p3_2.sorted.bam
-│   ├── CTCF_ChIP_macrophage_p3_2.sorted.bam.bai
-│   ├── CTCF_ChIP_macrophage_p3_2.sorted.bam.flagstat
-│   ├── CTCF_ChIP_macrophage_p3_2.sorted.bam.idxstat
-│   ├── CTCF_ChIP_macrophage_p3_2.sorted.pdf
-│   ├── CTCF_ChIP_macrophage_p3_2.sorted.ppqt
-│   ├── CTCF_ChIP_MEF_p20_1.Q5.bam.bai
-│   ├── CTCF_ChIP_MEF_p20_1.Q5.bam.flagstat
-│   ├── CTCF_ChIP_MEF_p20_1.Q5.bam.idxstat
-│   ├── CTCF_ChIP_MEF_p20_1.Q5DD.bam
-│   ├── CTCF_ChIP_MEF_p20_1.Q5DD.bam.bai
-│   ├── CTCF_ChIP_MEF_p20_1.Q5DD.bam.flagstat
-│   ├── CTCF_ChIP_MEF_p20_1.Q5DD.bam.idxstat
-│   ├── CTCF_ChIP_MEF_p20_1.Q5DD.pdf
-│   ├── CTCF_ChIP_MEF_p20_1.Q5DD.ppqt
-│   ├── CTCF_ChIP_MEF_p20_1.Q5DD.tagAlign.gz
-│   ├── CTCF_ChIP_MEF_p20_1.sorted.bam
-│   ├── CTCF_ChIP_MEF_p20_1.sorted.bam.bai
-│   ├── CTCF_ChIP_MEF_p20_1.sorted.bam.flagstat
-│   ├── CTCF_ChIP_MEF_p20_1.sorted.bam.idxstat
-│   ├── CTCF_ChIP_MEF_p20_1.sorted.pdf
-│   ├── CTCF_ChIP_MEF_p20_1.sorted.ppqt
-│   ├── CTCF_ChIP_MEF_p20_2.Q5.bam.bai
-│   ├── CTCF_ChIP_MEF_p20_2.Q5.bam.flagstat
-│   ├── CTCF_ChIP_MEF_p20_2.Q5.bam.idxstat
-│   ├── CTCF_ChIP_MEF_p20_2.Q5DD.bam
-│   ├── CTCF_ChIP_MEF_p20_2.Q5DD.bam.bai
-│   ├── CTCF_ChIP_MEF_p20_2.Q5DD.bam.flagstat
-│   ├── CTCF_ChIP_MEF_p20_2.Q5DD.bam.idxstat
-│   ├── CTCF_ChIP_MEF_p20_2.Q5DD.pdf
-│   ├── CTCF_ChIP_MEF_p20_2.Q5DD.ppqt
-│   ├── CTCF_ChIP_MEF_p20_2.Q5DD.tagAlign.gz
-│   ├── CTCF_ChIP_MEF_p20_2.sorted.bam
-│   ├── CTCF_ChIP_MEF_p20_2.sorted.bam.bai
-│   ├── CTCF_ChIP_MEF_p20_2.sorted.bam.flagstat
-│   ├── CTCF_ChIP_MEF_p20_2.sorted.bam.idxstat
-│   ├── CTCF_ChIP_MEF_p20_2.sorted.pdf
-│   ├── CTCF_ChIP_MEF_p20_2.sorted.ppqt
-│   ├── Macrophage_p20.prot.Q5DD.deeptools_prep
-│   ├── Macrophage_p20.prot.sorted.deeptools_prep
-│   ├── Macrophage_p3.prot.Q5DD.deeptools_prep
-│   ├── Macrophage_p3.prot.sorted.deeptools_prep
-│   ├── MEF_p20.prot.Q5DD.deeptools_prep
-│   ├── MEF_p20.prot.sorted.deeptools_prep
-│   ├── Q5DD.ppqt.txt
-│   ├── sorted.ppqt.txt
-│   ├── WCE_p20_input.Q5.bam.bai
-│   ├── WCE_p20_input.Q5.bam.flagstat
-│   ├── WCE_p20_input.Q5.bam.idxstat
-│   ├── WCE_p20_input.Q5DD.bam
-│   ├── WCE_p20_input.Q5DD.bam.bai
-│   ├── WCE_p20_input.Q5DD.bam.flagstat
-│   ├── WCE_p20_input.Q5DD.bam.idxstat
-│   ├── WCE_p20_input.Q5DD.pdf
-│   ├── WCE_p20_input.Q5DD.ppqt
-│   ├── WCE_p20_input.Q5DD.tagAlign.gz
-│   ├── WCE_p20_input.sorted.bam
-│   ├── WCE_p20_input.sorted.bam.bai
-│   ├── WCE_p20_input.sorted.bam.flagstat
-│   ├── WCE_p20_input.sorted.bam.idxstat
-│   ├── WCE_p20_input.sorted.pdf
-│   ├── WCE_p20_input.sorted.ppqt
-│   ├── WCE_p3_input.Q5.bam.bai
-│   ├── WCE_p3_input.Q5.bam.flagstat
-│   ├── WCE_p3_input.Q5.bam.idxstat
-│   ├── WCE_p3_input.Q5DD.bam
-│   ├── WCE_p3_input.Q5DD.bam.bai
-│   ├── WCE_p3_input.Q5DD.bam.flagstat
-│   ├── WCE_p3_input.Q5DD.bam.idxstat
-│   ├── WCE_p3_input.Q5DD.pdf
-│   ├── WCE_p3_input.Q5DD.ppqt
-│   ├── WCE_p3_input.Q5DD.tagAlign.gz
-│   ├── WCE_p3_input.sorted.bam
-│   ├── WCE_p3_input.sorted.bam.bai
-│   ├── WCE_p3_input.sorted.bam.flagstat
-│   ├── WCE_p3_input.sorted.bam.idxstat
-│   ├── WCE_p3_input.sorted.pdf
-│   └── WCE_p3_input.sorted.ppqt
+│   ├── ...
+│   ├── ...
+```
+
+`.bigwig` folder contains alignments in bigwig format which is smaller than bam format and easy for quick visualizations using genome browsers like [IGV](https://software.broadinstitute.org/software/igv/). Each sample has 3 bigwig files:
+
+* `.sorted.RPGC.bw`: created by normalizing the corresponding `.sorted.bam` file to 1X genome coverage
+* `.Q5DD.RPGC.bw`: created by normalizing the corresponding `.Q5DD.bam` file to 1X genome coverage
+* `.Q5DD.RPGC.inputnorm.bw`: created by subtracting the normalized input bigwig file from the normalized ChIP bigwig
+
+```bash
+<working_dir>
+│ 
+│ 
 ├── bigwig
 │   ├── CTCF_ChIP_macrophage_p20_1.Q5DD.RPGC.bw
 │   ├── CTCF_ChIP_macrophage_p20_1.Q5DD.RPGC.inputnorm.bw
 │   ├── CTCF_ChIP_macrophage_p20_1.sorted.RPGC.bw
-│   ├── CTCF_ChIP_macrophage_p20_2.Q5DD.RPGC.bw
-│   ├── CTCF_ChIP_macrophage_p20_2.Q5DD.RPGC.inputnorm.bw
-│   ├── CTCF_ChIP_macrophage_p20_2.sorted.RPGC.bw
-│   ├── CTCF_ChIP_macrophage_p3_1.Q5DD.RPGC.bw
-│   ├── CTCF_ChIP_macrophage_p3_1.Q5DD.RPGC.inputnorm.bw
-│   ├── CTCF_ChIP_macrophage_p3_1.sorted.RPGC.bw
-│   ├── CTCF_ChIP_macrophage_p3_2.Q5DD.RPGC.bw
-│   ├── CTCF_ChIP_macrophage_p3_2.Q5DD.RPGC.inputnorm.bw
-│   ├── CTCF_ChIP_macrophage_p3_2.sorted.RPGC.bw
-│   ├── CTCF_ChIP_MEF_p20_1.Q5DD.RPGC.bw
-│   ├── CTCF_ChIP_MEF_p20_1.Q5DD.RPGC.inputnorm.bw
-│   ├── CTCF_ChIP_MEF_p20_1.sorted.RPGC.bw
-│   ├── CTCF_ChIP_MEF_p20_2.Q5DD.RPGC.bw
-│   ├── CTCF_ChIP_MEF_p20_2.Q5DD.RPGC.inputnorm.bw
-│   ├── CTCF_ChIP_MEF_p20_2.sorted.RPGC.bw
-│   ├── WCE_p20_input.Q5DD.RPGC.bw
-│   ├── WCE_p20_input.sorted.RPGC.bw
-│   ├── WCE_p3_input.Q5DD.RPGC.bw
-│   └── WCE_p3_input.sorted.RPGC.bw
+│   ├── ...
+│   ├── ...
+```
+
+`deeptools` folder has the following set of files for each group (a group includes all replicates for that group including input samples):
+
+* fingerprint plot related files:
+  * `fingerprint.metrics.Q5DD.tsv`: fingerprint plot stats
+  * `fingerprint.Q5DD.pdf`: fingerprint plot with Q5DD data
+  * `fingerprint.sorted.pdf`: fingerprint plot with unfiltered data
+* heatmap and profile plots focused on various genomic loci:
+  * *metagene*: all genes in the genome normalized by gene length
+  * *prot.metagene*: same as above but focused on protein-coding genes only
+  * *TSS*: around transcription start sites of all genes
+  * *prot.TSS*: same as above but focused on protein-coding genes only
+
+```bash
+<working_dir>
+│ 
+│ 
 ├── deeptools
-│   ├── InputNorm.metagene_heatmap.Q5DD.RPGC.pdf
-│   ├── InputNorm.metagene_profile.Q5DD.RPGC.pdf
-│   ├── InputNorm.prot.metagene_heatmap.Q5DD.RPGC.pdf
-│   ├── InputNorm.prot.metagene_profile.Q5DD.RPGC.pdf
-│   ├── InputNorm.prot.TSS_heatmap.Q5DD.RPGC.pdf
-│   ├── InputNorm.prot.TSS_profile.Q5DD.RPGC.pdf
-│   ├── InputNorm.TSS_heatmap.Q5DD.RPGC.pdf
-│   ├── InputNorm.TSS_profile.Q5DD.RPGC.pdf
 │   ├── Macrophage_p20.fingerprint.metrics.Q5DD.tsv
 │   ├── Macrophage_p20.fingerprint.Q5DD.pdf
 │   ├── Macrophage_p20.fingerprint.sorted.pdf
@@ -208,55 +107,69 @@ Successful completion of Phase 1 of the ChIPseq tutorial demo data will create t
 │   ├── Macrophage_p20.TSS_heatmap.sorted.RPGC.pdf
 │   ├── Macrophage_p20.TSS_profile.Q5DD.RPGC.pdf
 │   ├── Macrophage_p20.TSS_profile.sorted.RPGC.pdf
-│   ├── Macrophage_p3.fingerprint.metrics.Q5DD.tsv
-│   ├── Macrophage_p3.fingerprint.Q5DD.pdf
-│   ├── Macrophage_p3.fingerprint.sorted.pdf
-│   ├── Macrophage_p3.metagene_heatmap.Q5DD.RPGC.pdf
-│   ├── Macrophage_p3.metagene_heatmap.sorted.RPGC.pdf
-│   ├── Macrophage_p3.metagene_profile.Q5DD.RPGC.pdf
-│   ├── Macrophage_p3.metagene_profile.sorted.RPGC.pdf
-│   ├── Macrophage_p3.prot.metagene_heatmap.Q5DD.RPGC.pdf
-│   ├── Macrophage_p3.prot.metagene_heatmap.sorted.RPGC.pdf
-│   ├── Macrophage_p3.prot.metagene_profile.Q5DD.RPGC.pdf
-│   ├── Macrophage_p3.prot.metagene_profile.sorted.RPGC.pdf
-│   ├── Macrophage_p3.prot.TSS_heatmap.Q5DD.RPGC.pdf
-│   ├── Macrophage_p3.prot.TSS_heatmap.sorted.RPGC.pdf
-│   ├── Macrophage_p3.prot.TSS_profile.Q5DD.RPGC.pdf
-│   ├── Macrophage_p3.prot.TSS_profile.sorted.RPGC.pdf
-│   ├── Macrophage_p3.TSS_heatmap.Q5DD.RPGC.pdf
-│   ├── Macrophage_p3.TSS_heatmap.sorted.RPGC.pdf
-│   ├── Macrophage_p3.TSS_profile.Q5DD.RPGC.pdf
-│   ├── Macrophage_p3.TSS_profile.sorted.RPGC.pdf
-│   ├── MEF_p20.fingerprint.metrics.Q5DD.tsv
-│   ├── MEF_p20.fingerprint.Q5DD.pdf
-│   ├── MEF_p20.fingerprint.sorted.pdf
-│   ├── MEF_p20.metagene_heatmap.Q5DD.RPGC.pdf
-│   ├── MEF_p20.metagene_heatmap.sorted.RPGC.pdf
-│   ├── MEF_p20.metagene_profile.Q5DD.RPGC.pdf
-│   ├── MEF_p20.metagene_profile.sorted.RPGC.pdf
-│   ├── MEF_p20.prot.metagene_heatmap.Q5DD.RPGC.pdf
-│   ├── MEF_p20.prot.metagene_heatmap.sorted.RPGC.pdf
-│   ├── MEF_p20.prot.metagene_profile.Q5DD.RPGC.pdf
-│   ├── MEF_p20.prot.metagene_profile.sorted.RPGC.pdf
-│   ├── MEF_p20.prot.TSS_heatmap.Q5DD.RPGC.pdf
-│   ├── MEF_p20.prot.TSS_heatmap.sorted.RPGC.pdf
-│   ├── MEF_p20.prot.TSS_profile.Q5DD.RPGC.pdf
-│   ├── MEF_p20.prot.TSS_profile.sorted.RPGC.pdf
-│   ├── MEF_p20.TSS_heatmap.Q5DD.RPGC.pdf
-│   ├── MEF_p20.TSS_heatmap.sorted.RPGC.pdf
-│   ├── MEF_p20.TSS_profile.Q5DD.RPGC.pdf
-│   ├── MEF_p20.TSS_profile.sorted.RPGC.pdf
-│   ├── pca.Q5DD.RPGC.pdf
-│   ├── pca.sorted.RPGC.pdf
+│   ├── ...
+│   ├── ...
+```
+
+`deeptools` folder `sorted_fingerprint` subfolder with fingerprint stats for unfiltered bam files.
+
+```bash
+<working_dir>
+│ 
+│ 
+├── deeptools
 │   ├── sorted_fingerprint
 │   │   ├── Macrophage_p20.fingerprint.metrics.sorted.tsv
 │   │   ├── Macrophage_p3.fingerprint.metrics.sorted.tsv
 │   │   └── MEF_p20.fingerprint.metrics.sorted.tsv
+```
+
+`deeptools` folder contains principle component analysis plots with all samples.
+
+```bash
+<working_dir>
+│ 
+│ 
+├── deeptools
+│   ├── pca.Q5DD.RPGC.pdf
+│   ├── pca.sorted.RPGC.pdf
+```
+
+`deeptools` folder also contain spearman correlation plots (heatmaps and scatterplots) with all samples
+
+```bash
+<working_dir>
+│ 
+│ 
+├── deeptools
 │   ├── spearman_heatmap.Q5DD.RPGC_mqc.png
 │   ├── spearman_heatmap.Q5DD.RPGC.pdf
 │   ├── spearman_heatmap.sorted.RPGC.pdf
 │   ├── spearman_scatterplot.Q5DD.RPGC.pdf
 │   └── spearman_scatterplot.sorted.RPGC.pdf
+```
+
+
+
+```bash
+
+
+
+
+
+
+├── cluster.json
+├── HPC_usage_table.txt
+├── logfiles
+│   └── blank
+├── pairs
+├── peakcall.tab
+├── pipeline_ctrl.sh
+├── run.json
+├── samples
+├── Snakefile
+
+
 ├── fastQC
 │   ├── CTCF_ChIP_macrophage_p20_1.R1.trim_fastqc.html
 │   ├── CTCF_ChIP_macrophage_p20_1.R1.trim_fastqc.zip
