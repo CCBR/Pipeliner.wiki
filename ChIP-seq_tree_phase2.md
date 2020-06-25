@@ -10,6 +10,13 @@
   * [MACS2 for narrow peaks](#macs2-for-narrow-peaks)
   * [Sicer](#sicer)
 * [Peaks-based QC](#peaks-based-qc)
+  * [FRiP/Jaccard](#fripjaccard)
+  * [Replicate concordance with IDR](#replicate-concordance-with-idr)
+  * [Multiqc Report](#multiqc-report)
+* [Peak annotations with UROPA](#peak-annotations-with-uropa)
+* [Motif analysis with HOMER](#motif-analysis-with-homer)
+* [DiffBind results (Optional)](#diffbind-results-optional)
+* [Other important files](#other-important-files)
 
 Successful completion of Phase 2 of the ChIPseq tutorial demo data will create the following file/folder structure in addition to the files created in Phase 1:
 
