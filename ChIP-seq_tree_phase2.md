@@ -4,7 +4,7 @@
 
 # Table of contents
 
-[Peak calls](##Peak calls)
+[Peak calls](#peak-calls)
 	[GEM](###GEM)
 	[MACS2 for broad peaks](###MACS2 for broad peaks)
 
