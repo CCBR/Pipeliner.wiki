@@ -218,7 +218,7 @@ In the *work directory*, look for a file name *HPC_usage_table.txt*, which lists
 16 Username
 ```
 
-This file can be open in Microsoft Excel for easy viewing. Examine the values under the column **Status** . The values can be **COMPLETED**. or **FAILED**. If no **FAILED** values are found and all values are **COMPLETED**, then Phase 1 has finished running successfully and you are ready to move to phase 2. Files generated in Phase1 are listed [here](ChIP-seq-phase1-output-files.md).
+This file can be open in Microsoft Excel for easy viewing. Examine the values under the column **Status** . The values can be **COMPLETED**. or **FAILED**. If no **FAILED** values are found and all values are **COMPLETED**, then Phase 1 has finished running successfully and you are ready to move to phase 2. 
 
 ### **Phase 2: Peak calling, differential peak calling, annotations, and motif searches**  
 
