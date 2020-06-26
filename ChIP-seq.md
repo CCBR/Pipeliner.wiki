@@ -1,12 +1,30 @@
----
+# Table of Contents
 
-[TOC]
+- [Getting started with the Quality-control pipeline](#getting-started-with-the-quality-control-pipeline)
+- [About the Demo Dataset](#about-the-demo-dataset)
+- [Phase 1: Initial QC](#phase-1-initial-qc)
+  - [Step 0. Fill out the `Project Information` section](#step-0-fill-out-the-project-information-section)
+  - [Step 1. Setting `Pipeline`](#step-1-setting-pipeline)
+  - [Step 2. Select `Genome`](#step-2-select-genome)
+  - [Step 3. Select your Data Directory](#step-3-select-your-data-directory)
+  - [Step 4. Select your Working Directory](#step-4-select-your-working-directory)
+  - [Step 5. Initialize your Working Directory](#step-5-initialize-your-working-directory)
+  - [Step 6. Set Peak information](#step-6-set-peak-information)
+  - [Step 7. Perform Dry Run](#step-7-perform-dry-run)
+  - [Step 8. Run](#step-8-run)
+- [Check progress](#check-progress)
+- [Confirm successful completion of Phase 1](#confirm-successful-completion-of-phase-1)
+- [Phase 2: Peak calling, differential peak calling, annotations, and motif searches](#phase-2-peak-calling-differential-peak-calling-annotations-and-motif-searches)
+  - [Step 1. Initial Setup](#step-1-initial-setup)
+  - [Step 2. Select Pipeline Options](#step-2-select-pipeline-options)
+  - [Step 3. Set contrasts (Optional)](#step-3-set-contrasts-optional)
+  - [Step 4. Perform Dry Run](#step-4-perform-dry-run)
+  - [Step 5. Run](#step-5-run)
+- [Check progress](#check-progress-1)
 
 This page is the main source of documentation for users that are getting started with the ChIP-seq pipeline. Please check out our [expression pipeline resources](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq-pipeline-tools-and-versions) page for a comprehensive listing of supported reference genomes and different tools the (with version information) pipeline employs.
 
 **If you are a new user**, we recommend following our [Tutorial](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#tutorial) with the provided test data set on Biowulf. If you are a new user and you would like to skip our guided tutorial, please see our [quick start section](https://github.com/CCBR/Pipeliner/wiki/TLDR-ChIP-seq#quick-start). 
-
-# Tutorial
 
 ### Getting started with the Quality-control pipeline
 
@@ -200,7 +218,7 @@ In the *work directory*, look for a file name *HPC_usage_table.txt*, which lists
 16 Username
 ```
 
-This file can be open in Microsoft Excel for easy viewing. Examine the values under the column **Status** . The values can be **COMPLETED**. or **FAILED**. If no **FAILED** values are found and all values are **COMPLETED**, then Phase 1 has finished running successfully and you are ready to move to phase 2.
+This file can be open in Microsoft Excel for easy viewing. Examine the values under the column **Status** . The values can be **COMPLETED**. or **FAILED**. If no **FAILED** values are found and all values are **COMPLETED**, then Phase 1 has finished running successfully and you are ready to move to phase 2. Files generated in Phase1 are listed [here](ChIP-seq-phase1-output-files.md).
 
 ### **Phase 2: Peak calling, differential peak calling, annotations, and motif searches**  
 
