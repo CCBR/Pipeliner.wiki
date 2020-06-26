@@ -1,6 +1,20 @@
 
 
-[TOC]
+# Table of Contents
+
+- [Rawdata files](#rawdata-files)
+- [Sequencing quality and contamination assessments](#sequencing-quality-and-contamination-assessments)
+  - [FastQC](#fastqc)
+  - [FastQScreen](#fastqscreen)
+  - [Kraken/Krona](#krakenkrona)
+- [ChIP quality and replicate concordance assessments](#chip-quality-and-replicate-concordance-assessments)
+  - [Deeptools outputs](#deeptools-outputs)
+  - [ChIP-seq relevant QC](#chip-seq-relevant-qc)
+  - [Multiqc report](#multiqc-report)
+- [Alignment and Visualization files](#alignment-and-visualization-files)
+  - [Bams](#bams)
+  - [Bigwigs](#bigwigs)
+- [Other important files](#other-important-files)
 
 Successful completion of Phase 1 of the ChIPseq tutorial demo data will create the following file/folder structure:
 
