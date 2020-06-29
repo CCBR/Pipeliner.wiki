@@ -37,17 +37,30 @@
 **<sup>1</sup>FastQC:** Andrews, S. (2010). FastQC: a quality control tool for high throughput sequence data. [https://www.bioinformatics.babraham.ac.uk/projects/fastqc/](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 
 **<sup>2</sup>Kraken:** Wood, D. E. and S. L. Salzberg (2014). "Kraken: ultrafast metagenomic sequence classification using exact alignments." Genome Biol 15(3): R46. [http://ccb.jhu.edu/software/kraken/](http://ccb.jhu.edu/software/kraken/)
+
 **<sup>3</sup>Krona:** Ondov, B. D., et al. (2011). "Interactive metagenomic visualization in a Web browser." BMC Bioinformatics 12(1): 385. [https://github.com/marbl/Krona/wiki](https://github.com/marbl/Krona/wiki)
+
 **<sup>4</sup>FastQ Screen:** Wingett, S. and S. Andrews (2018). "FastQ Screen: A tool for multi-genome mapping and quality control." F1000Research 7(2): 1338. [https://www.bioinformatics.babraham.ac.uk/projects/fastq_screen/](https://www.bioinformatics.babraham.ac.uk/projects/fastq_screen/)
+
 **<sup>5</sup>Preseq:** Daley, T. and A.D. Smith (2013). Predicting the molecular complexity of sequencing libraries. Nat Methods 10(4): 325-7. [http://smithlabresearch.org/software/preseq/](http://smithlabresearch.org/software/preseq/)
+
 **<sup>6</sup>NGSQC:** Mendoza-Parra M., et al. (2013). A quality control system for profiles obtained by ChIP sequencing. Nucleic Acids Research 41(21,): e196.
+
 **<sup>7</sup>MultiQC:** Ewels, P., et al. (2016). "MultiQC: summarize analysis results for multiple tools and samples in a single report." Bioinformatics 32(19): 3047-3048. [https://multiqc.info/docs/](https://multiqc.info/docs/)
+
 **<sup>8</sup>Cutadapt:** Martin, M. (2011). "Cutadapt removes adapter sequences from high-throughput sequencing reads." EMBnet 17(1): 10-12. [https://cutadapt.readthedocs.io/en/stable/](https://cutadapt.readthedocs.io/en/stable/)
+
 **<sup>9</sup>BWA:** Li H. and Durbin R. (2009) Fast and accurate short read alignment with Burrows-Wheeler Transform. Bioinformatics 25: 1754-60. [http://bio-bwa.sourceforge.net/bwa.shtml](http://bio-bwa.sourceforge.net/bwa.shtml)
+
 **<sup>10</sup>Picard:** The Picard toolkit. [https://broadinstitute.github.io/picard/](https://broadinstitute.github.io/picard/)
+
 **<sup>11</sup>SAMtools:** Li, H., et al. (2009). "The Sequence Alignment/Map format and SAMtools." Bioinformatics 25(16): 2078-2079. [http://www.htslib.org/doc/samtools.html](http://www.htslib.org/doc/samtools.html)
+
 **<sup>12</sup>MACS:** Zhang, Y., et al. (2008). Model-based Analysis of ChIP-Seq (MACS). Genome Biol 9: R137. [https://github.com/macs3-project/MACS](https://github.com/macs3-project/MACS)
+
 **<sup>13</sup>Bedtools:** Quinlan, A.R. (2014). BEDTools: The Swiss‐Army Tool for Genome Feature Analysis. Current Protocols in Bioinformatics, 47: 11.12.1-11.12.34. [https://bedtools.readthedocs.io/en/latest/index.html](https://bedtools.readthedocs.io/en/latest/index.html)
+
 **<sup>14</sup>ppqt:** Landt S.G., et al. (2012). ChIP-seq guidelines and practices of the ENCODE and modENCODE consortia. Genome Res 22(9): 1813-31. [https://github.com/kundajelab/phantompeakqualtools](https://github.com/kundajelab/phantompeakqualtools)
+
 **<sup>15</sup>deepTools:** Ramírez, F., et al. (2016). [deepTools2: A next Generation Web Server for Deep-Sequencing Data Analysis](http://nar.oxfordjournals.org/content/early/2016/04/12/nar.gkw257.abstract), Nucleic Acids Research, 44(W1), W160-W165.
 
