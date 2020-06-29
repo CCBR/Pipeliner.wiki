@@ -1,8 +1,8 @@
-[Quality control pipeline (phase1)](#quality-control-pipeline-phase-1)
+# Table of Contents
 
-​	[Quality control assessment tools](#quality-control-assessment-tools)
-
-​	[Data processing tools](#data-processing-tools)
+- [Quality control pipeline (phase1)](#quality-control-pipeline-phase-1)
+  - [Quality control assessment tools](#quality-control-assessment-tools)
+  - [Data processing tools](#data-processing-tools)
 
 ## Quality control pipeline (phase 1)
 
