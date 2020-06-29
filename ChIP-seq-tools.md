@@ -35,6 +35,7 @@
 ### References
 
 **<sup>1</sup>FastQC:** Andrews, S. (2010). FastQC: a quality control tool for high throughput sequence data. [https://www.bioinformatics.babraham.ac.uk/projects/fastqc/](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+
 **<sup>2</sup>Kraken:** Wood, D. E. and S. L. Salzberg (2014). "Kraken: ultrafast metagenomic sequence classification using exact alignments." Genome Biol 15(3): R46. [http://ccb.jhu.edu/software/kraken/](http://ccb.jhu.edu/software/kraken/)
 **<sup>3</sup>Krona:** Ondov, B. D., et al. (2011). "Interactive metagenomic visualization in a Web browser." BMC Bioinformatics 12(1): 385. [https://github.com/marbl/Krona/wiki](https://github.com/marbl/Krona/wiki)
 **<sup>4</sup>FastQ Screen:** Wingett, S. and S. Andrews (2018). "FastQ Screen: A tool for multi-genome mapping and quality control." F1000Research 7(2): 1338. [https://www.bioinformatics.babraham.ac.uk/projects/fastq_screen/](https://www.bioinformatics.babraham.ac.uk/projects/fastq_screen/)
