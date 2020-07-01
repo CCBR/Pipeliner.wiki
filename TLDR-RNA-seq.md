@@ -86,7 +86,7 @@ Within **`basename`**, there are additional conventions you must follow. Please 
 
 ## Run Quantification and Quality-control pipeline 
 
-In this section we assume, you have successfully [Lauched Pipeliner]() and [Setup Pipeliner]().
+In this section we assume, you have successfully [Launched Pipeliner]() and [Setup Pipeliner]().
 
 **Step 0.) Select pipeline**  
 To run this pipeline, select **`Quality Control Analysis`** from the `Pipeline` field in the Options section.
