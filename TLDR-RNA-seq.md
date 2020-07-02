@@ -5,7 +5,7 @@ This section contains information for [launching]() Pipeline*r*, [setting up]() 
  - [Quantification and Quality-control pipeline]()
  - [Differential Expression Pipeline]()
 
-## Launch Pipeline*r* 
+## Launch Pipeliner 
 To get started with the tutorial please, login into Biowulf with X11 forwarding enabled:  
 ```sh
 # Step 0. Login
@@ -47,9 +47,9 @@ After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
 
 > _**Please note:**_ If you receive a message stating **`_tkinter.TclError: no display name and no $DISPLAY environment variable`**, this may be due to logging into Biowulf without enabling X11 forwarding. Please see your [FAQ](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq) for more information. 
 
-## Setup Pipeline*r*
+## Setup Pipeliner
 
-In this section we assume, you have successfully [Lauched Pipeliner]().
+In this section we assume, you have successfully [Launched Pipeliner]().
 
 **Step 0.) Enter required fields in Project Information**     
 Please fill out the following required fields: `Project Id` and `Email Address`. 
@@ -86,7 +86,7 @@ Within **`basename`**, there are additional conventions you must follow. Please 
 
 ## Run Quantification and Quality-control pipeline 
 
-In this section we assume, you have successfully [Lauched Pipeliner]() and [Setup Pipeliner]().
+In this section we assume, you have successfully [Launched Pipeliner]() and [Setup Pipeliner]().
 
 **Step 0.) Select pipeline**  
 To run this pipeline, select **`Quality Control Analysis`** from the `Pipeline` field in the Options section.
