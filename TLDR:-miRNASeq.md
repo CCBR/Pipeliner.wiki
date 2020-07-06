@@ -18,11 +18,16 @@ In the rawData directory, create a directory to contain all the FASTQ files. Nav
 * <u>Do not use the terms `sample`, `R1`, or `R2`</u> in the sample name itself.
 * You may use underscores (i.e. `_`) in the filename
 
-In the GUI, follow standard usage to select the miRSeq pipeline and the organism genome of interest. Current supported genomes are hg38 (human) and mm10 (mouse).
+In the GUI, follow standard usage to select the miRSeq pipeline and the organism genome of interest. Current supported genomes are hg38 (human) and mm10 (mouse). Create the working directory as normal and "Initialize Directory." If set up properly, symlinks to the fastq.gz files should be created in the working directory.
 
 ![mirSeq_GUI_launch](Images/miRSeq_Doc/mirseq_gui.png)
 
+## Initial Quality Control
 
+The most up-to-date version of the miRSeq pipeline is labeled `miRSeq_v2.` Do not use the `CAPmirseq-plus` pipeline, as it is no longer maintained.
 
+### Novel miRNA identification
+
+By default, miRDeep2 initially performs alignment of reads to a known microRNA sequence reference, such as those available at [miRBase.org](http://www.mirbase.org). In addition, miRDeeps offers the option to perform identification of novel microRNAs by mapping reads to the reference genome and determining the likelihood of genuine precursor and mature miRNA sequences through folding energy. These calculations can be time- and memory-intensive, but should the user be interested in novel miRNA discovery, we have maintained the ability to perform this function.
 
 
