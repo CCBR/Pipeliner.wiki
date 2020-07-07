@@ -13,8 +13,8 @@
 * [miRDeep2 Outputs](#miRDeep2-Outputs)
     * [Preliminary FASTA conversion](#Preliminary-FASTA-conversion)
     * [miRDeep2 Mapper](#miRDeep2-Mapper)
-    * [miRDeep2: Annotated Reads Only](#miRDeep2:-Annotated-Reads-Only)
-    * [miRDeep2: Novel Read Mapping](#miRDeep2:-Novel-Read-Mapping)
+    * [miRDeep2: Annotated Reads Only](#miRDeep2-Annotated-Reads-Only)
+    * [miRDeep2: Novel Read Mapping](#miRDeep2-Novel-Read-Mapping)
 * [Differential expression](#Differential-expression)
 
 ## Inputs
