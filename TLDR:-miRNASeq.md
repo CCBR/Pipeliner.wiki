@@ -52,3 +52,5 @@ Group2    Group1    0.5      2
 ```
 
 ### Dry run
+
+![mirSeq_Dry_Run1](Images/miRSeq_Doc/mirseq_dryrun1.png)
