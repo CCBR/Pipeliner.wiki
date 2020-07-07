@@ -8,7 +8,7 @@
     * [Adapter trimmed reads](#Adapter-trimmed-reads)
     * [Kraken outputs](#Kraken)
     * [Post-trim FastQC](#Post-trim-FastQC)
-    * [Fastq Screen] (#FastQ-Screen)
+    * [Fastq Screen](#FastQ-Screen)
     * [MultiQC Report](#MultiQC-Report)
 
 ## Inputs
