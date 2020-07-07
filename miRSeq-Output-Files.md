@@ -38,8 +38,8 @@ These are the tab-delimited files created by the user to indicate groups and con
 
 ```
 <WorkingDirectory>
-|
-|
+│
+│
 ├── groups.tab
 ├── contrasts.tab
 ```
@@ -47,9 +47,23 @@ These are the tab-delimited files created by the user to indicate groups and con
 ## Quality Control
 
 ### Pre-trim FastQC
-These files 
-```
+These files are available in the `rawQC` directory and are produced by the first round of FastQC, performed on the reads before adapter trimming.
 
+```
+<WorkingDirectory>
+│
+│
+├── rawQC
+│   ├── Control_1_miRNA_S1.R1_fastqc.html
+│   ├── Control_1_miRNA_S1.R1_fastqc.zip
+│   ├── Control_2_miRNA_S2.R1_fastqc.html
+│   ├── Control_2_miRNA_S2.R1_fastqc.zip
+│   ├── ...
+│   ├── TreatmentB_3_miRNA_S11.R1_fastqc.html
+│   ├── TreatmentB_3_miRNA_S11.R1_fastqc.zip
+│   ├── TreatmentB_4_miRNA_S12.R1_fastqc.html
+│   └── TreatmentB_4_miRNA_S12.R1_fastqc.zip
+├── ...
 ```
 
 ### Adapter trimmed reads
@@ -62,26 +76,73 @@ These files are produced by Cutadapt by trimming the adapter sequences from the 
 ├── trim
 │   ├── Control_1_miRNA_S1.R1.trim.fastq.gz
 │   ├── Control_2_miRNA_S2.R1.trim.fastq.gz
-│   ├── Control_3_miRNA_S3.R1.trim.fastq.gz
-│   ├── Control_4_miRNA_S4.R1.trim.fastq.gz
-│   ├── TreatmentA_1_miRNA_S5.R1.trim.fastq.gz
-│   ├── TreatmentA_2_miRNA_S6.R1.trim.fastq.gz
-│   ├── TreatmentA_3_miRNA_S7.R1.trim.fastq.gz
-│   ├── TreatmentA_4_miRNA_S8.R1.trim.fastq.gz
-│   ├── TreatmentB_1_miRNA_S9.R1.trim.fastq.gz
-│   ├── TreatmentB_2_miRNA_S10.R1.trim.fastq.gz
+│   ├── ...
 │   ├── TreatmentB_3_miRNA_S11.R1.trim.fastq.gz
 │   └── TreatmentB_4_miRNA_S12.R1.trim.fastq.gz
+├── ...
 ```
 
 ### Kraken
+Kraken is a tool for evaluating the degree of contamination in the individual samples and produces html reports for each sample.
+
+```
+<WorkingDirectory>
+│
+│
+├── kraken
+│   ├── Control_1_miRNA_S1.trim.fastq.kraken_bacteria.krona.html
+│   ├── Control_1_miRNA_S1.trim.fastq.kraken_bacteria.taxa.txt
+│   ├── Control_2_miRNA_S2.trim.fastq.kraken_bacteria.krona.html
+│   ├── Control_2_miRNA_S2.trim.fastq.kraken_bacteria.taxa.txt
+│   ├── ...
+│   ├── TreatmentB_4_miRNA_S12.trim.fastq.kraken_bacteria.krona.html
+│   └── TreatmentB_4_miRNA_S12.trim.fastq.kraken_bacteria.taxa.txt
+├── ...
+```
 
 ### Post-trim FastQC
+FastQC is also performed after adapter trimming to evaluate the quality of the reads without appended adapter sequences. It also includes two files containing the read length statistics. These results are available in the QC directory.
 
+```
+<WorkingDirectory>
+│
+│
+├── QC
+│   ├── Control_1_miRNA_S1.R1.trim_fastqc.html
+│   ├── Control_1_miRNA_S1.R1.trim_fastqc.zip
+│   ├── Control_2_miRNA_S2.R1.trim_fastqc.html
+│   ├── ...
+│   ├── readlength.err
+│   ├── readlength.txt
+│   ├── ...
+│   ├── TreatmentB_3_miRNA_S11.R1.trim_fastqc.html
+│   ├── TreatmentB_3_miRNA_S11.R1.trim_fastqc.zip
+│   ├── TreatmentB_4_miRNA_S12.R1.trim_fastqc.html
+│   └── TreatmentB_4_miRNA_S12.R1.trim_fastqc.zip
+├── ...
+```
 ### FastQ Screen
 
 ### MultiQC Report
+The MultiQC report, which compiles all the results of the different QC programs into a single html report, is in the Reports directory.
 
+```
+├── Reports
+│   ├── ...
+│   ├── multiqc_data
+│   │   ├── multiqc_data.json
+│   │   ├── multiqc_fastqc.txt
+│   │   ├── multiqc_fastq_screen.txt
+│   │   ├── multiqc_general_stats.txt
+│   │   ├── multiqc.log
+│   │   └── multiqc_sources.txt
+│   ├── multiqc_report.html
+│   ├── ...
+│   └── ...
+├── ...
+
+```
+ 
 ## miRDeep2 Outputs
 
 ### Preliminary FASTA conversion
@@ -106,6 +167,8 @@ Many of these files are produced by Pipeliner in order to run the pipeline to co
 ├── HPC_usage_table.txt
 ├── pairs
 ├── pipeline_ctrl.sh
+├── Reports
+│   └── ...
 ├── run.json
 ├── samples
 ├── Scripts
