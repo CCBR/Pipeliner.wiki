@@ -96,6 +96,9 @@ These files are produced by Cutadapt by trimming the adapter sequences from the 
 Coming soon!
 
 ## Miscellaneous outputs from the Pipeliner Snakemake
+Many of these files are produced by Pipeliner in order to run the pipeline to completion.
+
+```
 <WorkingDirectory>
 |
 |
@@ -111,3 +114,4 @@ Coming soon!
 │   └── ...
 ├── Snakefile
 └── submit_slurm.sh
+```
