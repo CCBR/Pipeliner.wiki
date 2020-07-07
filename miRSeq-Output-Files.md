@@ -1,12 +1,15 @@
 # Table of Contents
 
-* [Initial input files](#Initial-input-files)
-* [Input tab files](#Input-tab-files)
+* Inputs
+    * [Initial input files](#Initial-input-files)
+    * [Input tab files](#Input-tab-files)
 
-## Initial input files
+## Inputs
+### Initial input files
+These files are generated during the `Initialize Directory` and are linked from the rawdata directory.
 
 ```
-WorkingDirectory
+<WorkingDirectory>
 |
 |
 ├── Control_1_miRNA_S1.R1.fastq.gz -> /data/CCBR_Pipeliner/testdata/mirseq/fastq/Control_1_miRNA_S1.R1.fastq.gz
@@ -17,9 +20,11 @@ WorkingDirectory
 ├── TreatmentB_4_miRNA_S12.R1.fastq.gz -> /data/CCBR_Pipeliner/testdata/mirseq/fastq/TreatmentB_4_miRNA_S12.R1.fastq.gz
 ```
 
-## Input tab files 
+### Input tab files 
+These are the tab-delimited files created by the user to indicate groups and contrasts
 
-```WorkingDirectory
+```
+<WorkingDirectory>
 |
 |
 ├── groups.tab
