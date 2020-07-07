@@ -3,7 +3,7 @@
 * [Inputs](#Inputs)
     * [Initial input files](#Initial-input-files)
     * [Input tab files](#Input-tab-files)
-* [Quality Control)(#Quality-Control)
+* [Quality Control](#Quality-Control)
     * [Pre-trim FastQC](#Pre-trim-FastQC)
     * [Adapter trimmed reads](#Adapter-trimmed-reads)
     * [Kraken outputs](#Kraken)
