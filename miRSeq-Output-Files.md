@@ -47,8 +47,32 @@ These are the tab-delimited files created by the user to indicate groups and con
 ## Quality Control
 
 ### Pre-trim FastQC
+These files 
+```
+
+```
 
 ### Adapter trimmed reads
+These files are produced by Cutadapt by trimming the adapter sequences from the read sequences.
+
+```
+<WorkingDirectory>
+|
+|
+├── trim
+│   ├── Control_1_miRNA_S1.R1.trim.fastq.gz
+│   ├── Control_2_miRNA_S2.R1.trim.fastq.gz
+│   ├── Control_3_miRNA_S3.R1.trim.fastq.gz
+│   ├── Control_4_miRNA_S4.R1.trim.fastq.gz
+│   ├── TreatmentA_1_miRNA_S5.R1.trim.fastq.gz
+│   ├── TreatmentA_2_miRNA_S6.R1.trim.fastq.gz
+│   ├── TreatmentA_3_miRNA_S7.R1.trim.fastq.gz
+│   ├── TreatmentA_4_miRNA_S8.R1.trim.fastq.gz
+│   ├── TreatmentB_1_miRNA_S9.R1.trim.fastq.gz
+│   ├── TreatmentB_2_miRNA_S10.R1.trim.fastq.gz
+│   ├── TreatmentB_3_miRNA_S11.R1.trim.fastq.gz
+│   └── TreatmentB_4_miRNA_S12.R1.trim.fastq.gz
+```
 
 ### Kraken
 
@@ -70,3 +94,20 @@ These are the tab-delimited files created by the user to indicate groups and con
 
 ## Differential expression
 Coming soon!
+
+## Miscellaneous outputs from the Pipeliner Snakemake
+<WorkingDirectory>
+|
+|
+├── cluster.json
+├── HPC_usage_table.txt
+├── pairs
+├── pipeline_ctrl.sh
+├── run.json
+├── samples
+├── Scripts
+│   └── ...
+├── slurmfiles
+│   └── ...
+├── Snakefile
+└── submit_slurm.sh
