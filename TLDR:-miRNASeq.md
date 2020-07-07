@@ -51,6 +51,20 @@ The `contrasts.tab` file contains the comparisons to be made by differential exp
 Group2    Group1    0.5      2
 ```
 
-### Dry run
+### Dry Run
 
-![mirSeq_Dry_Run1](Images/miRSeq_Doc/mirseq_dryrun1.png)
+After setting up the data directory, the working directory, the `groups.tab` file, and the `contrasts.tab` file, click the `Dry Run` button. This will launch a preliminary pipeline check to ensure that all necessary files are present and accessible. A new window will open showing the steps that will be run in the pipeline.
+
+![miRSeq_Dry_Run1](Images/miRSeq_Doc/mirseq_dryrun1.png)
+
+Scroll to the end of the dry run to confirm that the process names and number of processes run are identical at the beginning and end.
+
+![miRSeq_Dry_Run2](Images/miRSeq_Doc/mirseq_dryrun2.png)
+
+### Run the miRSeq Pipeliner
+
+If the dry run checks out, click the `Run` button. This produces the following popup:
+
+![miRSeq_pipe_launch](Images/miRSeq_Doc/mirseq_run_launch.png)
+
+Click `OK` to launch the pipeline. Users will be notified by email when the run is completed.
