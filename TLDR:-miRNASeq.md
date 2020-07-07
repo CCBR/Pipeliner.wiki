@@ -55,7 +55,7 @@ Group2    Group1    0.5      2
 
 After setting up the data directory, the working directory, the `groups.tab` file, and the `contrasts.tab` file, click the `Dry Run` button. This will launch a preliminary pipeline check to ensure that all necessary files are present and accessible. A new window will open showing the steps that will be run in the pipeline. Scroll to the end of the dry run to confirm that the process names and number of processes run are identical at the beginning and end.
 
-
+|Top of Dry Run|End of Dry Run|
 |--------------|--------------|
 |![miRSeq_Dry_Run1](Images/miRSeq_Doc/mirseq_dryrun1.png) |![miRSeq_Dry_Run2](Images/miRSeq_Doc/mirseq_dryrun2.png)|
 
