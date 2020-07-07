@@ -5,49 +5,49 @@ This section contains information for [launching]() Pipeline*r*, [setting up]() 
  - [Quantification and Quality-control pipeline]()
  - [Differential Expression Pipeline]()
 
-## Launch Pipeliner 
+## Launch Pipeline*r* 
 To get started with the tutorial please, login into Biowulf with X11 forwarding enabled:  
 ```sh
 # Step 0. Login
 ssh -Y $USER@biowulf.nih.gov
 ```
-X11 is needed to instantiate Pipeliner's Tkinter-based graphical user interface.
+X11 is needed to instantiate Pipeline*r*'s Tkinter-based graphical user interface.
 
-Although it is not required, we recommend running Pipeliner from an interactive node. This will speed up certain steps that require some overhead later like dry-running the pipeline. You can get an interactive node on Biowulf by running the following command.
+Although it is not required, we recommend running Pipeline*r* from an interactive node. This will speed up certain steps that require some overhead later like dry-running the pipeline. You can get an interactive node on Biowulf by running the following command.
 ```sh
 # Recommended Step
 sinteractive --mem=16g --cpus-per-task=4
 ```
 
-To see a complete listing of available Pipeliner modules on Biowulf, please run the following command:
+To see a complete listing of available Pipeline*r* modules on Biowulf, please run the following command:
 ```sh
 # Optional Step
 module avail
 ```
-We recommend running the latest version of Pipeliner. In this tutorial, we will be using `ccbrpipeliner/4.0.2`. Please note that we use [semantic versioning](https://semver.org/) for each of our releases so version major versions will not be compatible with each other (i.e. `3.0` is not compatible with `4.0`). Please keep a note of the Pipeliner version that you are using for all of your analysis needs.
+We recommend running the latest version of Pipeline*r*. In this tutorial, we will be using `ccbrpipeliner/4.0.2`. Please note that we use [semantic versioning](https://semver.org/) for each of our releases so version major versions will not be compatible with each other (i.e. `3.0` is not compatible with `4.0`). Please keep a note of the Pipeline*r* version that you are using for all of your analysis needs.
 
 As previously mentioned, we will be using `4.0.2`. Please load that module into your environment:
 ```sh
-# Step 1.) Load Pipeliner
+# Step 1.) Load Pipeline*r*
 module load ccbrpipeliner/4.0.2
 ```
-Loading Pipeliner will add all of its dependencies and executables into your `$PATH`.
+Loading Pipeline*r* will add all of its dependencies and executables into your `$PATH`.
 
 > _**Please note:**_ If you do not give an exact version, the default version will be loaded into your environment. The default version is not guaranteed to stay the same so it is generally better to explicitly provide an exact version to load.
 
-You are now ready to start Pipeliner's graphical user interface. To start the GUI, please run the following command:
+You are now ready to start Pipeline*r*'s graphical user interface. To start the GUI, please run the following command:
 ```sh
-# Step 2.) Launch Pipeliner
+# Step 2.) Launch Pipeline*r*
 ccbrpipe.sh
 ```
-After running `ccbrpipe.sh`, you should now see Pipeliner's user interface:
+After running `ccbrpipe.sh`, you should now see Pipeline*r*'s user interface:
 <p align="center">
  <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/gui_open.png" width="50%" height="50%"/>
 </p>
 
 > _**Please note:**_ If you receive a message stating **`_tkinter.TclError: no display name and no $DISPLAY environment variable`**, this may be due to logging into Biowulf without enabling X11 forwarding. Please see your [FAQ](https://github.com/CCBR/Pipeliner/wiki/7.-FAQ#faq) for more information. 
 
-## Setup Pipeliner
+## Setup Pipeline*r*
 
 In this section we assume, you have successfully [Launched Pipeliner]().
 
@@ -66,7 +66,7 @@ _To run the pipeline, you will need to provide two PATHS:_
  1. `Data Directory`: an existing PATH on the filesystem to your raw data (i.e. FASTQ files)
     - Files must adhere to our naming convention. Please see the rules below for naming your files.  
  2. `Working Directory`: PATH to the analysis output 
-    - If this is your first time running the pipeline for a given set of samples, this should be a new PATH on the filesystem (i.e. Pipeliner will create this folder when selecting `Initialize Directory` and copy over its required resources into this PATH). If you are carrying on your analysis, this will be the same directory you initialized in a previous run of Pipeliner.
+    - If this is your first time running the pipeline for a given set of samples, this should be a new PATH on the filesystem (i.e. Pipeline*r* will create this folder when selecting `Initialize Directory` and copy over its required resources into this PATH). If you are carrying on your analysis, this will be the same directory you initialized in a previous run of Pipeline*r*.
 
 <p align="center">
  <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/select_init.png" width="50%" height="50%"/>
