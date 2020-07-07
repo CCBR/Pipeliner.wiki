@@ -23,8 +23,8 @@ These files are generated during the `Initialize Directory` and are linked from 
 
 ```
 <WorkingDirectory>
-|
-|
+│
+│
 ├── Control_1_miRNA_S1.R1.fastq.gz -> /data/CCBR_Pipeliner/testdata/mirseq/fastq/Control_1_miRNA_S1.R1.fastq.gz
 ├── Control_2_miRNA_S2.R1.fastq.gz -> /data/CCBR_Pipeliner/testdata/mirseq/fastq/Control_2_miRNA_S2.R1.fastq.gz
 ├── ...
@@ -71,8 +71,8 @@ These files are produced by Cutadapt by trimming the adapter sequences from the 
 
 ```
 <WorkingDirectory>
-|
-|
+│
+│
 ├── trim
 │   ├── Control_1_miRNA_S1.R1.trim.fastq.gz
 │   ├── Control_2_miRNA_S2.R1.trim.fastq.gz
@@ -122,11 +122,41 @@ FastQC is also performed after adapter trimming to evaluate the quality of the r
 ├── ...
 ```
 ### FastQ Screen
+FastQ Screen is run twice, with different configuration files. The results for the first run are stored in the `FQscreen` directory and perform a preliminary mapping to identify likely species from which the reads were obtained. The second run is stored in the `FQscreen2` directory and aligns the reads to ribosomal and UniVec sequences.
+
+```
+<WorkingDirectory>
+│
+│
+├── FQscreen
+│   ├── Control_1_miRNA_S1.R1.trim_screen.html
+│   ├── Control_1_miRNA_S1.R1.trim_screen.png
+│   ├── Control_1_miRNA_S1.R1.trim_screen.txt
+│   ├── Control_2_miRNA_S2.R1.trim_screen.html
+│   ├── Control_2_miRNA_S2.R1.trim_screen.png
+│   ├── Control_2_miRNA_S2.R1.trim_screen.txt
+│   ├── ...
+│   ├── TreatmentB_4_miRNA_S12.R1.trim_screen.html
+│   ├── TreatmentB_4_miRNA_S12.R1.trim_screen.png
+│   └── TreatmentB_4_miRNA_S12.R1.trim_screen.txt
+├── FQscreen2
+│   ├── Control_1_miRNA_S1.R1.trim_screen.html
+│   ├── Control_1_miRNA_S1.R1.trim_screen.png
+│   ├── Control_1_miRNA_S1.R1.trim_screen.txt
+│   ├── ...
+│   ├── TreatmentB_4_miRNA_S12.R1.trim_screen.html
+│   ├── TreatmentB_4_miRNA_S12.R1.trim_screen.png
+│   └── TreatmentB_4_miRNA_S12.R1.trim_screen.txt
+├── ...
+```
 
 ### MultiQC Report
 The MultiQC report, which compiles all the results of the different QC programs into a single html report, is in the Reports directory.
 
 ```
+<WorkingDirectory>
+│
+│
 ├── Reports
 │   ├── ...
 │   ├── multiqc_data
