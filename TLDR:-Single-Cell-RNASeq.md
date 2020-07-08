@@ -67,5 +67,17 @@ Group2    Group1
 #### CITESeq
 CITESeq is a recent addition to single-cell technologies where antibody capture is used in conjunction with scRNASeq. This allows for more direct correlation to traditional cell sorting techniques, where surface markers are used to identify cells. By selecting this option, it retrieves the CITESeq data from the h5 object and performs relevant scaling and normalization, per [Seurat recommendations](https://satijalab.org/seurat/v3.1/multimodal_vignette.html).
 
+### Dry run
+After setting up the data directory, the working directory, the groups.tab file, the contrasts.tab file, and all necessary options, click the `Dry Run` button. This will launch a preliminary pipeline check to ensure that all necessary files are present and accessible. A new window will open showing the steps that will be run in the pipeline. Scroll to the end of the dry run to confirm that the process names and number of processes run are identical at the beginning and end.
 
+|Top of Dry Run|End of Dry Run|
+|--------------|--------------|
+|![scRNASeq_Dry_Run1](Images/scRNASeq_Doc/scrnaseq_dryRun1.png) |![scRNASeq_Dry_Run2](Images/scRNASeq_Doc/scrnaseq_dryRun2.png)|
 
+### Run the scRNASeq Pipeliner
+
+If the dry run checks out, click the `Run` button. This produces the following popup:
+
+![scRNASeq_pipe_launch](Images/scRNASeq_Doc/scrnaseq_pipe_launch.png)
+
+Click `OK` to launch the pipeline. Users will be notified by email when the run is completed.
