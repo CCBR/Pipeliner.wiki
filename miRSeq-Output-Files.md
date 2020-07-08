@@ -250,7 +250,84 @@ If the user has opted to <u>not</u> identify novel microRNAs, the collapsed FAST
 ├── ...
 ```
 
-### miRDeep2: Novel Read Mapping
+### miRDeep2: Novel miRNA Alignment
+If the user has opted to have miRDeep2 identify novel miRNAs, several additional outputs are generated, including 
+* Novel hairpin and mature FASTA references, which are stored in the `fasta` directory
+* Alignments to the annotated miRBase reference in `mirdeep2_1p`
+* Alignments to the novel reference sequences in `mirdeep2_2p`
+* Counts for annotated and novel reference sequences in `mirdeep2_results`
+
+
+```
+<WorkingDirectory>
+│
+│
+├── fasta
+│   ├── collapsed_trim.fa
+│   ├── ...
+│   ├── novel_hairpin.fa
+│   ├── novel_mature.fa
+│   ├── ...
+│   ├── TreatmentB_3_miRNA_S11.trimfasta.done
+│   ├── TreatmentB_4_miRNA_S12.trimfasta.done
+│   └── trim.tar.gz
+├── mirdeep2_1p
+│   ├── dir_prepare_signature1594151705
+│   │   ├── mature_vs_precursors.arf
+│   │   ├── mature_vs_precursors.bwt
+│   │   ├── precursors.ebwt.1.ebwt
+│   │   ├── precursors.ebwt.2.ebwt
+│   │   ├── ...
+│   │   ├── signature_unsorted.arf.tmp
+│   │   └── signature_unsorted.arf.tmp2
+│   ├── error_07_07_2020_t_15_43_26.log
+│   ├── expression_07_07_2020_t_15_43_26.html
+│   ├── expression_analyses
+│   │   └── expression_analyses_07_07_2020_t_15_43_26
+│   │       ├── bowtie_mature.out
+│   │       ├── bowtie_reads.out
+│   │       ├── collapsed_trim.fa.converted
+│   │       ├── collapsed_trim.fa_mapped.arf
+│   │       ├── ...
+│   │       └── rna.ps
+│   ├── mirna_results_07_07_2020_t_15_43_26
+│   │   ├── known_mature_07_07_2020_t_15_43_26_score-50_to_na.bed
+│   │   ├── known_mature_07_07_2020_t_15_43_26_score-50_to_na.fa
+│   │   ├── ...
+│   │   ├── novel_star_07_07_2020_t_15_43_26_score-50_to_na.bed
+│   │   └── novel_star_07_07_2020_t_15_43_26_score-50_to_na.fa
+│   ├── miRNAs_expressed_all_samples_1p.txt
+│   ├── pdfs_07_07_2020_t_15_43_26
+│   │   ├── chr10_23178.pdf
+│   │   ├── chr10_23253.pdf
+│   │   ├── ...
+│   │   └── chrY_45431.pdf
+│   ├── result_07_07_2020_t_15_43_26.bed
+│   ├── result_07_07_2020_t_15_43_26.csv
+│   └── result_07_07_2020_t_15_43_26.html
+├── mirdeep2_2p
+│   ├── expression_1594185150.html
+│   ├── expression_analyses
+│   │   └── expression_analyses_1594185150
+│   │       ├── bowtie_mature.out
+│   │       ├── bowtie_reads.out
+│   │       ├── collapsed_trim.fa.converted
+│   │       ├── collapsed_trim.fa_mapped.arf
+│   │       ├── ...
+│   │       ├── novel_mature.fa_mapped.bwt
+│   │       ├── precursor.converted
+│   │       ├── read_occ
+│   │       └── rna.ps
+│   ├── novel_miRNAs_expressed_all_samples_2p.txt
+│   └── pdfs_1594185150
+│       ├── chr10_23178.pdf
+│       ├── chr10_23253.pdf
+│       ├── ...
+├── ...
+├── mirdeep2_results
+│   ├── annotatedCounts.txt
+│   └── novelCounts.txt
+```
 
 ## Differential expression
 Coming soon!
