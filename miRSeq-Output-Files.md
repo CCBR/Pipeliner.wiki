@@ -176,10 +176,79 @@ The MultiQC report, which compiles all the results of the different QC programs 
 ## miRDeep2 Outputs
 
 ### Preliminary FASTA conversion
+miRDeep2 operates on FASTA files, while the trimmed data is in FASTQ format. The files are converted to FASTA format using the FASTX-toolkit and compressed for storage [after they are utilized](#mirdeep2-mapper). The conversion is logged for the Snakemake program using file flags.
+
+```
+<WorkingDirectory>
+│
+│
+├── fasta
+│   ├── ...
+│   ├── Control_1_miRNA_S1.trimfasta.done
+│   ├── Control_2_miRNA_S2.trimfasta.done
+│   ├── ...
+│   ├── TreatmentB_3_miRNA_S11.trimfasta.done
+│   ├── TreatmentB_4_miRNA_S12.trimfasta.done
+│   └── ...
+├── ...
+```
 
 ### miRDeep2 Mapper
+miRDeep2 performs a preliminary mapping prior to alignment to create a single collapsed FASTA file containing all the reads. This requires the creation of said FASTA file and a mapping config file containing sample abbreviations.  It then performs alignment with Bowtie 1 to the reference genome and the output is stored as `trimmed.arf` in the working directory. Since the raw FASTA files are no longer necessary, they are compressed into a `.tar.gz` file.
+
+```
+<WorkingDirectory>
+│
+│
+├── ...
+├── fasta
+│   ├── collapsed_trim.fa
+│   ├── ...
+│   └── trim.tar.gz
+├── ...
+├── mirdeep_config.txt
+├── ...
+└── trimmed.arf
+```
 
 ### miRDeep2: Annotated Reads Only
+If the user has opted to <u>not</u> identify novel microRNAs, the collapsed FASTA file is aligned with Bowtie against the annotated precursor and mature microRNA sequences from miRBase, and the results are stored in a counts file in the directory `mirdeep2_out`. The final results, with the assigned sample names, are stored in `mirdeep2_results/annotated_counts.txt`.
+
+```
+<WorkingDirectory>
+│
+│
+├── mirdeep2_out
+│   ├── expression_<stamp>.html
+│   ├── expression_analyses
+│   │   └── expression_analyses_<stamp>
+│   │       ├── bowtie_mature.out
+│   │       ├── bowtie_reads.out
+│   │       ├── collapsed_trim.fa.converted
+│   │       ├── collapsed_trim.fa_mapped.arf
+│   │       ├── collapsed_trim.fa_mapped.bwt
+│   │       ├── expression_1594075822.html
+│   │       ├── mature2hairpin
+│   │       ├── mature.converted
+│   │       ├── mature.fa_mapped.arf
+│   │       ├── mature.fa_mapped.bwt
+│   │       ├── miRBase.mrd
+│   │       ├── miRNA_expressed.csv
+│   │       ├── miRNA_not_expressed.csv
+│   │       ├── miRNA_precursor.1.ebwt
+│   │       ├── miRNA_precursor.2.ebwt
+│   │       ├── miRNA_precursor.3.ebwt
+│   │       ├── miRNA_precursor.4.ebwt
+│   │       ├── miRNA_precursor.rev.1.ebwt
+│   │       ├── miRNA_precursor.rev.2.ebwt
+│   │       ├── precursor.converted
+│   │       ├── read_occ
+│   │       └── rna.ps
+│   └── miRNAs_expressed_all_samples.txt
+├── mirdeep2_results
+│   └── annotated_counts.txt
+├── ...
+```
 
 ### miRDeep2: Novel Read Mapping
 
@@ -187,7 +256,7 @@ The MultiQC report, which compiles all the results of the different QC programs 
 Coming soon!
 
 ## Miscellaneous outputs from the Pipeliner Snakemake
-Many of these files are produced by Pipeliner in order to run the pipeline to completion.
+Many of these files are produced by Pipeliner in order to run the pipeline to completion or as background outputs.
 
 ```
 <WorkingDirectory>
