@@ -7,9 +7,9 @@
 ## Software
 |Package name|Version|Usage|Reference|
 |------------|-------|-----|-----------|
-|Seurat|3.0.1|Primary backbone for <\n>testing|[1](#1) |
+|Seurat|3.0.1|Primary backbone for <\n>testing|[1](#ref1) |
 
 
 ##### References
 
-####### <sup>1</sup>
+<a name=ref1><sup>1</sup></a>
