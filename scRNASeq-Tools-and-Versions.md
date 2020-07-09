@@ -10,7 +10,7 @@
 |------------|-------|-----|-----------|
 |R|3.6.1|Primary framework and programming language for data processing|[1](#ref1)|
 |Seurat|3.1.4|Primary program for processing single cell data|[2](#ref2), [3](#ref3)|
-|Routliers|0.0.0.3|R package for identifying outliers via median absolute deviation|[4](#ref4)|
+|Routliers|0.0.0.3|R package for identifying outliers via median absolute deviation|[4](#ref4),[4](#ref5),[4](#ref6)|
 |SCTransform|-|-|-|
 |URD|-|-|-|
 |UMAP|-|-|-|
@@ -33,4 +33,8 @@
 
 <a name=ref3><sup>3</sup></a> Butler, Hoffman, _et al._, 2018. "Integrating single-cell transcriptomic data across different conditions, technologies, and species." _Nat. Biotechnol._ 36: 411-420. [doi: 10.1038/nbt.4096](https://doi.org/10.1038/nbt.4096)
 
-<a name=ref
+<a name=ref4><sup>4</sup></a> Leys, Ley, _et al._, 2013. "Detecting outliers: Do not use standard deviation around the mean, use absolute deviation around the median." _J. Exp. Soc. Psychol._ 49(4): 764-766 [doi: 10.1016/j.jesp.2013.03.013](https://doi.org/10.1016/j.jesp.2013.03.013)
+
+<a name=ref5><sup>5</sup></a> Leys, Klein, _et al._, 2018. "Detecting multivariate outliers: Use a robust variant of the Mahalanobis distance." _J. Exp. Soc. Psychol._ 74: 150-156 [doi: 10.1016/j.jesp.2017.09.011](https://doi.org/10.1016/j.jesp.2017.09.011)
+
+<a name=ref6><sup>6</sub></a> Delecre and Klein. 2019. "Routliers: Robust Outliers Detection." https://CRAN.R-project.org/package=Routliers.
