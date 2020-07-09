@@ -4,9 +4,11 @@
     * [Input tab files](#input-tab-files)
 * [Single Sample Quality Control](#single-sample-quality-control)
     * [Filtered sample outputs](#filtered-sample-outputs)
+    * [Quality control reports](#quality-control-reports)
 * [Multisample Outputs](#multisample-outputs)
 
 ## Input Files
+
 ### Initial input files
 The initial input files are obtained from the raw data directory during the `Initialize Directory` step.
 
@@ -38,7 +40,7 @@ These are the tab-delimited files created by the user to indicate groups and con
 ## Single Sample Quality Control
 
 ### Filtered Sample Outputs
-
+For each sample, an RDS file containing a Seurat object is exported for both pre- and post-doublet removal. Flag files are also exported to indicate progress to the Snakemake pipeline.
 
 ```
 ├── filtered
@@ -46,25 +48,19 @@ These are the tab-delimited files created by the user to indicate groups and con
 │   ├── sample1_NR.rds
 │   ├── sample1_R_doublets.rds
 │   ├── sample1_R.rds
-│   ├── sample2_NR_doublets.rds
-│   ├── sample2_NR.rds
-│   ├── sample2_R_doublets.rds
-│   └── sample2_R.rds
+│   ├── ...
 ├── flags
 │   ├── sample1_NR.txt
-│   ├── sample1_R.txt
-│   ├── sample2_NR.txt
-│   └── sample2_R.txt
+│   ├── ...
 ```
 
 ### Quality control reports
+The QC run for each sample produces a number of image outputs that indicate the quality of the sample and show how many cells were removed for each justification (e.g. low number of unique genes). These images and statistics are compiled into a single html report for each sample.
 
 ```
 ├── QC
 │   ├── QC_Report_sample1_NR.html
-│   ├── QC_Report_sample1_R.html
-│   ├── QC_Report_sample2_NR.html
-│   ├── QC_Report_sample2_R.html
+│   ├── ...
 │   ├── sample1_NR
 │   │   └── images
 │   │       ├── cellAnnotUMAP_BP_encode_sample1_NR.pdf
@@ -91,6 +87,7 @@ These are the tab-delimited files created by the user to indicate groups and con
 ```
 
 ## Multisample Outputs
+After QC is performed on the individual samples, the samples are combined both with and without batch correction. Seurat has named the process of combining samples as "merging" and the process of batch correction as integration. For each contrast, a merged and integrated object is created. 
 
 ```
 ├── integration
@@ -105,7 +102,6 @@ These are the tab-delimited files created by the user to indicate groups and con
 Coming soon
 
 ## Miscellaneous Pipeliner Outputs
-
 
 ```
 <WorkingDirectory>
