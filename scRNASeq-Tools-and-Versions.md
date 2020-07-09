@@ -8,8 +8,15 @@
 |Package name|Version|Usage|Reference|
 |------------|-------|-----|-----------|
 |R|3.6.1|Primary framework and programming language for data processing|[1](#ref1)|
-|Seurat|3.0.1|Primary program for processing single cell data|[2](#ref2), [3](#ref3)|
-
+|Seurat|3.1.4|Primary program for processing single cell data|[2](#ref2), [3](#ref3)|
+|Routliers|-|-|-|
+|SCTransform|-|-|-|
+|URD|-|-|-|
+|UMAP|-|-|-|
+|SingleR|-|-|-|
+|DoubletFinder|-|-|-|
+|ggplot2|-|-|-|
+|SingleR|-|-|-|
 
 ##### References
 
