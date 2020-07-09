@@ -10,7 +10,7 @@
 |------------|-------|-----|-----------|
 |R|3.6.1|Primary framework and programming language for data processing|[1](#ref1)|
 |Seurat|3.1.4|Primary program for processing single cell data|[2](#ref2), [3](#ref3)|
-|Routliers|0.0.0.3|R package for identifying outliers via median absolute deviation|[4](#ref4),[4](#ref5),[4](#ref6)|
+|Routliers|0.0.0.3|R package for identifying outliers via median absolute deviation|[4](#ref4),[5](#ref5),[6](#ref6)|
 |SCTransform|-|-|-|
 |URD|-|-|-|
 |UMAP|-|-|-|
