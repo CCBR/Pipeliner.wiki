@@ -7,7 +7,7 @@
 ## Software
 |Package name|Version|Usage|Reference|
 |------------|-------|-----|-----------|
-|Seurat|3.0.1|Primary backbone for <\n>testing|[1](#ref1) |
+|Seurat|3.0.1|Primary backbone for <br> testing|[1](#ref1) |
 
 
 ##### References
