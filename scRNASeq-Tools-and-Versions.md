@@ -5,18 +5,25 @@
 |mm10|_Mus musculus_|House mouse|Genome Reference Consortium Mouse Build 38
 
 ## Software
+### Data processing
 |Package name|Version|Usage|Reference|
 |------------|-------|-----|-----------|
 |R|3.6.1|Primary framework and programming language for data processing|[1](#ref1)|
 |Seurat|3.1.4|Primary program for processing single cell data|[2](#ref2), [3](#ref3)|
-|Routliers|-|-|-|
+|Routliers|0.0.0.3|R package for identifying outliers via median absolute deviation|[4](#ref4)|
 |SCTransform|-|-|-|
 |URD|-|-|-|
 |UMAP|-|-|-|
 |SingleR|-|-|-|
 |DoubletFinder|-|-|-|
-|ggplot2|-|-|-|
 |SingleR|-|-|-|
+
+### Visualization
+|Package name|Version|Usage|Reference|
+|------------|-------|-----|-----------|
+|ggplot2|-|-|-|
+|Rmarkdown|-|-|-|
+|VennDiagram||-|-|
 
 ##### References
 
@@ -25,3 +32,5 @@
 <a name=ref2><sup>2</sup></a> Stuart, Butler, _et al._, 2019. "Comprehensive Integration of Single-Cell Data." _Cell_ 177 (7): 1888-1902.e21. [doi: 10.1016/j.cell.2019.05.031](https://doi.org/10.1016/j.cell.2019.05.031)
 
 <a name=ref3><sup>3</sup></a> Butler, Hoffman, _et al._, 2018. "Integrating single-cell transcriptomic data across different conditions, technologies, and species." _Nat. Biotechnol._ 36: 411-420. [doi: 10.1038/nbt.4096](https://doi.org/10.1038/nbt.4096)
+
+<a name=ref
