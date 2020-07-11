@@ -11,8 +11,8 @@
 |R|3.6.1|Primary framework and programming language for data processing|[1](#ref1)|
 |Seurat|3.1.4|Primary program for processing single cell data|[2](#ref2), [3](#ref3)|
 |Routliers|0.0.0.3|R package for identifying outliers via median absolute deviation|[4](#ref4),[5](#ref5),[6](#ref6)|
-|SCTransform|Part of Seurat v3.1.4|Used for normalization. This replaces the ScaleData/Normalization from previous versions of Seurat|[7](#ref7)|
-|URD|-|-|-|
+|SCTransform|Included in Seurat v3.1.4|Used for normalization. This replaces the ScaleData/Normalization from previous versions of Seurat|[7](#ref7)|
+|URD|1.1.0|Used to calculate optimal number of principal components through the Marchenko-Pastur law|[8](#ref8)|
 |UMAP|-|-|-|
 |SingleR|-|-|-|
 |DoubletFinder|-|-|-|
@@ -40,3 +40,5 @@
 <a name=ref6><sup>6</sub></a> Delecre and Klein. 2019. "Routliers: Robust Outliers Detection." https://CRAN.R-project.org/package=Routliers.
 
 <a name=ref7><sup>7</sub></a> Hafemeister and Satija. 2019. "Normalization and variance stabilization of single-cell RNA-seq data using regularized negative binomial regression." _Genome Biol._ 20: 296 [doi: 10.1186/s13059-019-1874-1](https://doi.org/10.1186/s13059-019-1874-1)
+
+<a name=ref8><sup>8</sub></a> Farrell, Wang, _et al._ 2018. "Single-cell reconstruction of developmental trajectories during zebrafish embryogenesis." _Science_ 360: 979 [doi: 10.1126/science.aar3131 ](https://doi.org/10.1126/science.aar3131)
