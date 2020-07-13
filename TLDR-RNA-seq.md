@@ -37,7 +37,7 @@ Loading Pipeline*r* will add all of its dependencies and executables into your `
 
 You are now ready to start Pipeline*r*'s graphical user interface. To start the GUI, please run the following command:
 ```sh
-# Step 2.) Launch Pipeline*r*
+# Step 2.) Launch Pipeliner
 ccbrpipe.sh
 ```
 After running `ccbrpipe.sh`, you should now see Pipeline*r*'s user interface:
