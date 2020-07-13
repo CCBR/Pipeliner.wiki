@@ -28,7 +28,7 @@ We recommend running the latest version of Pipeline*r*. In this tutorial, we wil
 
 As previously mentioned, we will be using `4.0.2`. Please load that module into your environment:
 ```sh
-# Step 1.) Load Pipeline*r*
+# Step 1.) Load Pipeliner
 module load ccbrpipeliner/4.0.2
 ```
 Loading Pipeline*r* will add all of its dependencies and executables into your `$PATH`.
