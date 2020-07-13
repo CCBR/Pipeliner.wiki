@@ -1,0 +1,15 @@
+## Reference Genomes
+|Name|Species|Common name|Annotation Version|
+|----|-------|-----------|------------------|
+|hg38|_Homo sapiens_|Human|Genome Reference Consortium Human Build 38|
+|mm10|_Mus musculus_|House mouse|Genome Reference Consortium Mouse Build 38
+
+## Software
+### Quality control
+|Package/Tool|Version|Usage|Reference|
+|------------|-------|-----|---------|
+|FastQC|0.11.5|Preliminary quality control on FASTQ reads before and after adapter trimming|[1](#ref1)|
+
+
+#### References
+<a name=ref1><sup>1</sup></a> Andrews,S. "FastQC: A quality control tool for high throughput sequence data." http://www.bioinformatics.babraham.ac.uk/projects/fastqc/. Version 0.11.5
