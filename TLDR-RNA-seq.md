@@ -133,5 +133,5 @@ Please select the **`Dry-run`** button. This will generate the pipeline's *Snake
   <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/dryrun.png" width="30%" height="30%"/>
 </p>
 
-**Step 4.) Run the pipeline**
+**Step 4.) Run the pipeline**  
 You are now ready to run the pipeline. Please select the **`Run`** button. In a few moments, a pop-up box will appear stating that the job is starting. Please select **`OK`**. 
