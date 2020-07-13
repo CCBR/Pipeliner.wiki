@@ -22,7 +22,7 @@ sinteractive --mem=16g --cpus-per-task=4
 To see a complete listing of available Pipeline*r* modules on Biowulf, please run the following command:
 ```sh
 # Optional Step
-module avail
+module avail ccbrpipeliner
 ```
 We recommend running the latest version of Pipeline*r*. In this tutorial, we will be using `ccbrpipeliner/4.0.2`. Please note that we use [semantic versioning](https://semver.org/) for each of our releases so version major versions will not be compatible with each other (i.e. `3.0` is not compatible with `4.0`). Please keep a note of the Pipeline*r* version that you are using for all of your analysis needs.
 
