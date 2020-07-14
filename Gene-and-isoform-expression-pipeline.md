@@ -57,7 +57,7 @@ This section offers a tutorial that you can follow along on Biowulf. We have pro
 
 This section provides step-by-step instructions for setting up the first pipeline (Quantification and Quality-control pipeline) and a brief description of the pipeline's output files and directories. We assume that you have already successfully launched the GUI. If not, please see [Launch Pipeliner](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#quick-start). 
 
-**About the Demo Dataset**  
+#### About the Demo Dataset  
 We have provided a test dataset that you can use to follow along with this tutorial. The raw data for this demo resides in `/data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/`. This demo dataset consists of 24 paired-end FastQ files for 12 samples, originating from a human cell-line. Libraries were constructed with a poly-A selection library preparation kit. There are three groups each with 4 replicates: `Cntrl`, `TgA`, and `TgB`. The `Cntrl` samples represent a baseline biological state while `TgA` and `TgB` samples represent the same cell-line after the treatment of two drugs: `A` and `B`.  
 Here is a listing of all the samples in the demo dataset:
 ```bash 
@@ -95,10 +95,10 @@ Pipeliner expects input files to follow a specific naming convention: `<sampleNa
 
 Before you can run the expression pipeline, there are a few key pieces of information that must be provided.
 
-**Step 0. Fill out the `Project Information` section**  
+#### Step 0. Fill out the `Project Information` section   
 This section contains three fields: `Project Id`, `Email address`, `Flow Cell ID`. For this demo, you can set _Project Id_ to `project`. This will be the name of the pipeline's master job. Please enter your email address in the `Email address` field.
 
-**Step 1. Select the correct Pipeline Family**  
+#### Step 1. Select the correct Pipeline Family    
 Please select **`rnaseq`** from the pipeline family drop-down menu.
 
 <p align="center">
@@ -107,7 +107,7 @@ Please select **`rnaseq`** from the pipeline family drop-down menu.
 
 > _**Please note:**_ The `scrnaseq` option is for single-cell data. This tutorial and pipeline are for bulk RNA-seq. To run the single-cell RNA-seq pipeline, please see its documentation.
 
-**Step 2. Select the Reference Genome**  
+#### Step 2. Select the Reference Genome   
 As mentioned above, these samples originate from a human cell-line. Please select `hg38` from the `Genome` drop-down menu.
 <p align="center">
     <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/refgenome.png" width="50%" height="50%"/>
@@ -115,7 +115,7 @@ As mentioned above, these samples originate from a human cell-line. Please selec
 
 > _**Please Note:**_ If you select a reference genome that is not supported by the pipeline, a pop-up box will notify you.
 
-**Step 3. Select your Data Directory**   
+#### Step 3. Select your Data Directory   
 If you are following along with this tutorial, you can use the included demo dataset. Please select the **`Open Directory`** button and navigate to the following path in the pop-up box:  
 ```
 /data/CCBR_Pipeliner/testdata/rnaseq/expression_demo/
@@ -125,21 +125,19 @@ Once you have pointed-to or navigated to the directory above, select **`OK`**. Y
     <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/found_data.png" width="50%" height="50%"/>
 </p>
 
-**Step 3. Select your Working Directory**  
+#### Step 4. Select your Working Directory   
 You are now ready to select your working directory. This is where all of the pipeline's output files will be created. In this tutorial, I set the working directory to `/scratch/demo/rnaseq`, but you could set it to another location like `/scratch/demo/yourUserName/`. The only pre-requisite is that this directory should not exist. The process very similar to the step above except, you will point to a directory that does not exist on the filesystem.
 
-**Step 4. Initialize your Working Directory**   
-
+#### Step 5. Initialize your Working Directory    
 In this step, we will initialize or create the Working Directory defined in the step above. Please select the **`Initialize Directory`** button. During this step, the required resources to run the pipeline are copied into the working directory. After a few moments, you should receive a notification stating the directory was successfully initialized:
 <p align="center">
     <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/select_init.png" width="50%" height="50%"/>
 </p>
 
-**Step 5. Select the Pipeline**  
-
+#### Step 6. Select the Pipeline   
 You are now ready to select the Quantification and Quality-control Pipeline. In the options section, please select **`Quality Control Analysis`** from the `Pipeline` field.
 
-**Step 6. Load Group Information**  
+#### Step 7. Load Group Information  
 In the options, you will need to provide group information for each sample. Select **`Set Groups`** from the `Sample Information` section. Paste the group information below into the pop-up box and click **`save`**.  
 
 Example `groups.tab` file
@@ -158,7 +156,7 @@ TreatmentB_S72	TgB	TgB_3
 TreatmentB_S73	TgB	TgB_4
 ```
 
-**Step 7. Dry-run the pipeline**  
+#### Step 8. Dry-run the pipeline   
 Please select the **`Dry-run`** button. This will generate the pipeline's *Snakefile*, *run.json*, and it will dry run the pipeline.
 
 <p float="left" align="center">
@@ -166,7 +164,7 @@ Please select the **`Dry-run`** button. This will generate the pipeline's *Snake
   <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/dryrun.png" width="30%" height="30%"/>
 </p>
 
-**Step 8. Run the pipeline**   
+#### Step 9. Run the pipeline   
 You are now ready to run the Quantification and Quality-control pipeline! Please select the **`Run`** button. In a few moments, a pop-up box will appear stating that the job is starting. Please select **`OK`**.
 
 <p align="center">
