@@ -10,11 +10,11 @@
 |------------|-------|-----|-----------|
 |R|3.6.1|Primary framework and programming language for data processing|[1](#ref1)|
 |Seurat|3.1.4|Primary program for processing single cell data|[2](#ref2), [3](#ref3)|
-|Routliers|0.0.0.3|R package for identifying outliers via median absolute deviation|[4](#ref4),[5](#ref5),[6](#ref6)|
+|Routliers|0.0.0.3|R package for identifying outliers via median absolute deviation|[4](#ref4), [5](#ref5), [6](#ref6)|
 |SCTransform|Included in Seurat v3.1.4|Used for normalization. This replaces the ScaleData/Normalization from previous versions of Seurat|[7](#ref7)|
 |URD|1.1.0|Used to calculate optimal number of principal components through the Marchenko-Pastur law|[8](#ref8)|
-|UMAP|0.4.6|2D and 3D dimensionality reduction projection for visualizing cells and relative similarity|[9](#ref9),[10](#ref10)|
-|SingleR|1.2.4|Cell type annotation based on correlation to cell types within curated databases|[11](#ref11),[12](#ref12)|
+|UMAP|0.4.6|2D and 3D dimensionality reduction projection for visualizing cells and relative similarity|[9](#ref9), [10](#ref10)|
+|SingleR|1.2.4|Cell type annotation based on correlation to cell types within curated databases|[11](#ref11), [12](#ref12)|
 |DoubletFinder|-|-|-|
 
 ### Visualization
@@ -47,3 +47,5 @@
 <a name=ref10><sup>10</sup></a> McInnes and Healy. 2018. "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction." _ArXiv e-prints_. [1802.03426](https://arxiv.org/pdf/1802.03426.pdf).
 
 <a name=ref11><sup>11</sup></a> Aran, Looney, _et al._ 2019. "Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage." _Nat. Immunol._. 20: 163-172 [doi: 10.1038/s41590-018-0276-y](https://doi.org/10.1038/s41590-018-0276-y).
+
+<a name=ref12><sup>12</sup></a> Aran, Lun, _et al._ "Reference-Based Single-Cell RNA-Seq Annotation." https://bioconductor.org/packages/release/bioc/html/SingleR.html [doi: 10.18129/B9.bioc.SingleR](https://doi.org10.18129/B9.bioc.SingleR)
