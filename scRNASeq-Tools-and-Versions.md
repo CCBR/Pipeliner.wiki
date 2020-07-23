@@ -20,9 +20,9 @@
 ### Visualization
 |Package name|Version|Usage|Reference|
 |------------|-------|-----|-----------|
-|ggplot2|-|-|-|
-|Rmarkdown|-|-|-|
-|VennDiagram|-|-|-|
+|ggplot2|3.3.0|-|-|
+|Rmarkdown|2.1|-|-|
+|VennDiagram|1.6.20|-|-|
 
 ##### References
 
