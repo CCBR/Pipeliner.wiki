@@ -13,10 +13,9 @@
 |Routliers|0.0.0.3|R package for identifying outliers via median absolute deviation|[4](#ref4),[5](#ref5),[6](#ref6)|
 |SCTransform|Included in Seurat v3.1.4|Used for normalization. This replaces the ScaleData/Normalization from previous versions of Seurat|[7](#ref7)|
 |URD|1.1.0|Used to calculate optimal number of principal components through the Marchenko-Pastur law|[8](#ref8)|
-|UMAP|-|-|-|
-|SingleR|-|-|-|
+|UMAP|0.4.6|2D and 3D dimensionality reduction projection for visualizing cells and relative similarity|[9](#ref9),[10](#ref10)|
+|SingleR|1.2.4|Cell type annotation based on correlation to cell types within curated databases|[11](#ref11),[12](#ref12)|
 |DoubletFinder|-|-|-|
-|SingleR|-|-|-|
 
 ### Visualization
 |Package name|Version|Usage|Reference|
@@ -37,8 +36,14 @@
 
 <a name=ref5><sup>5</sup></a> Leys, Klein, _et al._, 2018. "Detecting multivariate outliers: Use a robust variant of the Mahalanobis distance." _J. Exp. Soc. Psychol._ 74: 150-156 [doi: 10.1016/j.jesp.2017.09.011](https://doi.org/10.1016/j.jesp.2017.09.011)
 
-<a name=ref6><sup>6</sub></a> Delecre and Klein. 2019. "Routliers: Robust Outliers Detection." https://CRAN.R-project.org/package=Routliers.
+<a name=ref6><sup>6</sup></a> Delecre and Klein. 2019. "Routliers: Robust Outliers Detection." https://CRAN.R-project.org/package=Routliers.
 
-<a name=ref7><sup>7</sub></a> Hafemeister and Satija. 2019. "Normalization and variance stabilization of single-cell RNA-seq data using regularized negative binomial regression." _Genome Biol._ 20: 296 [doi: 10.1186/s13059-019-1874-1](https://doi.org/10.1186/s13059-019-1874-1)
+<a name=ref7><sup>7</sup></a> Hafemeister and Satija. 2019. "Normalization and variance stabilization of single-cell RNA-seq data using regularized negative binomial regression." _Genome Biol._ 20: 296 [doi: 10.1186/s13059-019-1874-1](https://doi.org/10.1186/s13059-019-1874-1)
 
-<a name=ref8><sup>8</sub></a> Farrell, Wang, _et al._ 2018. "Single-cell reconstruction of developmental trajectories during zebrafish embryogenesis." _Science_ 360: 979 [doi: 10.1126/science.aar3131 ](https://doi.org/10.1126/science.aar3131)
+<a name=ref8><sup>8</sup></a> Farrell, Wang, _et al._ 2018. "Single-cell reconstruction of developmental trajectories during zebrafish embryogenesis." _Science_ 360: 979 [doi: 10.1126/science.aar3131 ](https://doi.org/10.1126/science.aar3131)
+
+<a name=ref9><sup>9</sup></a> McInnes, L. "UMAP." https://github.com/lmcinnes/umap.
+
+<a name=ref10><sup>10</sup></a> McInnes and Healy. 2018. "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction." _ArXiv e-prints_. [1802.03426](https://arxiv.org/pdf/1802.03426.pdf).
+
+<a name=ref11><sup>11</sup></a> Aran, Looney, _et al._ 2019. "Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage." _Nat. Immunol._. 20: 163-172 [doi: 10.1038/s41590-018-0276-y](https://doi.org/10.1038/s41590-018-0276-y).
