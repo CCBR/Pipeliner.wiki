@@ -19,8 +19,21 @@
 ### Alignment and differential expression
 |Package/Tool|Version|Usage|Reference|
 |------------|-------|-----|---------|
-|miRDeep2|2.0.0.8|Backbone for miRSeq alignment and quantification. Dependencies include `Bowtie1`, `ViennaRNA`, `RandFold`, and `Perl`|[8](#ref8), [9](#ref9), [10](#ref10), [11](#ref11)|
-|edgeR|3.28.1|Normalization and differential miR expression analysis|[12](#ref12), [13](#ref13)|
+|miRDeep2|2.0.0.8|Backbone for miRSeq alignment and quantification. Dependencies include `Bowtie1`, `ViennaRNA`, `RandFold`, and `Perl`|[8](#ref8), [9](#ref9), [10](#ref10), [11](#ref11), [12](#ref12)|
+|edgeR|3.28.1|Normalization and differential miR expression analysis|[13](#ref13), [14](#ref14)|
 
 #### References
-<a name=ref1><sup>1</sup></a> Andrews,S. "FastQC: A quality control tool for high throughput sequence data." http://www.bioinformatics.babraham.ac.uk/projects/fastqc/. Version 0.11.5
+<a name=ref1><sup>1</sup></a> Andrews, S. "FastQC: A quality control tool for high throughput sequence data." http://www.bioinformatics.babraham.ac.uk/projects/fastqc/. Version 0.11.5
+<a name=ref2><sup>2</sup></a> 
+<a name=ref3><sup>3</sup></a> 
+<a name=ref4><sup>4</sup></a> 
+<a name=ref5><sup>5</sup></a> 
+<a name=ref6><sup>6</sup></a> 
+<a name=ref7><sup>7</sup></a> 
+<a name=ref8><sup>8</sup></a> Friedlander, Mackowiak, _et al._ 2012. "miRDeep2 accurately identifies known and hundreds of novel microRNA genes in seven animal clades." _Nucleic Acids Res._ 40(1): 37-52. [doi: 10.1093/nar/gkr688](https://doi.org/10.1093/nar/gkr688)
+<a name=ref9><sup>9</sup></a> Langmead, Trapnell, _et al._ 2009. "Ultrafast and memory-efficient alignment of short DNA sequences to the human genome." _Genome Biol._ 10: R25.  [doi: 10.1186/gb-2009-10-3-r25](https://doi.org/10.1186/gb-2009-10-3-r25)
+<a name=ref10><sup>10</sup></a> 
+<a name=ref11><sup>11</sup></a> 
+<a name=ref12><sup>12</sup></a>
+<a name=ref13><sup>12</sup></a> Robinson, McCarthy, and Smyth. 2010. "edgeR: a Bioconductor package for differential expression analysis of digital gene expression data. _Bioinformatics_ 26: 139-140. [doi: 10.1093/bioinformatics/btp616](https://doi.org/10.1093/bioinformatics/btp616)
+<a name=ref14><sup>13</sup></a> McCarthy, Chen, and Smyth. 2012. "Differential expression analysis of multifactor RNA-Seq experiments with respect to biological variation." _Nucleic Acids Res._ 40(10): 4288-4297. [doi: 10.1093/nar/gks042](https://doi.org/10.1093/nar/gks042)
