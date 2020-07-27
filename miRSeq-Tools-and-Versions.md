@@ -21,7 +21,7 @@
 |------------|-------|-----|---------|
 |miRDeep2|2.0.0.8|Backbone for miRSeq alignment and quantification. Dependencies include `Bowtie1`, `ViennaRNA`, `RandFold`, and `Perl`|[8](#ref8), [9](#ref9), [10](#ref10), [11](#ref11), [12](#ref12)|
 |edgeR|3.28.1|Normalization and differential miR expression analysis|[13](#ref13), [14](#ref14)|
-|R|-|-|[15](#ref15)|
+|R|3.6.1|Programming language used to run edgeR|[15](#ref15)|
 
 #### References
 <a name=ref1><sup>1</sup></a> Andrews, S. 2018. "FastQC: A quality control tool for high throughput sequence data." http://www.bioinformatics.babraham.ac.uk/projects/fastqc/. Version 0.11.5
