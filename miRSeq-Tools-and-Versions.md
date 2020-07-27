@@ -5,11 +5,21 @@
 |mm10|_Mus musculus_|House mouse|Genome Reference Consortium Mouse Build 38
 
 ## Software
-### Quality control
+### Quality control and pre-processing
 |Package/Tool|Version|Usage|Reference|
 |------------|-------|-----|---------|
 |FastQC|0.11.5|Preliminary quality control on FASTQ reads before and after adapter trimming|[1](#ref1)|
+|Cutadapt|-|-|-|
+|Kraken|-|-|-|
+|FQScreen|-|-|-|
+|MultiQC|-|-|-|
+|FASTX-Toolkit|-|-|-|
 
+### Alignment and differential expression
+|Package/Tool|Version|Usage|Reference|
+|------------|-------|-----|---------|
+|miRDeep2|-|-|-|
+|edgeR|-|-|-|
 
 #### References
 <a name=ref1><sup>1</sup></a> Andrews,S. "FastQC: A quality control tool for high throughput sequence data." http://www.bioinformatics.babraham.ac.uk/projects/fastqc/. Version 0.11.5
