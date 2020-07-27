@@ -20,9 +20,10 @@
 ### Visualization
 |Package name|Version|Usage|Reference|
 |------------|-------|-----|-----------|
-|ggplot2|3.3.0|-|-|
-|Rmarkdown|2.1|-|-|
-|VennDiagram|1.6.20|-|-|
+|ggplot2|3.3.0|Basis for a majority of the visualization, including violin distribution plots and UMAP plots|[15](#ref15)|
+|Rmarkdown|2.1|Report writing in html and pdf formats|[16](#ref16), [17](#ref17)|
+|VennDiagram|1.6.20|Generate Venn diagrams|[18](#ref18)|
+|cluster|2.1.0|Analyze clustering similarity for optimization via silhouette plots|[19](#ref19)|
 
 ##### References
 
@@ -52,4 +53,14 @@
 
 <a name=ref13><sup>13</sup></a> McGinnis, Murrow, and Gartner. 2019. "DoubletFinder: Doublet Detection in Single-Cell RNA Sequencing Data Using Artificial Nearest Neighbors." _Cell Systems_ 8(4): 329-337.e4. [doi: 10.1016/j.cels.2019.03.003](https://doi.org/10.1016/j.cels.2019.03.003)
 
-<a name=ref14><sup>14</sup></a> McGinnis. "DoubletFinder." https://github.com/chris-mcginnis-ucsf/DoubletFinder.
+<a name=ref14><sup>14</sup></a> McGinnis, C. "DoubletFinder." https://github.com/chris-mcginnis-ucsf/DoubletFinder.
+
+<a name=ref15><sup>15</sup></a> Wickham, H. 2016. _ggplot2: Elegant graphics for data analysis_. Springer-Verlag New York. ISBN 978-3-319-24277-4, https://ggplot2.tidyverse.org. 
+
+<a name=ref16><sup>16</sup></a> Allaire, Xie, _et al._ 2019. _rmarkdown: Dynamic documents for R._ R package version 2.1, https://github.com/rstudio/rmarkdown.
+
+<a name=ref17><sup>17</sup></a> Xie, Allaire, and Grolemund. 2018. _R Markdown: The Definitive Guide._ Chapman and Hall/CRC, Boca Raton, FL, USA. ISBN 9781138359338, https://bookdown.org/yihui/rmarkdown.
+
+<a name=ref18><sup>18</sup></a> Chen and Boutros. 2018. _VennDiagram: Generate high-resolution Venn and Euler plots._ R package version 1.6.20, https://cran.r-project.org/web/packages/VennDiagram
+
+<a name=ref19><sup>19</sup></a> Maechler, Rouseeuw, _et al._ 2019. _cluster: Cluster Analysis Basics and Extensions._ R package version 2.1.0, https://cran.r-project.org/web/packages/cluster/
