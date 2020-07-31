@@ -38,6 +38,32 @@
 4. [Additional Outputs](https://github.com/CCBR/Pipeliner/wiki/6.-RNAseq-Variant-Calling#additional-outputs)
 
 
+## ChIP-seq
+#### I. [Quality-control pipeline](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq)
+1. [Getting started with the Quality-control pipeline](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#getting-started-with-the-quality-control-pipeline)  
+2. [About the Demo Dataset](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#about-the-demo-dataset)  
+3. [Phase 1: Initial QC](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#phase-1-initial-qc)  
+  3.1 [Step 0. Fill out the `Project Information` section](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-0-fill-out-the-project-information-section)  
+  3.2 [Step 1. Setting `Pipeline`](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-1-setting-pipeline)  
+  3.3 [Step 2. Select `Genome`](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-2-select-genome)  
+  3.4 [Step 3. Select your Data Directory](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-3-select-your-data-directory)  
+  3.5 [Step 4. Select your Working Directory](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-4-select-your-working-directory)  
+  3.6 [Step 5. Initialize your Working Directory](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-5-initialize-your-working-directory)  
+  3.7 [Step 6. Set Peak information](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-6-set-peak-information)  
+  3.8 [Step 7. Perform Dry Run](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-7-perform-dry-run)  
+  3.9 [Step 8. Run](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-8-run)  
+4. [Check progress](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#check-progress)  
+5. [Confirm successful completion of Phase 1](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#confirm-successful-completion-of-phase-1)  
+
+#### II. [Peak calling, differential peak calling, annotations, and motif pipeline](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#phase-2-peak-calling-differential-peak-calling-annotations-and-motif-searches)  
+1. [Phase 2: Peak calling, differential peak calling, annotations, and motif searches](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#phase-2-peak-calling-differential-peak-calling-annotations-and-motif-searches)  
+  1.1 [Step 1. Initial Setup](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-1-initial-setup)  
+  1.2 [Step 2. Select Pipeline Options](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-2-select-pipeline-options)  
+  1.3 [Step 3. Set contrasts (Optional)](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-3-set-contrasts-optional)  
+  1.4 [Step 4. Perform Dry Run](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-4-perform-dry-run)  
+  1.5 [Step 5. Run](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-5-run)  
+  1.6 [Check progress](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#check-progress-1)  
+
 ## DNA-seq
 #### [I. Whole exome sequencing pipeline](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing)
 1. [Getting Started](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing#getting-started)
