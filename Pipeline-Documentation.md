@@ -17,11 +17,9 @@
     2.2 [Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#22-differential-expression-pipeline)  
 3. [Tutorial](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#3-tutorial)   
     3.1 [Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#31-getting-started-with-the-quantification-and-quality-control-pipeline)  
-    3.2 [Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#31-getting-started-with-the-differential-expression-pipeline)  
 4. [TLDR](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq)  
     4.1 [Launch Pipeliner](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#launch-pipeliner)  
     4.1 [Run the Quantification and QC pipeline](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#run-quantification-and-quality-control-pipeline)  
-    4.2 [Run the Differential Expression pipeline](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#run-differential-expression-pipeline)  
 5. [References](https://github.com/CCBR/Pipeliner/wiki/Differential-expression-pipeline-tools-and-versions#references) 
 
 #### II. [Gene-fusions pipeline](https://github.com/CCBR/Pipeliner/wiki/4.-RNASeq-Fusion-Detection)
@@ -42,7 +40,7 @@
 #### I. [Quality-control pipeline](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq)
 1. [Getting started with the Quality-control pipeline](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#getting-started-with-the-quality-control-pipeline)  
 2. [About the Demo Dataset](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#about-the-demo-dataset)  
-3. [Phase 1: Initial QC](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#phase-1-initial-qc)  
+3. [Tutorial](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#phase-1-initial-qc)  
   3.1 [Step 0. Fill out the `Project Information` section](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-0-fill-out-the-project-information-section)  
   3.2 [Step 1. Setting `Pipeline`](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-1-setting-pipeline)  
   3.3 [Step 2. Select `Genome`](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-2-select-genome)  
@@ -54,6 +52,11 @@
   3.9 [Step 8. Run](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-8-run)  
 4. [Check progress](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#check-progress)  
 5. [Confirm successful completion of Phase 1](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#confirm-successful-completion-of-phase-1)  
+6. [Output files and directory structure](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq-phase1-output-files)
+7. [Tools and Versions](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq-tools)  
+  7.1 [Quality control assessment tools](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq-tools#quality-control-assessment-tools)  
+  7.2 [Data processing tools](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq-tools#data-processing-tools)  
+ 
 
 #### II. [Peak calling, differential peak calling, annotations, and motif pipeline](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#phase-2-peak-calling-differential-peak-calling-annotations-and-motif-searches)  
 1. [Phase 2: Peak calling, differential peak calling, annotations, and motif searches](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#phase-2-peak-calling-differential-peak-calling-annotations-and-motif-searches)  
@@ -62,7 +65,8 @@
   1.3 [Step 3. Set contrasts (Optional)](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-3-set-contrasts-optional)  
   1.4 [Step 4. Perform Dry Run](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-4-perform-dry-run)  
   1.5 [Step 5. Run](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#step-5-run)  
-  1.6 [Check progress](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#check-progress-1)  
+2. [Check progress](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq#check-progress-1)  
+3. [Output files and directory structure](https://github.com/CCBR/Pipeliner/wiki/ChIP-seq-phase2-output-files)  
 
 ## DNA-seq
 #### [I. Whole exome sequencing pipeline](https://github.com/CCBR/Pipeliner/wiki/3.-Whole-Exome-Sequencing)
