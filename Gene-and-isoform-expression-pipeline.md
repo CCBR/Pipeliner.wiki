@@ -105,7 +105,7 @@ Please select **`rnaseq`** from the pipeline family drop-down menu.
     <img src="https://github.com/CCBR/Pipeliner/wiki/Images/RNA-Seq_Doc/pfamily.png" width="50%" height="50%"/>
 </p>
 
-> _**Please note:**_ The `scrnaseq` option is for single-cell data. This tutorial and pipeline are for bulk RNA-seq. To run the single-cell RNA-seq pipeline, please see its documentation.
+> _**Please note:**_ The `scrnaseq` option is for single-cell data. This tutorial and pipeline are for bulk RNA-seq. To run the single-cell RNA-seq pipeline, please see its [documentation](https://github.com/CCBR/Pipeliner/wiki/TLDR-Single-Cell-RNASeq).
 
 #### Step 2. Select the Reference Genome   
 As mentioned above, these samples originate from a human cell-line. Please select `hg38` from the `Genome` drop-down menu.
