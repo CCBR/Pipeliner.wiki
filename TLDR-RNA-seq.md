@@ -1,9 +1,9 @@
 Throughout the data analysis process, there are many steps that we must repeat. These are often steps like removing adapter sequences, aligning reads, running QC, quantifying gene counts, and much more. Pipeline*r* is a pipeline _runner_. This means that those repetitive steps we needed to run before are now **automated**. With Pipeline*r*, you can run the same best-practices NGS pipelines developed, tested, and benchmarked by experts at [CCBR](https://ccbr.ccr.cancer.gov/) and [NCBR](https://ncbr.ncifcrf.gov/).
 
 ## Quick Start
-This section contains information for [launching]() Pipeline*r*, [setting up]() Pipeline*r*, and detailed steps for running the following pipelines: 
- - [Quantification and Quality-control pipeline]()
- - [Differential Expression Pipeline]()
+This section contains information for [launching](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#launch-pipeliner) Pipeline*r*, [setting up](https://github.com/CCBR/Pipeliner/wiki/TLDR-RNA-seq#setup-pipeliner) Pipeline*r*, and detailed steps for running the following pipelines: 
+ - [Quantification and Quality-control pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#21-quantification-and-quality-control-pipeline)
+ - [Differential Expression Pipeline](https://github.com/CCBR/Pipeliner/wiki/Gene-and-isoform-expression-pipeline#22-differential-expression-pipeline)
 
 ## Launch Pipeline*r* 
 To get started with the tutorial please, login into Biowulf with X11 forwarding enabled:  
