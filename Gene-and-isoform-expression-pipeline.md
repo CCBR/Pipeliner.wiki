@@ -164,6 +164,13 @@ TreatmentB_S72	TgB	TgB_3
 TreatmentB_S73	TgB	TgB_4
 ```
 
+The `groups.tab` is a tab-delimited sample sheet file with three required columns. This file contains metadata for each sample.  
+
+Here is a description of each required column:
+- **Column_1**: Contains the set of base names for each sample where basename ~ basename.fastq.gz. Please note that if you have paired-end data, you should only have one line in the `groups.tab` file for each sample.
+- **Column_2**: Contains group information for each sample. This sample metadata is used for coloring plots and for defining groups of samples in differential expression analysis
+- **Column_3**: Contains label information for each sample. This metadata is used for creating an alias for each sample. The information in this column is used to create abbreviated sample names (or labels) when figures are generated.
+
 #### Step 8. Dry-run the pipeline   
 Please select the **`Dry-run`** button. This will generate the pipeline's *Snakefile*, *run.json*, and it will dry run the pipeline. This step take about 10-20 seconds to run, so please be patient until another window pops up with DAG information:
 
