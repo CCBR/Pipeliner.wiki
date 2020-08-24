@@ -98,6 +98,8 @@ Before you can run the expression pipeline, there are a few key pieces of inform
 #### Step 0. Fill out the `Project Information` section   
 This section contains three fields: `Project Id`, `Email address`, `Flow Cell ID`. For this demo, you can set _Project Id_ to `project`. This will be the name of the pipeline's master job. Please enter your email address in the `Email address` field.
 
+> _**Please note:**_ It is fine to leave *Project Id* and *Flow Cell ID* to their default values: `project` and `stats`.
+
 #### Step 1. Select the correct Pipeline Family    
 Please select **`rnaseq`** from the pipeline family drop-down menu.
 
